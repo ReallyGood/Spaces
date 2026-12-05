@@ -43,20 +43,11 @@ textarea { box-sizing: border-box; width: 100%; min-height: 16rem; margin-block-
 
 <script>
 const REPO = 'ReallyGood/Spaces';
-// Pinned to an immutable commit (tag pushes are blocked from cloud sessions); the manifest at that commit lists the files.
-const REF = '876ceb06ee536b6df953194ade40c9460040ce3b';
-const RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/';
+// Pinned to an immutable commit (tag pushes are blocked from cloud sessions). INSTALL.md at that commit holds the steps.
+const REF = 'a3df9811dcd9460df93062a47a39838ecae99e6a';
+const INSTALL_URL = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/INSTALL.md';
 
-const PROMPT = [
-  'Install "Spaces by Really Good" as a new artifact in my account. Follow these steps exactly and change nothing.',
-  '',
-  '0. If you cannot download files from the internet or cannot publish artifacts, reply in Hebrew only: "Spaces צריך מנוי Claude בתשלום עם גישה לרשת." and stop.',
-  '1. Download ' + RAW + 'manifest.json (for example with curl -fsSL) and read it.',
-  '2. For every entry in its "files" list, download ' + RAW + '<path> into a new folder, keeping the same relative path. Check each file\'s sha256 and size against the manifest. If one differs, stop.',
-  '3. Publish all of those files as one new artifact with the publish tool: index.html at the root and the other files at their listed paths. Use "homeTitle" from the manifest as the title and declare only the capabilities in "homeCapabilities".',
-  '4. If anything fails, stop and report the full error message. Do not rewrite or edit the files and do not try another way.',
-  '5. When it succeeds, open the artifact and list the published files with their sizes.'
-].join('\n');
+const PROMPT = 'Install "Spaces by Really Good": download ' + INSTALL_URL + ' (curl -fsSL) and follow it exactly, changing nothing. If you cannot download it or cannot publish artifacts, reply only: "Spaces צריך מנוי Claude בתשלום." and stop.';
 
 document.getElementById('prompt').value = PROMPT;
 document.getElementById('open').href = 'https://claude.ai/new?q=' + encodeURIComponent(PROMPT);
