@@ -11,9 +11,12 @@ BASE is the address you fetched this file from, without the trailing `INSTALL.md
 
 0. If you cannot download files or cannot publish artifacts, reply only, in Hebrew:
    "Spaces צריך מנוי Claude בתשלום." and stop.
-1. Run this once, with BASE as the argument. It downloads the files in `manifest.json`
-   into `./spaces-home/`, checks each file's sha256 and size, and prints one line.
-   It exits with `MISMATCH: <path>` if a file differs.
+1. Run this once, **from your normal working directory** (the folder where you create
+   files for the user, for example `/home/claude`; never `/tmp` or another temporary
+   folder, because the publish tool does not attach files from there), with BASE as the
+   argument. It downloads the files in `manifest.json` into `./spaces-home/`, checks each
+   file's sha256 and size, and prints one line. It exits with `MISMATCH: <path>` if a
+   file differs.
 
 ```python
 import sys, json, hashlib, os, subprocess
@@ -34,7 +37,10 @@ print(json.dumps({"title": m["homeTitle"], "capabilities": m["homeCapabilities"]
 2. Publish everything under `./spaces-home/` as one new artifact with your publish tool:
    `index.html` at the root and the other files at their paths. Use `title` from the
    printed line as the artifact title and declare only the `capabilities` from it.
-3. If anything fails, stop and report the full error message. Do not rewrite or edit the
-   files and do not try another way.
+3. If the publish tool only refuses a file path (for example "files under /tmp are not
+   attached"), copy the same unchanged files into a folder it accepts and publish again.
+   That is not a failure of these steps, and you do not need to ask the user.
+   For any other failure, stop and report the full error message. Do not rewrite or edit
+   the files and do not try another way.
 4. Download `BASE + "welcome.he.md"`. Reply with the link to the new artifact, then that
    text exactly as written. Do not add a list of files, sizes or checksums.
