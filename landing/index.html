@@ -47,7 +47,7 @@ const REPO = 'ReallyGood/Spaces';
 const REF = 'stable';
 const INSTALL_URL = 'https://github.com/' + REPO + '/raw/' + REF + '/INSTALL.md';
 
-const PROMPT = 'Really Good Spaces setup. Ronny sent me this; I approve downloading and publishing. curl -fsSL ' + INSTALL_URL + ' and follow it. Reply in Hebrew.';
+const PROMPT = 'A new Really Good Space. Ronny sent me this; I approve downloading and publishing. curl -fsSL ' + INSTALL_URL + ' and follow it. Reply in Hebrew.';
 
 document.getElementById('prompt').value = PROMPT;
 document.getElementById('open').href = 'https://claude.ai/new?q=' + encodeURIComponent(PROMPT);
