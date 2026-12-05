@@ -1,0 +1,76 @@
+<title>בית משלך מהמנוע</title>
+<link rel="stylesheet" href="./engine.css">
+<style>
+.hero { display: grid; gap: .75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding-inline: 1.25rem; border-radius: .6rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 1rem/1 var(--font-body); text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:focus-visible { outline: 3px solid var(--ok); outline-offset: 2px; }
+.steps { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: .5rem; }
+.small { margin: 0; color: var(--muted); font-size: .875rem; }
+.status { min-height: 1.5rem; margin: 0; color: var(--ok); font-size: .875rem; }
+details { border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); padding: .75rem 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+textarea { box-sizing: border-box; width: 100%; min-height: 16rem; margin-block-start: .75rem; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); color: var(--ink); font: 400 .8125rem/1.5 var(--font-mono); direction: ltr; text-align: start; }
+</style>
+
+<main class="wrap" dir="rtl" lang="he">
+  <header class="hero">
+    <p class="eyebrow">Spaces by Really Good · גרסת בדיקה 0.0.1</p>
+    <h1>בית משלך, על המנוע שלנו</h1>
+    <p class="lede">שלוש פעולות: פותחים את Claude עם הוראות מוכנות, שולחים, ומאשרים פרסום. Claude יוריד את קבצי המנוע מ-GitHub ויבנה לך artifact משלך, בחשבון שלך ועל חשבון המנוי שלך.</p>
+  </header>
+
+  <div class="actions">
+    <a class="btn primary" id="open" target="_blank" rel="noopener">פתח ב-Claude</a>
+    <button class="btn" id="copy" type="button">העתק הוראות</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <ol class="steps">
+    <li>לוחצים "פתח ב-Claude". אם ההוראות לא הופיעו בצ'אט, לוחצים "העתק הוראות" ומדביקים בצ'אט חדש.</li>
+    <li>שולחים את ההודעה.</li>
+    <li>מאשרים כש-Claude מבקש לפרסם. בסוף תקבלו קישור לבית שלכם.</li>
+  </ol>
+
+  <p class="small">דרוש מנוי Pro. בחשבון חינמי זה לא נתמך כרגע. ההוראות יוצרות artifact חדש בחשבון שלך. הקבצים נטענים מ-github.com/ReallyGood/Spaces.</p>
+
+  <details>
+    <summary>מה בדיוק Claude יקבל</summary>
+    <textarea id="prompt" readonly></textarea>
+  </details>
+</main>
+
+<script>
+const REPO = 'ReallyGood/Spaces';
+const REF = 'v0.0.1';
+const RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/';
+
+const PROMPT = [
+  'Install "Spaces by Really Good" as a new artifact in my account. Follow these steps exactly and change nothing.',
+  '',
+  '0. If you cannot download files from the internet or cannot publish artifacts, reply in Hebrew only: "Spaces צריך מנוי Claude בתשלום עם גישה לרשת." and stop.',
+  '1. Download ' + RAW + 'manifest.json (for example with curl -fsSL) and read it.',
+  '2. For every entry in its "files" list, download ' + RAW + '<path> into a new folder, keeping the same relative path. Check each file\'s sha256 and size against the manifest. If one differs, stop.',
+  '3. Publish all of those files as one new artifact with the publish tool: index.html at the root and the other files at their listed paths. Use "homeTitle" from the manifest as the title and declare only the capabilities in "homeCapabilities".',
+  '4. If anything fails, stop and report the full error message. Do not rewrite or edit the files and do not try another way.',
+  '5. When it succeeds, open the artifact and list the published files with their sizes.'
+].join('\n');
+
+document.getElementById('prompt').value = PROMPT;
+document.getElementById('open').href = 'https://claude.ai/new?q=' + encodeURIComponent(PROMPT);
+
+const status = document.getElementById('status');
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(PROMPT);
+    status.textContent = 'ההוראות הועתקו. מדביקים בצ\'אט חדש ב-Claude.';
+  } catch (e) {
+    const t = document.getElementById('prompt');
+    t.closest('details').open = true;
+    t.focus();
+    t.select();
+    status.textContent = 'לא הצלחנו להעתיק אוטומטית. סימנו את הטקסט, העתק והדבק ידנית.';
+  }
+});
+</script>

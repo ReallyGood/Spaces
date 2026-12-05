@@ -1,0 +1,43 @@
+{
+  "product": "Spaces by Really Good",
+  "engine": "0.0.1",
+  "schema": 0,
+  "minShell": 1,
+  "homeTitle": "הבית שלי",
+  "homeCapabilities": {
+    "user": {}
+  },
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "51e610ea8c1e2d9208185bb22e2c6b2223f4eb0c566dfcff23f71ea05a90c47e",
+      "bytes": 292
+    },
+    {
+      "path": "engine/boot.js",
+      "sha256": "309bb329845c70106e6c8aa60d6a4f4de040d17b9ec7adb12cccdabd6c9e95d1",
+      "bytes": 2353
+    },
+    {
+      "path": "engine/engine.js",
+      "sha256": "651fd8b28f13b564018b2546a3b58addce2654eaaee99ab40a7277fc4aee0d41",
+      "bytes": 125
+    },
+    {
+      "path": "engine/mod.js",
+      "sha256": "b447e33b20e5ab0251d41eb21e634c3fd1128281185b073cdef6a5089cb63b9b",
+      "bytes": 36
+    },
+    {
+      "path": "engine/engine.css",
+      "sha256": "ea555ec2e5b128bb1e5ae335a5a84eb858596ba2f7559b545395440d050421bd",
+      "bytes": 2367
+    },
+    {
+      "path": "engine/data.json",
+      "sha256": "e09f95689721281dbb729c10d3008e6967221236865dc32c46eefddfed004e20",
+      "bytes": 63
+    }
+  ],
+  "removed": []
+}
