@@ -47,7 +47,7 @@ const REPO = 'ReallyGood/Spaces';
 const REF = 'stable';
 const INSTALL_URL = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/INSTALL.md';
 
-const PROMPT = 'Follow ' + INSTALL_URL + ' to the letter.';
+const PROMPT = 'Follow ' + INSTALL_URL + ' to the letter. Reply in Hebrew only.';
 
 document.getElementById('prompt').value = PROMPT;
 document.getElementById('open').href = 'https://claude.ai/new?q=' + encodeURIComponent(PROMPT);
