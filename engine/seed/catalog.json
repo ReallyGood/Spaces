@@ -1,0 +1,756 @@
+{
+ "format": "spaces-catalog",
+ "version": 1,
+ "note": "Generic starter products. Copy a row into the `products` table (give it a fresh id, kind 'custom'), then add an item and a placement. Units cm; the back of an item is at local -y.",
+ "products": [
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-sofa-2",
+   "name": "ספה דו־מושבית",
+   "category": "sofa",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 170,
+    "d": 90
+   },
+   "height": 80,
+   "symbol": "sofa",
+   "color": "#8a94a0",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   },
+   "seatHeight": 42
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-sofa-3",
+   "name": "ספה תלת־מושבית",
+   "category": "sofa",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 220,
+    "d": 95
+   },
+   "height": 80,
+   "symbol": "sofa",
+   "color": "#8a94a0",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   },
+   "seatHeight": 42
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-armchair",
+   "name": "כורסה",
+   "category": "seating",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 80,
+    "d": 85
+   },
+   "height": 80,
+   "symbol": "sofa",
+   "color": "#a08f7d",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   },
+   "seatHeight": 42
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-coffee-table",
+   "name": "שולחן סלון",
+   "category": "table",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 100,
+    "d": 55
+   },
+   "height": 40,
+   "symbol": "rect",
+   "color": "#a0763f",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-side-table",
+   "name": "שולחן צד",
+   "category": "table",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 45,
+    "d": 45
+   },
+   "height": 50,
+   "symbol": "rect",
+   "color": "#a0763f",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-tv-console",
+   "name": "מזנון טלוויזיה",
+   "category": "storage",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 160,
+    "d": 40
+   },
+   "height": 50,
+   "symbol": "rect",
+   "color": "#b9b0ad",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-tv",
+   "name": "טלוויזיה",
+   "category": "electronics",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 123,
+    "d": 8
+   },
+   "height": 71,
+   "symbol": "tv",
+   "color": "#1d2022",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-bookcase",
+   "name": "ספרייה",
+   "category": "storage",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 90,
+    "d": 35
+   },
+   "height": 190,
+   "symbol": "rect",
+   "color": "#b9b0ad",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-dining-table-4",
+   "name": "שולחן אוכל ל־4",
+   "category": "table",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 140,
+    "d": 80
+   },
+   "height": 75,
+   "symbol": "table",
+   "color": "#a0763f",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-dining-table-6",
+   "name": "שולחן אוכל ל־6",
+   "category": "table",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 180,
+    "d": 90
+   },
+   "height": 75,
+   "symbol": "table",
+   "color": "#a0763f",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-dining-chair",
+   "name": "כיסא אוכל",
+   "category": "chair",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 44,
+    "d": 46
+   },
+   "height": 88,
+   "symbol": "chair",
+   "color": "#d9d4cc",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   },
+   "seatHeight": 46
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-desk",
+   "name": "שולחן עבודה",
+   "category": "table",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 140,
+    "d": 65
+   },
+   "height": 75,
+   "symbol": "rect",
+   "color": "#9a9a9a",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-office-chair",
+   "name": "כיסא משרדי",
+   "category": "chair",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 55,
+    "d": 55
+   },
+   "height": 100,
+   "symbol": "chair",
+   "color": "#444444",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   },
+   "seatHeight": 47
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-bed-single",
+   "name": "מיטת יחיד 90×200",
+   "category": "bed",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 100,
+    "d": 208
+   },
+   "height": 75,
+   "symbol": "bed",
+   "color": "#8d8d8d",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-bed-double",
+   "name": "מיטה זוגית 160×200",
+   "category": "bed",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 172,
+    "d": 208
+   },
+   "height": 95,
+   "symbol": "bed",
+   "color": "#8d8d8d",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-nightstand",
+   "name": "שידת לילה",
+   "category": "storage",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 45,
+    "d": 40
+   },
+   "height": 50,
+   "symbol": "rect",
+   "color": "#a0763f",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-dresser",
+   "name": "שידה",
+   "category": "storage",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 120,
+    "d": 48
+   },
+   "height": 90,
+   "symbol": "rect",
+   "color": "#b9b0ad",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-wardrobe",
+   "name": "ארון בגדים",
+   "category": "storage",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "rect",
+    "w": 120,
+    "d": 60
+   },
+   "height": 220,
+   "symbol": "closet",
+   "color": "#d8d5ce",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-fridge",
+   "name": "מקרר",
+   "category": "appliance",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 70,
+    "d": 70
+   },
+   "height": 180,
+   "symbol": "fridge",
+   "color": "#b8bfc2",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-counter",
+   "name": "משטח מטבח",
+   "category": "kitchen",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 120,
+    "d": 60
+   },
+   "height": 90,
+   "symbol": "counter",
+   "color": "#6b7f7b",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-cooktop",
+   "name": "כיריים",
+   "category": "appliance",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 60,
+    "d": 52
+   },
+   "height": 3,
+   "symbol": "cooktop",
+   "color": "#3a3f42",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-kitchen-sink",
+   "name": "כיור מטבח",
+   "category": "sanitary",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 80,
+    "d": 50
+   },
+   "height": 90,
+   "symbol": "sink",
+   "color": "#c9d1d4",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-washer",
+   "name": "מכונת כביסה",
+   "category": "appliance",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 60,
+    "d": 60
+   },
+   "height": 85,
+   "symbol": "washer",
+   "color": "#dfe3e6",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-toilet",
+   "name": "אסלה",
+   "category": "sanitary",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 38,
+    "d": 65
+   },
+   "height": 78,
+   "symbol": "toilet",
+   "color": "#e9eef0",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-bath-sink",
+   "name": "כיור אמבטיה",
+   "category": "sanitary",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 55,
+    "d": 45
+   },
+   "height": 85,
+   "symbol": "sink",
+   "color": "#e9eef0",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-bathtub",
+   "name": "אמבטיה 170×70",
+   "category": "sanitary",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 170,
+    "d": 70
+   },
+   "height": 55,
+   "symbol": "bathtub",
+   "color": "#e9eef0",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-shower",
+   "name": "מקלחון 90×90",
+   "category": "sanitary",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "rect",
+    "w": 90,
+    "d": 90
+   },
+   "height": 200,
+   "symbol": "shower",
+   "color": "#c9d1d4",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-plant-small",
+   "name": "עציץ קטן",
+   "category": "plant",
+   "kind": "catalog",
+   "defaultLayer": "decor",
+   "footprint": {
+    "shape": "ellipse",
+    "w": 28,
+    "d": 28
+   },
+   "height": 45,
+   "symbol": "plant",
+   "color": "#2f7d4a",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-plant-large",
+   "name": "עץ בעציץ",
+   "category": "plant",
+   "kind": "catalog",
+   "defaultLayer": "decor",
+   "footprint": {
+    "shape": "ellipse",
+    "w": 50,
+    "d": 50
+   },
+   "height": 160,
+   "symbol": "plant",
+   "color": "#2f7d4a",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-rug",
+   "name": "שטיח 200×300",
+   "category": "rug",
+   "kind": "catalog",
+   "defaultLayer": "decor",
+   "footprint": {
+    "shape": "rect",
+    "w": 200,
+    "d": 300
+   },
+   "height": 1,
+   "symbol": "rect",
+   "color": "#c8bfb0",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-floor-lamp",
+   "name": "מנורת עמידה",
+   "category": "lighting",
+   "kind": "catalog",
+   "defaultLayer": "furniture",
+   "footprint": {
+    "shape": "ellipse",
+    "w": 30,
+    "d": 30
+   },
+   "height": 165,
+   "symbol": "light",
+   "color": "#f6b715",
+   "images": [],
+   "sourceUrl": null,
+   "notes": null,
+   "source": {
+    "catalog": "spaces-v1"
+   }
+  }
+ ]
+}

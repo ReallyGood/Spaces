@@ -1,8 +1,69 @@
 <!doctype html>
 <html lang="he" dir="rtl">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הבית שלי</title>
-<link rel="stylesheet" href="./engine/engine.css">
-<div id="app"></div>
-<script type="module" src="./engine/boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="engine/engine.css">
+<script>window.SPACES_CONFIG = {};  /* per-home settings, e.g. {sunAz:245, sunAlt:32, moonAz:330, moonAlt:28}; an update never changes this file */</script>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
+<div class="app" id="app">
+  <svg id="plan" class="canvas" role="img" aria-label="תכנית החלל"></svg>
+  <div id="view3d" class="view3d" hidden><div class="loading3d" id="loading3d">טוען תלת־ממד…</div></div>
+  <div class="loading" id="loading"><div><b>טוען את החלל…</b></div></div>
+
+  <header class="card hdr">
+    <div class="mark" id="mark" aria-hidden="true">א</div>
+    <div class="hdr-main">
+      <div class="crumbs">
+        <button class="crumb space" id="spaceBtn" type="button" aria-haspopup="true"><span class="t" id="spaceName">…</span><svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></button>
+      </div>
+      <div class="crumbs" style="margin-top:2px">
+        <button class="crumb scen" id="scenBtn" type="button" aria-haspopup="true"><span class="t" id="scenName">…</span><svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></button>
+        <span id="scenChip" class="chip"></span>
+      </div>
+    </div>
+    <button class="icon-btn" id="moreBtn" type="button" aria-label="פעולות נוספות"><svg viewBox="0 0 16 16"><circle cx="3" cy="8" r=".8"/><circle cx="8" cy="8" r=".8"/><circle cx="13" cy="8" r=".8"/></svg></button>
+  </header>
+
+  <div class="card seg" role="group" aria-label="מצב תצוגה">
+    <button type="button" data-mode="plan" aria-pressed="true">תכנית</button>
+    <button type="button" data-mode="design" aria-pressed="false">עיצוב</button>
+    <button type="button" data-mode="3d" aria-pressed="false">תלת־ממד</button>
+    <span class="seg-sep" aria-hidden="true" id="storeSep"></span>
+    <button type="button" id="storeBtn" class="store-btn" aria-pressed="false" title="המחסן: הפריטים של הבית שלא משובצים, אחד ליד השני">מחסן</button>
+    <span class="seg-sep" aria-hidden="true"></span>
+    <button type="button" id="themeBtn" class="theme-btn" aria-label="מעבר ללילה" title="יום / לילה"></button>
+  </div>
+
+  <aside class="card side" id="side"></aside>
+  <div class="dock" id="dock">
+  <section class="card insp" id="insp" hidden></section>
+
+  <div class="card minimap" id="minimap" hidden>
+    <div class="mm-h" data-dockh="minimap" title="דאבל־קליק לכיווץ / הרחבה"><b>מפה</b><span class="mm-tip">קליק כדי לעבור</span><button type="button" class="mm-min" data-dockbtn="minimap" aria-label="כיווץ" title="כיווץ / הרחבה (או דאבל־קליק על הכותרת)">–</button></div>
+    <svg id="mmSvg" role="img" aria-label="מיני־מפה"></svg>
+    <div class="mm-note" id="mmNote"></div>
+  </div>
+  </div>
+  <div class="card zoom">
+    <button type="button" id="snapBtn" class="snap" aria-pressed="true" title="הצמדה לקירות ולפריטים" aria-label="הצמדה"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.5 2.5v5a4.5 4.5 0 0 0 9 0v-5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 5h3M9.5 5h3" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    <button type="button" id="z-reset" class="reset">איפוס</button>
+    <button type="button" id="z-in" aria-label="הגדל">+</button>
+    <span class="lvl" id="z-lvl">100%</span>
+    <button type="button" id="z-out" aria-label="הקטן">−</button>
+  </div>
+  <div class="card hint" id="hint" data-drag="hint" title="גרירה להזזה · דאבל־קליק להחזרה למקום"></div>
+
+  <div class="pop" id="pop" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+</div>
+
+<script src="engine/app.js"></script>
+<script type="module" src="engine/app3d.js"></script>
+</body></html>

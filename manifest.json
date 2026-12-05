@@ -1,53 +1,94 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.0.2",
-  "schema": 0,
-  "minShell": 1,
+  "engine": "0.1.0",
+  "schema": 1,
   "homeTitle": "הבית שלי",
   "homeCapabilities": {
-    "user": {}
+    "db": {},
+    "assets": {},
+    "downloads": {}
   },
+  "changes": "גרסה ראשונה של המנוע המלא: תכנית ברקע עם כיול סקייל, בית לדוגמה, קטלוג ריהוט והדרכות ל-Claude.",
   "files": [
     {
       "path": "index.html",
-      "sha256": "51e610ea8c1e2d9208185bb22e2c6b2223f4eb0c566dfcff23f71ea05a90c47e",
-      "bytes": 292
-    },
-    {
-      "path": "engine/boot.js",
-      "sha256": "309bb329845c70106e6c8aa60d6a4f4de040d17b9ec7adb12cccdabd6c9e95d1",
-      "bytes": 2353
-    },
-    {
-      "path": "engine/engine.js",
-      "sha256": "651fd8b28f13b564018b2546a3b58addce2654eaaee99ab40a7277fc4aee0d41",
-      "bytes": 125
-    },
-    {
-      "path": "engine/mod.js",
-      "sha256": "b447e33b20e5ab0251d41eb21e634c3fd1128281185b073cdef6a5089cb63b9b",
-      "bytes": 36
-    },
-    {
-      "path": "engine/engine.css",
-      "sha256": "ea555ec2e5b128bb1e5ae335a5a84eb858596ba2f7559b545395440d050421bd",
-      "bytes": 2367
-    },
-    {
-      "path": "engine/data.json",
-      "sha256": "e09f95689721281dbb729c10d3008e6967221236865dc32c46eefddfed004e20",
-      "bytes": 63
+      "sha256": "b0d1e84dd9b8ccf2226a94aaf7888808ba565e3ec9aeac1012e3fef085a01352",
+      "bytes": 4516
     },
     {
       "path": "engine/AGENT.md",
-      "sha256": "b65e19f2def3515728a6f694109cf54ba0b9107908acf046ae51f69c520c819d",
-      "bytes": 273
+      "sha256": "9ac504f366cd927c5a7d9540c18d6bc6e3f13dd398625041d2dd72e543983c0b",
+      "bytes": 3779
     },
     {
-      "path": "engine/guides/hello.md",
-      "sha256": "4650ac330782e5453f167ae1d91a2915711425829b1dd9eada5ed53647aed13e",
-      "bytes": 267
+      "path": "engine/app.js",
+      "sha256": "8a6ba783c4e541d667fc71516de9b71fdff20065c58d44ec38e01be4de6f8022",
+      "bytes": 197501
+    },
+    {
+      "path": "engine/app3d.js",
+      "sha256": "1d1d7a2e22a80b3a0e67ec31f6085829d53adb4691ba98db1be3a0129a224990",
+      "bytes": 109568
+    },
+    {
+      "path": "engine/engine.css",
+      "sha256": "eaac539591d1eca1685f524c0f66b4c4e6a7b9d4e4baf9450df23d658bfb2bf3",
+      "bytes": 30344
+    },
+    {
+      "path": "engine/guides/design-from-photos.md",
+      "sha256": "5e87d448a152e39228e35e19116048e4a88d683e078b05472053fe84a45ea7dc",
+      "bytes": 2080
+    },
+    {
+      "path": "engine/guides/home-editor.md",
+      "sha256": "74acc3f2fa2527fab27c52b226248faa4f0d0dfc5e7bc22dfc82c7a120055c92",
+      "bytes": 4708
+    },
+    {
+      "path": "engine/guides/object-modeler.md",
+      "sha256": "9b7349a8e4ac019221d7eb7e176983df61904bbf37057ce2aacae79b5c0d2866",
+      "bytes": 1987
+    },
+    {
+      "path": "engine/guides/onboarding.md",
+      "sha256": "679ed9ee8ac3a382539aa41710e5d1bcf49251608c0a1105c104a12e45d0b05a",
+      "bytes": 1539
+    },
+    {
+      "path": "engine/guides/plan-import.md",
+      "sha256": "01f95ba105d3d9720018b6ce9afe1e3bb5e2132a43a6a493e3c510a8d9564adf",
+      "bytes": 7188
+    },
+    {
+      "path": "engine/guides/report.md",
+      "sha256": "9fe5d9059e7fb28cdca9bf645d3c762725800c7ff089a7436ae5fb8cf13655a2",
+      "bytes": 802
+    },
+    {
+      "path": "engine/guides/update.md",
+      "sha256": "a1cc80ed5a9e5145b5b29bec4382c4b9e018cf2ef15dd0a31dc6c3e17e81379e",
+      "bytes": 1734
+    },
+    {
+      "path": "engine/model-spec.md",
+      "sha256": "f6097706e7dc1c12cce25f28d4e26f9c1edbcaebec6d428e4d46184cb683fba6",
+      "bytes": 5998
+    },
+    {
+      "path": "engine/schema.md",
+      "sha256": "f766183d774529d823c505bfbfd599a7bbdfc77224b66aa2dfb9109110623cf8",
+      "bytes": 4285
+    },
+    {
+      "path": "engine/seed/catalog.json",
+      "sha256": "219474c86e2d106bc5a816de90947a3917bca400bd027c99144373738bf6f389",
+      "bytes": 15516
+    },
+    {
+      "path": "engine/seed/demo.json",
+      "sha256": "e53ab2756682c3491c9915ef9da8d034ec2a0761724e4eb93b8cd30db44f6509",
+      "bytes": 11647
     }
-  ],
-  "removed": []
+  ]
 }

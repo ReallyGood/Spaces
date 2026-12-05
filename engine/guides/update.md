@@ -1,0 +1,13 @@
+# Guide: update the Home's engine files
+
+The engine files of this Home (everything under `engine/`, plus `index.html`) come from Ronny's repository. They change only when the owner asks. Your data is never touched by an update.
+
+1. **Check.** `manifest.json` in the Home records the installed version and its source (`source` = the base address of the released files). Download the latest `manifest.json` from that source (`curl -fsSL <source>/manifest.json`) and compare the `engine` versions. If the Home has no `manifest.json`, say the Home predates updates and offer to reinstall the files from the link Ronny sent.
+2. **Tell them what is new**, from the manifest's `changes` text, in plain Hebrew, a few lines. Ask: update now, or later?
+3. **Compare files** by `sha256`: for each file in the new manifest, compare the Home's current file with the **installed** manifest's hash:
+   - unchanged locally → replace with the new file
+   - new → add; removed (`removed[]`) → delete
+   - **changed locally** (the Home's file differs from the installed hash) → conflict. Explain in plain words what is different and what is new, and offer: keep mine, take the new one, or try to merge (take the original from the source at the installed `commit`, then do a three-way merge). Never overwrite local changes without asking.
+4. **Publish** the result as a new version of the same artifact (keep its address); the old version stays in its history, so it can be undone. Update `manifest.json` in the Home to the new one.
+5. Say what changed in one or two lines, and that nothing in their data changed.
+6. If something fails, report the exact error to the person and stop. Do not leave the Home half-updated: either all files or none.

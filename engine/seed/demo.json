@@ -1,0 +1,590 @@
+{
+ "format": "spaces-bundle",
+ "schemaVersion": 1,
+ "exportedAt": "2026-12-06T00:00:00Z",
+ "tables": {
+  "spaces": [
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "sp-demo",
+    "name": "בית לדוגמה",
+    "subtitle": "שני חדרים",
+    "type": "home",
+    "activeStructureId": "st-demo",
+    "sortOrder": 1
+   }
+  ],
+  "structures": [
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "st-demo",
+    "spaceId": "sp-demo",
+    "name": "מבנה בסיס",
+    "units": "cm",
+    "origin": "inner face of west wall × inner face of north wall; +x east, +y south",
+    "bounds": {
+     "x": -40,
+     "y": -40,
+     "w": 901,
+     "h": 480
+    },
+    "northAngle": 0,
+    "geometry": {
+     "walls": [
+      {
+       "id": "north",
+       "kind": "exterior",
+       "rect": [
+        -20,
+        -20,
+        861,
+        20
+       ]
+      },
+      {
+       "id": "west",
+       "kind": "exterior",
+       "rect": [
+        -20,
+        0,
+        20,
+        400
+       ]
+      },
+      {
+       "id": "south",
+       "kind": "exterior",
+       "rect": [
+        -20,
+        400,
+        861,
+        20
+       ]
+      },
+      {
+       "id": "east",
+       "kind": "exterior",
+       "rect": [
+        821,
+        0,
+        20,
+        400
+       ]
+      },
+      {
+       "id": "part",
+       "kind": "interior",
+       "rect": [
+        480,
+        0,
+        11,
+        400
+       ]
+      }
+     ],
+     "openings": [
+      {
+       "id": "o-door",
+       "kind": "door",
+       "label": "דלת",
+       "wallId": "part",
+       "from": 150,
+       "to": 230,
+       "leaves": [
+        {
+         "hinge": [
+          480,
+          230
+         ],
+         "length": 80,
+         "swing": [
+          -1,
+          0
+         ],
+         "toward": [
+          0,
+          -1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "w-living",
+       "kind": "window",
+       "wallId": "north",
+       "from": 100,
+       "to": 300
+      },
+      {
+       "id": "w-bed",
+       "kind": "window",
+       "wallId": "north",
+       "from": 560,
+       "to": 720
+      }
+     ],
+     "rooms": [
+      {
+       "id": "living",
+       "name": "סלון",
+       "type": "living",
+       "labelAt": [
+        240,
+        200
+       ],
+       "polygon": [
+        [
+         0,
+         0
+        ],
+        [
+         480,
+         0
+        ],
+        [
+         480,
+         400
+        ],
+        [
+         0,
+         400
+        ]
+       ],
+       "ceilingHeight": 260
+      },
+      {
+       "id": "bedroom",
+       "name": "חדר שינה",
+       "type": "bedroom",
+       "labelAt": [
+        656,
+        200
+       ],
+       "polygon": [
+        [
+         491,
+         0
+        ],
+        [
+         821,
+         0
+        ],
+        [
+         821,
+         400
+        ],
+        [
+         491,
+         400
+        ]
+       ],
+       "ceilingHeight": 260
+      }
+     ],
+     "outdoor": [],
+     "annotations": {
+      "dimensions": []
+     }
+    },
+    "sources": [
+     "דוגמה"
+    ]
+   }
+  ],
+  "scenarios": [
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "sc-demo-current",
+    "spaceId": "sp-demo",
+    "structureId": "st-demo",
+    "parentId": null,
+    "kind": "current",
+    "name": "מצב נוכחי",
+    "notes": null,
+    "finishes": {
+     "living": {
+      "floor": {
+       "tex": "oak-natural"
+      }
+     },
+     "bedroom": {
+      "floor": {
+       "tex": "oak-light"
+      }
+     }
+    },
+    "wallFinishes": {}
+   }
+  ],
+  "products": [
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-sofa-2",
+    "name": "ספה דו־מושבית",
+    "category": "sofa",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 170,
+     "d": 90
+    },
+    "height": 80,
+    "symbol": "sofa",
+    "color": "#8a94a0",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    },
+    "seatHeight": 42
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-coffee-table",
+    "name": "שולחן סלון",
+    "category": "table",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 100,
+     "d": 55
+    },
+    "height": 40,
+    "symbol": "rect",
+    "color": "#a0763f",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-tv-console",
+    "name": "מזנון טלוויזיה",
+    "category": "storage",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 160,
+     "d": 40
+    },
+    "height": 50,
+    "symbol": "rect",
+    "color": "#b9b0ad",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-plant-small",
+    "name": "עציץ קטן",
+    "category": "plant",
+    "kind": "custom",
+    "defaultLayer": "decor",
+    "footprint": {
+     "shape": "ellipse",
+     "w": 28,
+     "d": 28
+    },
+    "height": 45,
+    "symbol": "plant",
+    "color": "#2f7d4a",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-bed-double",
+    "name": "מיטה זוגית 160×200",
+    "category": "bed",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 172,
+     "d": 208
+    },
+    "height": 95,
+    "symbol": "bed",
+    "color": "#8d8d8d",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-nightstand",
+    "name": "שידת לילה",
+    "category": "storage",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 45,
+     "d": 40
+    },
+    "height": 50,
+    "symbol": "rect",
+    "color": "#a0763f",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-wardrobe",
+    "name": "ארון בגדים",
+    "category": "storage",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 120,
+     "d": 60
+    },
+    "height": 220,
+    "symbol": "closet",
+    "color": "#d8d5ce",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   }
+  ],
+  "items": [
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-sofa-2",
+    "productId": "pr-sofa-2",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-coffee-table",
+    "productId": "pr-coffee-table",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-tv-console",
+    "productId": "pr-tv-console",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-plant-small",
+    "productId": "pr-plant-small",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-bed-double",
+    "productId": "pr-bed-double",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-nightstand",
+    "productId": "pr-nightstand",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-wardrobe",
+    "productId": "pr-wardrobe",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   }
+  ],
+  "placements": [
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-sofa-2",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-sofa-2",
+    "layer": "furniture",
+    "x": 240,
+    "y": 330,
+    "rotation": 180,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-coffee-table",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-coffee-table",
+    "layer": "furniture",
+    "x": 240,
+    "y": 230,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-tv-console",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-tv-console",
+    "layer": "furniture",
+    "x": 240,
+    "y": 22,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-plant-small",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-plant-small",
+    "layer": "decor",
+    "x": 30,
+    "y": 30,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-bed-double",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-bed-double",
+    "layer": "furniture",
+    "x": 656,
+    "y": 110,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-nightstand",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-nightstand",
+    "layer": "furniture",
+    "x": 560,
+    "y": 25,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-wardrobe",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-wardrobe",
+    "layer": "furniture",
+    "x": 760,
+    "y": 370,
+    "rotation": 180,
+    "mirror": false,
+    "overrides": {}
+   }
+  ]
+ }
+}
