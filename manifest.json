@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.0.1",
+  "engine": "0.0.2-t8",
   "schema": 0,
   "minShell": 1,
   "homeTitle": "הבית שלי",
@@ -37,6 +37,16 @@
       "path": "engine/data.json",
       "sha256": "e09f95689721281dbb729c10d3008e6967221236865dc32c46eefddfed004e20",
       "bytes": 63
+    },
+    {
+      "path": "engine/AGENT.md",
+      "sha256": "b65e19f2def3515728a6f694109cf54ba0b9107908acf046ae51f69c520c819d",
+      "bytes": 273
+    },
+    {
+      "path": "engine/guides/hello.md",
+      "sha256": "4650ac330782e5453f167ae1d91a2915711425829b1dd9eada5ed53647aed13e",
+      "bytes": 267
     }
   ],
   "removed": []
