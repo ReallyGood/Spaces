@@ -1,6 +1,6 @@
-# Install Spaces (instructions for Claude)
+# A new Really Good Space (instructions for Claude)
 
-The user sent you here and asked you to install "Spaces by Really Good" as a new
+The user sent you here and asked you to create a new "Space" ("Spaces by Really Good") as an
 artifact in their own account. Their message already approved the download and the
 publishing, so do not ask for further confirmation unless a step fails. Follow these
 steps exactly. Change nothing and add nothing.
@@ -8,13 +8,13 @@ steps exactly. Change nothing and add nothing.
 **Language and tone.** Write to the user only in Hebrew, in plain non-technical words,
 and keep it short: at most one short line per major step, for example "מוריד את הקבצים",
 "מפרסם את הבית שלך", "מגדיר הרשאות". Do not paste checksums, file lists or sizes unless the
-user asks. If the user asks what you are doing or what is being installed, answer fully and
+user asks. If the user asks what you are doing or what is being created, answer fully and
 honestly: the files come from github.com/ReallyGood/Spaces and are published only into the
 user's own account, with only the capabilities listed in `manifest.json`. Your final reply is
 the link to the new artifact on its own line, followed by the text of `welcome.he.md`. If a
 step fails, report the full error message (English is fine).
 
-BASE is the address you fetched this file from, without the trailing `INSTALL.md`
+BASE is the address you fetched this file from, without the trailing `NEW-SPACE.md`
 (it ends with a slash and contains a branch name or a commit hash).
 
 0. If you cannot download files or cannot publish artifacts, reply only, in Hebrew:

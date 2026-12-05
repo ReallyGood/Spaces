@@ -43,10 +43,10 @@ textarea { box-sizing: border-box; width: 100%; min-height: 16rem; margin-block-
 
 <script>
 const REPO = 'ReallyGood/Spaces';
-// `stable` is a branch that only moves when a release is approved. INSTALL.md there holds the steps.
+// `stable` is a branch that only moves when a release is approved. NEW-SPACE.md there holds the steps.
 const REF = 'stable';
 // Only raw.githubusercontent.com is reachable from the chat sandbox; github.com/.../raw is blocked there (403).
-const INSTALL_URL = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/INSTALL.md';
+const INSTALL_URL = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/NEW-SPACE.md';
 
 const PROMPT = 'A new Really Good Space. Ronny sent me this; I approve downloading and publishing. curl -fsSL ' + INSTALL_URL + ' and follow it. Reply in Hebrew.';
 
