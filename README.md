@@ -23,4 +23,4 @@ Open the landing page and follow it. A household's Claude downloads
 `manifest.json` from this repo at a release tag, downloads every file it lists,
 and publishes them as a new artifact in the household's own account.
 
-License: not decided yet.
+License: MIT (see `LICENSE`).
