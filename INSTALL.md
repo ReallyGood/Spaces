@@ -58,4 +58,5 @@ print(json.dumps({"title": m["homeTitle"], "capabilities": m["homeCapabilities"]
    For any other failure, stop and report the full error message. Do not rewrite or edit
    the files and do not try another way.
 5. Download `BASE + "welcome.he.md"`. Reply with the link to the new artifact, then that
-   text exactly as written. Do not add a list of files, sizes or checksums.
+   text exactly as written, except that `{HOME_URL}` is replaced with the link to the new
+   artifact. Do not add a list of files, sizes or checksums.
