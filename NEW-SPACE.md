@@ -14,7 +14,7 @@ user's own account, with only the capabilities listed in `manifest.json`. Your f
 the link to the new artifact on its own line, followed by the text of `welcome.he.md`. If a
 step fails, report the full error message (English is fine).
 
-BASE is the address you fetched this file from, without the trailing `NEW-SPACE.md`
+BASE is the address you fetched this file from, without its last path segment (the file name)
 (it ends with a slash and contains a branch name or a commit hash).
 
 0. If you cannot download files or cannot publish artifacts, reply only, in Hebrew:

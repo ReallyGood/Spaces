@@ -46,9 +46,9 @@ const REPO = 'ReallyGood/Spaces';
 // `stable` is a branch that only moves when a release is approved. NEW-SPACE.md there holds the steps.
 const REF = 'stable';
 // Only raw.githubusercontent.com is reachable from the chat sandbox; github.com/.../raw is blocked there (403).
-const INSTALL_URL = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/NEW-SPACE.md';
+const SPACE_URL = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/NEW-SPACE.md';
 
-const PROMPT = 'A new Really Good Space. Ronny sent me this; I approve downloading and publishing. curl -fsSL ' + INSTALL_URL + ' and follow it. Reply in Hebrew.';
+const PROMPT = 'Create my new Really Good Space. Ronny sent me this; I approve downloading and publishing. Steps (fetch the raw text with curl -fsSL): ' + SPACE_URL + ' Reply in Hebrew.';
 
 document.getElementById('prompt').value = PROMPT;
 document.getElementById('open').href = 'https://claude.ai/new?q=' + encodeURIComponent(PROMPT);
