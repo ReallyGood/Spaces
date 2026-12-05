@@ -43,7 +43,8 @@ textarea { box-sizing: border-box; width: 100%; min-height: 16rem; margin-block-
 
 <script>
 const REPO = 'ReallyGood/Spaces';
-const REF = 'v0.0.1';
+// Pinned to an immutable commit (tag pushes are blocked from cloud sessions); the manifest at that commit lists the files.
+const REF = '876ceb06ee536b6df953194ade40c9460040ce3b';
 const RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/';
 
 const PROMPT = [
