@@ -43,11 +43,18 @@ print(json.dumps({"title": m["homeTitle"], "capabilities": m["homeCapabilities"]
 
 2. Publish everything under `./spaces-home/` as one new artifact with your publish tool:
    `index.html` at the root and the other files at their paths. Use `title` from the
-   printed line as the artifact title and declare only the `capabilities` from it.
-3. If the publish tool only refuses a file path (for example "files under /tmp are not
+   printed line as the artifact title.
+3. Declare the capabilities. The publish tool normally has no capabilities parameter
+   (if yours has one, use it). Otherwise use the separate declaration tools: call
+   `read_declaration` for the new artifact, then `declare_capabilities` with the
+   `capabilities` object from the printed line as the whole declaration (exactly those
+   and nothing else) and the `base_version` that `read_declaration` returned. Then call
+   `read_declaration` once more and check that the capabilities are there. This step is
+   required: a home without them shows a warning row on its page.
+4. If the publish tool only refuses a file path (for example "files under /tmp are not
    attached"), copy the same unchanged files into a folder it accepts and publish again.
    That is not a failure of these steps, and you do not need to ask the user.
    For any other failure, stop and report the full error message. Do not rewrite or edit
    the files and do not try another way.
-4. Download `BASE + "welcome.he.md"`. Reply with the link to the new artifact, then that
+5. Download `BASE + "welcome.he.md"`. Reply with the link to the new artifact, then that
    text exactly as written. Do not add a list of files, sizes or checksums.
