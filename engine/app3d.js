@@ -77,7 +77,7 @@ function create(container, hooks){
   // the sun sits low in the west-south-west, so it is visible from the western windows; the light comes from the same direction
   const CFG = window.SPACES_CONFIG || {};   // per-home settings from index.html; defaults keep the original look
   const SUN_DIR = dirOf(CFG.sunAz ?? 245, CFG.sunAlt ?? 32), MOON_DIR = dirOf(CFG.moonAz ?? 330, CFG.moonAlt ?? 28);
-  gDay.add(sprite(glowTex('rgba(255,253,240,1)', 'rgba(255,226,160,.35)'), 60, SUN_DIR.clone().multiplyScalar(SKY_R * 0.9)));
+  const sunSprite = sprite(glowTex('rgba(255,253,240,1)', 'rgba(255,226,160,.35)'), 60, SUN_DIR.clone().multiplyScalar(SKY_R * 0.9)); gDay.add(sunSprite);
   const cloudTex = canvasTex((g, s) => { g.clearRect(0, 0, s, s); for (let i = 0; i < 9; i++){ const x = s * (0.2 + Math.random() * 0.6), y = s * (0.45 + Math.random() * 0.15), r = s * (0.12 + Math.random() * 0.14);
       const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(0.6, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, s, s) } }, 256);
   for (let i = 0; i < 18; i++){ const d = dirOf(i * 20 + Math.random() * 12, 9 + Math.random() * 22), m = sprite(cloudTex, 1, d.multiplyScalar(SKY_R * 0.8), 0.92); m.scale.set(46 + Math.random() * 40, 20 + Math.random() * 12, 1); gClouds.add(m) }
@@ -85,9 +85,14 @@ function create(container, hooks){
     for (let i = 0; i < n; i++){ const d = dirOf(Math.random() * 360, Math.asin(Math.random()) * 180 / Math.PI * 0.98 + 1).multiplyScalar(SKY_R * 0.95); pos.set([d.x, d.y, d.z], i * 3); const b = 0.55 + Math.random() * 0.45; col.set([b, b, b * (0.92 + Math.random() * 0.1)], i * 3) }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     gNight.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 1.8, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false, fog: false }))) }
-  { const mp = MOON_DIR.clone().multiplyScalar(SKY_R * 0.85);
-    gNight.add(sprite(glowTex('rgba(235,240,255,.55)', 'rgba(150,170,220,.12)'), 46, mp));
-    const moon = new THREE.Mesh(new THREE.SphereGeometry(3.4, 24, 16), new THREE.MeshBasicMaterial({ color: 0xf1efe6, fog: false })); moon.position.copy(mp); gNight.add(moon) }
+  const moonParts = [];
+  { const mp = MOON_DIR.clone().multiplyScalar(SKY_R * 0.85), glow = sprite(glowTex('rgba(235,240,255,.55)', 'rgba(150,170,220,.12)'), 46, mp); gNight.add(glow);
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(3.4, 24, 16), new THREE.MeshBasicMaterial({ color: 0xf1efe6, fog: false })); moon.position.copy(mp); gNight.add(moon); moonParts.push(glow, moon) }
+  /* structure.sky = {sunAz, sunAlt, moonAz, moonAlt} (degrees; azimuth 0 = plan north, 90 = east): where the sun and moon stand for this space */
+  let skyKey = '';
+  const setSkyDirs = sky => { const k = JSON.stringify(sky || null); if (k === skyKey) return; skyKey = k; const a = sky || {};
+    SUN_DIR.copy(dirOf(a.sunAz ?? CFG.sunAz ?? 245, a.sunAlt ?? CFG.sunAlt ?? 32)); MOON_DIR.copy(dirOf(a.moonAz ?? CFG.moonAz ?? 330, a.moonAlt ?? CFG.moonAlt ?? 28));
+    sunSprite.position.copy(SUN_DIR).multiplyScalar(SKY_R * 0.9); moonParts.forEach(m => m.position.copy(MOON_DIR).multiplyScalar(SKY_R * 0.85)) };
   const roomLights = new THREE.Group(); scene.add(roomLights);
   const SKY = {
     day: { top: 0x3f7fcf, mid: 0xa8cdee, bot: 0xdfe6e4, fog: 0xc9d9e3, hemi: [0xffffff, 0x8d8475, 0.75], light: [0xfff4e2, 1.9], dir: SUN_DIR, ground: 0xcfd3cc, ceil: 0.55, exposure: 1.05 },
@@ -912,7 +917,7 @@ function create(container, hooks){
     update({ structure, items, selected, cut, doors = true, finishes = null, wallFinishes = null, wallSel = null, doorOpenings = [], marks = [] }){
       st.doorProd = new Set(doorOpenings);
       const sKey = structure.id + ':' + structure.updatedAt + ':' + (doors ? 1 : 0) + ':' + st.view + ':' + [...st.doorProd].sort().join(',') + ':' + JSON.stringify(finishes || {}) + JSON.stringify(wallFinishes || {});
-      const first = !st.structure; st.cut = cut; st.doors = doors; st.finishes = finishes; st.wallFinishes = wallFinishes; st.structure = structure;
+      const first = !st.structure; st.cut = cut; st.doors = doors; st.finishes = finishes; st.wallFinishes = wallFinishes; st.structure = structure; { const sk0 = skyKey; setSkyDirs(structure?.sky); if (sk0 !== skyKey && !first && st.span){ placeLight(); st.dirty = st.shadowDirty = true } }
       if (sKey !== st.structKey){ buildStructure(structure); tuneEnv(gStruct);
         // static structure pieces (floors, frames, sills, curbs…) merge too; walls stay separate (wall picking, per-face finishes, cutaway)
         try { const keep = new Set([...(st.upperMeshes || []), ...(st.leafMeshes || []), ...(st.wallMeshes || [])]);

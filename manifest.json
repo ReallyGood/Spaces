@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.3",
+  "engine": "0.1.4",
   "schema": 1,
   "homeTitle": "הבית שלי",
   "homeCapabilities": {
@@ -8,7 +8,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "חלל חדש ומחיקת חלל מתוך האפליקציה, הסרת תמונת הראשי תיבות, הנחיות לכמה חללים ב-Home אחד, בדיקת עדכונים בתחילת כל שיחה.",
+  "changes": "כיוון השמש והירח לכל חלל (structure.sky) במקום ערכים קבועים: הצללים והאור נכנסים מהחלונות הנכונים.",
   "files": [
     {
       "path": "index.html",
@@ -27,8 +27,8 @@
     },
     {
       "path": "engine/app3d.js",
-      "sha256": "1d1d7a2e22a80b3a0e67ec31f6085829d53adb4691ba98db1be3a0129a224990",
-      "bytes": 109568
+      "sha256": "2d7bac9f50882c7a881b7af4e5f3ebc3eac520060ee8da05fd35c1ba7d1c4a23",
+      "bytes": 110412
     },
     {
       "path": "engine/engine.css",
@@ -77,8 +77,8 @@
     },
     {
       "path": "engine/schema.md",
-      "sha256": "f766183d774529d823c505bfbfd599a7bbdfc77224b66aa2dfb9109110623cf8",
-      "bytes": 4285
+      "sha256": "fc086c331f35c2e0b09696435b8e4310efeff12e5f8853e6c66ffd9bccc829f5",
+      "bytes": 4488
     },
     {
       "path": "engine/seed/catalog.json",

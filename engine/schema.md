@@ -5,7 +5,7 @@ All rows: `id`, `schemaVersion: 1`, `createdAt`, `updatedAt`.
 | Table | Fields that matter |
 |---|---|
 | `spaces` | `name`, `subtitle`, `type` (home/office), `activeStructureId`, `sortOrder` |
-| `structures` | `spaceId`, `name`, `units: "cm"`, `bounds {x,y,w,h}` (the drawing area), `northAngle`, `geometry`, `sources[]` (short notes shown in the plan panel), `underlay?` |
+| `structures` | `spaceId`, `name`, `sky?` (`{sunAz, sunAlt, moonAz, moonAlt}` degrees, azimuth 0 = plan north, 90 = east; where the sun and moon stand in 3D; ask which way the main windows face and set the sun so it shines through them), `units: "cm"`, `bounds {x,y,w,h}` (the drawing area), `northAngle`, `geometry`, `sources[]` (short notes shown in the plan panel), `underlay?` |
 | `scenarios` | `spaceId`, `structureId`, `parentId` (null = current state), `kind` (current/proposal), `name`, `finishes {roomId: {floor, wall}}`, `wallFinishes {"wallId:side:roomId[:zone]": finish}` |
 | `products` | the shared design: `name`, `category`, `kind` (catalog/custom), `defaultLayer`, `footprint {shape: rect/ellipse/pebble, w, d}`, `height`, `seatHeight?`, `elev?`, `symbol`, `color`, `model?`, `light?`, `notes` |
 | `items` | one physical object: `productId`, `label?`, `homeSpaceId`, `notes` |
