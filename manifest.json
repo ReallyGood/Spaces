@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.9",
+  "engine": "0.1.10",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "שורת הקרדיט בתפריט ״⋯״ מתחת לכפתור המחיקה, עם קישורים לריפו ולאתר Really Good.",
+  "changes": "מחיקת חלל רק מרשימת החללים (הוסרה הכפילות מתפריט ״⋯״).",
   "files": [
     {
       "path": "index.html",
@@ -23,8 +23,8 @@
     },
     {
       "path": "engine/app.js",
-      "sha256": "0a8a7e438d9f1dc4220d12cf13f8fc82f4d6d199ba73059fc39800826ec6b385",
-      "bytes": 202764
+      "sha256": "51a42f1cbe3adc484db0522df12534db5dfee42db5ef3cae583f43d85945780d",
+      "bytes": 202036
     },
     {
       "path": "engine/app3d.js",
