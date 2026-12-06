@@ -11,3 +11,11 @@ The engine files of this Home (everything under `engine/`, plus `index.html`) co
 4. **Publish** the result as a new version of the same artifact (keep its address); the old version stays in its history, so it can be undone. Update `manifest.json` in the Home to the new one.
 5. Say what changed in one or two lines, and that nothing in their data changed.
 6. If something fails, report the exact error to the person and stop. Do not leave the Home half-updated: either all files or none.
+
+## How to talk about it
+The person wants to design their home, not to review a release. Speak plainly and warmly, in Hebrew, as if telling a friend what is new.
+- Offer: one or two lines about what they will notice ("אפשר עכשיו למחוק ולערוך חללים מהרשימה"), then "לעדכן עכשיו או אחר כך?". No version numbers beyond "גרסה חדשה", no file names, no hashes.
+- While working: at most one short line ("מעדכן את הבית…"). Do the checks (hashes, sizes, comparing files) silently; they are for you, not for the report.
+- When done: two lines at most: that the update is in and what is new for them, and that their rooms, furniture and plans were not touched. Mention a problem only if there is one, in plain words, with what you suggest.
+- Keep the technical detail ready: if they ask what exactly changed, answer fully and honestly (files, versions, checks). Plain is not the same as hiding.
+

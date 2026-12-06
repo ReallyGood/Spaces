@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.6",
+  "engine": "0.1.7",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "בדיקת עדכונים עובדת גם כשחסרה כתובת מקור ב-manifest (ברירת מחדל: stable).",
+  "changes": "העדכונים מוסברים עכשיו בשפה פשוטה, בלי פרטים טכניים שלא צריך.",
   "files": [
     {
       "path": "index.html",
@@ -18,8 +18,8 @@
     },
     {
       "path": "engine/AGENT.md",
-      "sha256": "92efe600b4f49fcb82b088cb830ce2a4f184f238fe3fc594c66d15b40e2d1d8b",
-      "bytes": 5613
+      "sha256": "9eb8a2129769e548d8cee40e9d65f3f50da8eb37188ea13c3b9d2f1e68e6226f",
+      "bytes": 5875
     },
     {
       "path": "engine/app.js",
@@ -68,8 +68,8 @@
     },
     {
       "path": "engine/guides/update.md",
-      "sha256": "1ec067fa1123795ff59ee24d8b83f5d774fc088149f692e2788f9f4fd5632daf",
-      "bytes": 1830
+      "sha256": "4c4daf43d338eb4b19db8ec2727e4f0f9820ba47ebdad57042f12e5b10e6284c",
+      "bytes": 2785
     },
     {
       "path": "engine/model-spec.md",
