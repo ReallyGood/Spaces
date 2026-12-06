@@ -371,3 +371,4 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:30px !importan
 .calbar input{width:90px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:14px}
 .welcome{max-width:460px;text-align:start;line-height:1.55}.welcome b{display:block;font-size:20px;margin-bottom:10px}.welcome p{margin:6px 0;color:var(--muted)}
 .wbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wbtns input{flex:1 1 100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px}.wmsg{margin-top:10px;color:var(--danger);font-size:13px}
+.side:empty{display:none}
