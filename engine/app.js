@@ -630,6 +630,8 @@ function renderPop(){
     pop.innerHTML += `<button class="opt" id="saveViewBtn" ${t&&!c0.store?'':'disabled'}><span class="glyph">${I.plus}</span><span><span class="ttl">שמירת התצוגה</span><br><span class="s">${t?'החדר או הפריט הנבחר, במצב ובמבט הנוכחיים':'בחר חדר או פריט קודם'}</span></span></button>`
       + (S.views.length?`<h4>תצוגות שמורות</h4>`+S.views.slice(0,12).map(v=>`<div class="vrow"><button type="button" class="opt vgo" data-view="${esc(v.id)}"><span><span class="ttl">${esc(v.name)}</span><br><span class="s">${v.mode==='3d'?(v.view==='walk'?'תלת־ממד · הליכה':'תלת־ממד · מבט־על'):v.mode==='design'?'עיצוב':'תכנית'}</span></span></button><button type="button" class="icon-btn vdel" data-vdel="${esc(v.id)}" aria-label="מחיקה" title="מחיקה (קליק נוסף לאישור)">${I.trash}</button></div>`).join(''):'');
     $('#exportBtn').onclick=exportBundle;
+    { const f=document.createElement('div'); f.className='verline'; f.textContent=ENGINE_VER?`Spaces by Really Good · גרסה ${ENGINE_VER}`:'Spaces by Really Good'; pop.appendChild(f);
+      if(ENGINE_VER===null) loadEngineVer().then(v=>{ if(v) f.textContent=`Spaces by Really Good · גרסה ${v}` }) }
     { const sp=current().space; if (sp){ const b=document.createElement('button'); b.className='opt'; b.id='delSpaceBtn'; b.innerHTML=`<span class="glyph">${I.x||'×'}</span><span><span class="ttl">מחיקת החלל "${esc(sp.name)}"</span><br><span class="s">מוחק את החלל, ההדמיות והפריטים שלו. אי אפשר לשחזר</span></span>`; pop.appendChild(b);
       b.onclick=async()=>{ if(!armed('delsp')){ S.armed={key:'delsp',t:performance.now()}; b.classList.add('armed'); b.querySelector('.s').textContent='קליק נוסף למחיקה סופית'; return } S.armed=null; try{ await deleteSpace(sp.id); closePop(); render() }catch(e){ toast('המחיקה נכשלה: '+(e?.message||e)) } } } }
     $('#saveViewBtn').onclick=saveView;
@@ -1744,6 +1746,10 @@ svg.addEventListener('pointermove',e=>{ if(CAL.mode!=='move'||!CAL.drag) return;
   if(d.el){ d.el.setAttribute('x',nx); d.el.setAttribute('y',ny); if(d.u.rot) d.el.setAttribute('transform',`rotate(${d.u.rot} ${nx+d.u.w/2} ${ny+d.u.h/2})`) } },true);
 svg.addEventListener('pointerup',e=>{ if(CAL.mode!=='move'||!CAL.drag) return; e.stopImmediatePropagation(); const d=CAL.drag; CAL.drag=null; if(d.nx!=null) saveUnderlay({x:Math.round(d.nx*10)/10,y:Math.round(d.ny*10)/10},'הזזת תכנית מקור') },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&CAL.mode) calStop() });
+
+/* the installed engine version, read from the Home's manifest.json (shown at the end of the ⋯ menu) */
+let ENGINE_VER=null;
+async function loadEngineVer(){ try{ const r=await fetch(new URL('../manifest.json',ENGINE_BASE)); if(r.ok){ const m=await r.json(); ENGINE_VER=m.engine||''; return ENGINE_VER } }catch{} ENGINE_VER=''; return '' }
 
 /* delete a whole space with its structures, scenarios, placements and items (products stay in the shared catalog) */
 async function deleteSpace(spId){ const scs=all('scenarios').filter(x=>x.spaceId===spId).map(x=>x.id), scSet=new Set(scs);

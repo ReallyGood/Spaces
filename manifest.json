@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.7",
+  "engine": "0.1.8",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "העדכונים מוסברים עכשיו בשפה פשוטה, בלי פרטים טכניים שלא צריך.",
+  "changes": "בתחתית תפריט ״⋯״ מוצגת עכשיו גרסת המנוע.",
   "files": [
     {
       "path": "index.html",
@@ -23,8 +23,8 @@
     },
     {
       "path": "engine/app.js",
-      "sha256": "db6e4eccf5494d7a1a125191ffb3c9876220e4d8aef0142bf93261047447db1c",
-      "bytes": 201991
+      "sha256": "b2510f4bec1e67dbfe018906e07abd794779c69273f06c3d7d3e67d22dd8ed46",
+      "bytes": 202641
     },
     {
       "path": "engine/app3d.js",
@@ -33,8 +33,8 @@
     },
     {
       "path": "engine/engine.css",
-      "sha256": "9493cdae0582e2c6c1f435fa8d77fe1d90b92648a8e25c1e25293516e1b73d41",
-      "bytes": 30665
+      "sha256": "4aacee4b7e7de2a74ee46cb5321295663a532a5ff70e2483d232f2659ff39cb8",
+      "bytes": 30798
     },
     {
       "path": "engine/guides/design-from-photos.md",
