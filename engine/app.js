@@ -556,7 +556,6 @@ async function attachTo(p, hostId){ await savePl(p, {x:p.x, y:p.y, rotation:p.ro
 /* ---------- header + popovers ---------- */
 function renderHeader(c){
   $('#spaceName').textContent = c.space?.name || '—';
-  $('#mark').textContent = (c.space?.name||'ח').trim()[0];
   $('#scenName').textContent = c.scen?.name || '—';
   const chip=$('#scenChip'); chip.textContent = c.scen ? (c.scen.kind==='current'?'מצב נוכחי':'הצעה') : ''; chip.className='chip'+(c.scen?.kind==='current'?'':' ghost');
   chip.hidden = !c.scen || c.scen.name==='מצב נוכחי';
@@ -585,7 +584,10 @@ function renderPop(){
   if (popKind==='space'){
     pop.innerHTML = `<h4>חללים</h4>` + c.spaces.map(s=>{ const n=all('scenarios').filter(x=>x.spaceId===s.id).length;
       return `<button class="opt" data-space="${esc(s.id)}" aria-current="${s.id===c.space?.id}"><span class="glyph">${s.type==='office'?I.office:I.home}</span><span><span class="ttl">${esc(s.name)}</span><br><span class="s">${esc(s.subtitle||'')} · ${n} הדמיות</span></span></button>` }).join('')
-      + `<hr><button class="opt" disabled><span class="glyph">${I.plus}</span><span><span class="ttl">חלל חדש</span><br><span class="s">בקרוב: בית קודם, הבית של ההורים, משרד</span></span></button>`;
+      + `<hr><button class="opt" id="nsOpen"><span class="glyph">${I.plus}</span><span><span class="ttl">חלל חדש</span><br><span class="s">בית נוסף, משרד, הבית של ההורים</span></span></button>`;
+    $('#nsOpen').onclick=()=>{ pop.innerHTML=`<h4>חלל חדש</h4><div class="ns"><input id="nsName" placeholder="שם (למשל: הבית של ההורים)" maxlength="60"><div class="ns-t"><label><input type="radio" name="nsT" value="home" checked> בית</label><label><input type="radio" name="nsT" value="office"> משרד</label></div><button class="pbtn pri" id="nsGo">יצירה</button><div class="wmsg" id="nsMsg"></div><p class="s">החלל נוצר ריק. כדי לבנות אותו מתכנית, פתחו שיחה בפרויקט של הבית וכתבו "בוא נבנה את החלל החדש מתכנית".</p></div>`;
+      $('#nsName').focus();
+      $('#nsGo').onclick=async()=>{ const name=($('#nsName').value||'').trim(); if(!name){ $('#nsMsg').textContent='צריך שם'; return } try{ $('#nsMsg').textContent='יוצר…'; await createEmptySpace(name,pop.querySelector('[name=nsT]:checked').value); closePop(); render() }catch(e){ $('#nsMsg').textContent='היצירה נכשלה: '+(e?.message||e) } } };
     pop.querySelectorAll('[data-space]').forEach(b=>b.onclick=()=>{ UI.spaceId=b.dataset.space; UI.scenarioId=null; S.sel.clear(); HOME=null; closePop(); render() });
   } else if (popKind==='scen'){
     const counts=new Map(c.scens.map(s=>[s.id,effRows(s.id).size]));
@@ -622,6 +624,8 @@ function renderPop(){
     pop.innerHTML += `<button class="opt" id="saveViewBtn" ${t&&!c0.store?'':'disabled'}><span class="glyph">${I.plus}</span><span><span class="ttl">שמירת התצוגה</span><br><span class="s">${t?'החדר או הפריט הנבחר, במצב ובמבט הנוכחיים':'בחר חדר או פריט קודם'}</span></span></button>`
       + (S.views.length?`<h4>תצוגות שמורות</h4>`+S.views.slice(0,12).map(v=>`<div class="vrow"><button type="button" class="opt vgo" data-view="${esc(v.id)}"><span><span class="ttl">${esc(v.name)}</span><br><span class="s">${v.mode==='3d'?(v.view==='walk'?'תלת־ממד · הליכה':'תלת־ממד · מבט־על'):v.mode==='design'?'עיצוב':'תכנית'}</span></span></button><button type="button" class="icon-btn vdel" data-vdel="${esc(v.id)}" aria-label="מחיקה" title="מחיקה (קליק נוסף לאישור)">${I.trash}</button></div>`).join(''):'');
     $('#exportBtn').onclick=exportBundle;
+    { const sp=current().space; if (sp){ const b=document.createElement('button'); b.className='opt'; b.id='delSpaceBtn'; b.innerHTML=`<span class="glyph">${I.x||'×'}</span><span><span class="ttl">מחיקת החלל "${esc(sp.name)}"</span><br><span class="s">מוחק את החלל, ההדמיות והפריטים שלו. אי אפשר לשחזר</span></span>`; pop.appendChild(b);
+      b.onclick=async()=>{ if(!armed('delsp')){ S.armed={key:'delsp',t:performance.now()}; b.classList.add('armed'); b.querySelector('.s').textContent='קליק נוסף למחיקה סופית'; return } S.armed=null; try{ await deleteSpace(sp.id); closePop(); render() }catch(e){ toast('המחיקה נכשלה: '+(e?.message||e)) } } } }
     $('#saveViewBtn').onclick=saveView;
     pop.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{ const v=S.views.find(x=>x.id===b.dataset.view); closePop(); if(v) openView(v) });
     pop.querySelectorAll('[data-vdel]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const k='vdel:'+b.dataset.vdel;
@@ -1735,6 +1739,22 @@ svg.addEventListener('pointermove',e=>{ if(CAL.mode!=='move'||!CAL.drag) return;
 svg.addEventListener('pointerup',e=>{ if(CAL.mode!=='move'||!CAL.drag) return; e.stopImmediatePropagation(); const d=CAL.drag; CAL.drag=null; if(d.nx!=null) saveUnderlay({x:Math.round(d.nx*10)/10,y:Math.round(d.ny*10)/10},'הזזת תכנית מקור') },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&CAL.mode) calStop() });
 
+/* delete a whole space with its structures, scenarios, placements and items (products stay in the shared catalog) */
+async function deleteSpace(spId){ const scs=all('scenarios').filter(x=>x.spaceId===spId).map(x=>x.id), scSet=new Set(scs);
+  for (const t of ['placements']) for (const r of all(t)) if (scSet.has(r.scenarioId)) await del(t,r.id);
+  for (const id of scs) await del('scenarios',id);
+  for (const r of all('structures')) if (r.spaceId===spId) await del('structures',r.id);
+  for (const r of all('items')) if (r.homeSpaceId===spId) await del('items',r.id);
+  await del('spaces',spId); UI.spaceId=null; UI.scenarioId=null; S.sel.clear(); HOME=null }
+
+/* a new empty space (structure + current scenario) inside this Home; the same Home holds all of a household's spaces */
+async function createEmptySpace(name,type){ const t0=nowIso(), spId=newId('sp'), stId=newId('st'), scId=newId('sc'), base={schemaVersion:SCHEMA_VERSION,createdAt:t0,updatedAt:t0};
+  const n=Math.max(0,...all('spaces').map(x=>x.sortOrder||0))+1;
+  await S.repo.put('structures',{...base,id:stId,spaceId:spId,name:'מבנה בסיס',units:'cm',origin:'inner face of west wall × inner face of north wall; +x east, +y south',bounds:{x:-100,y:-100,w:1200,h:900},northAngle:0,geometry:{walls:[],openings:[],rooms:[],outdoor:[],annotations:{dimensions:[]}},sources:[]});
+  await S.repo.put('scenarios',{...base,id:scId,spaceId:spId,structureId:stId,parentId:null,kind:'current',name:'מצב נוכחי',notes:null,finishes:{},wallFinishes:{}});
+  await S.repo.put('spaces',{...base,id:spId,name,subtitle:'',type:type==='office'?'office':'home',activeStructureId:stId,sortOrder:n});
+  UI.spaceId=spId; UI.scenarioId=null; S.sel.clear(); HOME=null; return spId }
+
 /* ---------- first run: an empty Home offers a new space or the demo ---------- */
 function showWelcome(){ const ld=$('#loading'); ld.hidden=false; svg.replaceChildren(); $('#side').innerHTML=''; $('#insp').hidden=true;
   if (ld.dataset.welcome==='1') return; ld.dataset.welcome='1';
@@ -1744,12 +1764,7 @@ function showWelcome(){ const ld=$('#loading'); ld.hidden=false; svg.replaceChil
     <div class="wbtns"><input id="wName" placeholder="שם הבית (למשל: הדירה שלנו)" maxlength="60"><button class="pbtn pri" id="wNew">יצירת בית ריק</button><button class="pbtn" id="wDemo">לנסות בית לדוגמה</button></div>
     <div class="wmsg" id="wMsg"></div></div>`;
   const msg=t=>{ $('#wMsg').textContent=t||'' }, t0=nowIso();
-  $('#wNew').onclick=async()=>{ try{ const name=($('#wName').value||'').trim()||'הבית שלי', spId=newId('sp'), stId=newId('st'), scId=newId('sc'), base={schemaVersion:SCHEMA_VERSION,createdAt:t0,updatedAt:t0};
-      msg('יוצר…');
-      await S.repo.put('structures',{...base,id:stId,spaceId:spId,name:'מבנה בסיס',units:'cm',origin:'inner face of west wall × inner face of north wall; +x east, +y south',bounds:{x:-100,y:-100,w:1200,h:900},northAngle:0,geometry:{walls:[],openings:[],rooms:[],outdoor:[],annotations:{dimensions:[]}},sources:[]});
-      await S.repo.put('scenarios',{...base,id:scId,spaceId:spId,structureId:stId,parentId:null,kind:'current',name:'מצב נוכחי',notes:null,finishes:{},wallFinishes:{}});
-      await S.repo.put('spaces',{...base,id:spId,name,subtitle:'',type:'home',activeStructureId:stId,sortOrder:1});
-    }catch(e){ msg('היצירה נכשלה: '+(e?.message||e)) } };
+  $('#wNew').onclick=async()=>{ try{ msg('יוצר…'); await createEmptySpace(($('#wName').value||'').trim()||'הבית שלי','home') }catch(e){ msg('היצירה נכשלה: '+(e?.message||e)) } };
   $('#wDemo').onclick=async()=>{ try{ msg('טוען דוגמה…'); const r=await fetch(new URL('seed/demo.json',ENGINE_BASE)); if(!r.ok) throw new Error('HTTP '+r.status); const b=await r.json();
       for (const t of ['structures','scenarios','products','items','placements','spaces']) for (const row of (b.tables[t]||[])) await S.repo.put(t,row);
     }catch(e){ msg('הטעינה נכשלה: '+(e?.message||e)) } } }

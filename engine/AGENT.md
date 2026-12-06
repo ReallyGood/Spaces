@@ -24,6 +24,11 @@ If nothing matches, say what you can do in one line and ask. Do not improvise ch
 - If these tools are missing, say so in one plain Hebrew line: Spaces needs a paid Claude plan and the Home must be opened from the owner's own account. Stop there.
 - Tables: `spaces`, `structures`, `scenarios`, `products`, `items`, `placements`, plus `views`. Row shapes: `engine/schema.md`. The person usually has one space and one scenario ("מצב נוכחי"); find them by listing, never assume ids.
 
+## One Home, many spaces
+- A **Home** is one artifact with one database and **one Claude project**. It can hold several **spaces** (this home, the parents' home, an office…): each is a row in `spaces` with its own structure and scenarios. Products (the catalog) are shared by all spaces of the Home.
+- The person creates an empty space from the page (menu next to the name → "חלל חדש"), or asks you. Every request names a space, or means the one open in the page; if the Home has several spaces and it is unclear which one, ask in one line. Never mix rows of different spaces: filter by `spaceId` / `homeSpaceId`, and a scenario belongs to exactly one space.
+- A **separate Home** (its own artifact) is only for a different owner or a different sharing circle, for example a relative who manages their own spaces. That is a second run of the creation link, and it needs its **own new project**: never put two Homes in one project, because the project instruction names exactly one Home address.
+
 ## Writing rules
 - Every row has `id`, `schemaVersion: 1`, `createdAt`, `updatedAt` (ISO UTC). Ids are readable slugs (`pr-sofa-grey`, `it-sofa-grey`, `pl-sofa-grey`); check an id is free first.
 - Read a row before changing it and pass its version when the tool supports it. Several rows at once: one batch call.

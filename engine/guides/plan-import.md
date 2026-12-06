@@ -8,7 +8,7 @@ Goal: from a plan the person has (a scan, a PDF page, a photo of a drawing, a sc
 - Which part: the whole home, or one room? Start with the part they care about.
 
 ## 1. Put the plan behind the drawing
-1. Make sure there is a space, a structure and the current scenario. In an empty Home create them (`seed/demo.json` shows the row shapes): bounds big enough for the plan, `geometry` with empty `walls`, `openings`, `rooms`, `outdoor`, `annotations: {dimensions: []}`.
+1. Decide which space this plan is for: the open one if it is empty, an existing empty space the person created, or a **new space row** when the Home already holds other spaces (never overwrite another space's structure). Make sure there is a space, a structure and the current scenario. In an empty Home create them (`seed/demo.json` shows the row shapes): bounds big enough for the plan, `geometry` with empty `walls`, `openings`, `rooms`, `outdoor`, `annotations: {dimensions: []}`.
 2. Store the image. Prefer `upload_asset` → `structures.underlay.asset`. If uploading is not possible, downscale to at most 1600 px on the long side, save as JPEG (quality 70, a few passes lower if needed) and keep the base64 under about 180 KB, then use `underlay.url = "data:image/jpeg;base64,…"` (a database document is limited to 256 KB).
 3. Set `underlay = {asset|url, x, y, w, h, rot: 0, opacity: 0.5}`. Choose `x`,`y` so the plan starts near the origin and `w` from your best guess at the scale; `h = w × (image height / image width)`. Keep the aspect ratio exact.
 
