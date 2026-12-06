@@ -374,3 +374,4 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:30px !importan
 .side:empty{display:none}
 .ns{display:grid;gap:8px;padding:4px 2px;min-width:240px}.ns input[type=text],.ns input:not([type]){padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px}.ns-t{display:flex;gap:14px;font-size:13px}.ns .s{margin:2px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
 .verline{margin-top:6px;padding:8px 12px 2px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);text-align:center}
+.verline a{color:inherit;text-decoration:underline;text-underline-offset:2px}.verline a:hover{color:var(--ink)}

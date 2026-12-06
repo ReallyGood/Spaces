@@ -630,10 +630,11 @@ function renderPop(){
     pop.innerHTML += `<button class="opt" id="saveViewBtn" ${t&&!c0.store?'':'disabled'}><span class="glyph">${I.plus}</span><span><span class="ttl">שמירת התצוגה</span><br><span class="s">${t?'החדר או הפריט הנבחר, במצב ובמבט הנוכחיים':'בחר חדר או פריט קודם'}</span></span></button>`
       + (S.views.length?`<h4>תצוגות שמורות</h4>`+S.views.slice(0,12).map(v=>`<div class="vrow"><button type="button" class="opt vgo" data-view="${esc(v.id)}"><span><span class="ttl">${esc(v.name)}</span><br><span class="s">${v.mode==='3d'?(v.view==='walk'?'תלת־ממד · הליכה':'תלת־ממד · מבט־על'):v.mode==='design'?'עיצוב':'תכנית'}</span></span></button><button type="button" class="icon-btn vdel" data-vdel="${esc(v.id)}" aria-label="מחיקה" title="מחיקה (קליק נוסף לאישור)">${I.trash}</button></div>`).join(''):'');
     $('#exportBtn').onclick=exportBundle;
-    { const f=document.createElement('div'); f.className='verline'; f.textContent=ENGINE_VER?`Spaces by Really Good · גרסה ${ENGINE_VER}`:'Spaces by Really Good'; pop.appendChild(f);
-      if(ENGINE_VER===null) loadEngineVer().then(v=>{ if(v) f.textContent=`Spaces by Really Good · גרסה ${v}` }) }
     { const sp=current().space; if (sp){ const b=document.createElement('button'); b.className='opt'; b.id='delSpaceBtn'; b.innerHTML=`<span class="glyph">${I.x||'×'}</span><span><span class="ttl">מחיקת החלל "${esc(sp.name)}"</span><br><span class="s">מוחק את החלל, ההדמיות והפריטים שלו. אי אפשר לשחזר</span></span>`; pop.appendChild(b);
       b.onclick=async()=>{ if(!armed('delsp')){ S.armed={key:'delsp',t:performance.now()}; b.classList.add('armed'); b.querySelector('.s').textContent='קליק נוסף למחיקה סופית'; return } S.armed=null; try{ await deleteSpace(sp.id); closePop(); render() }catch(e){ toast('המחיקה נכשלה: '+(e?.message||e)) } } } }
+    { const f=document.createElement('div'); f.className='verline'; pop.appendChild(f);
+      const render_=v=>{ f.innerHTML=`<a href="https://github.com/ReallyGood/Spaces" target="_blank" rel="noopener">Spaces</a> by <a href="https://reallygood.co.il/?utm_source=spaces" target="_blank" rel="noopener">Really Good</a>${v?` · גרסה ${v}`:''}` };
+      render_(ENGINE_VER); if(ENGINE_VER===null) loadEngineVer().then(render_) }
     $('#saveViewBtn').onclick=saveView;
     pop.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{ const v=S.views.find(x=>x.id===b.dataset.view); closePop(); if(v) openView(v) });
     pop.querySelectorAll('[data-vdel]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const k='vdel:'+b.dataset.vdel;
