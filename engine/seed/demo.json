@@ -10,7 +10,7 @@
     "updatedAt": "2026-12-06T00:00:00Z",
     "id": "sp-demo",
     "name": "בית לדוגמה",
-    "subtitle": "שני חדרים",
+    "subtitle": "דירת שלושה חדרים",
     "type": "home",
     "activeStructureId": "st-demo",
     "sortOrder": 1
@@ -29,8 +29,8 @@
     "bounds": {
      "x": -40,
      "y": -40,
-     "w": 901,
-     "h": 480
+     "w": 1081,
+     "h": 700
     },
     "northAngle": 0,
     "geometry": {
@@ -41,7 +41,7 @@
        "rect": [
         -20,
         -20,
-        861,
+        1041,
         20
        ]
       },
@@ -52,7 +52,7 @@
         -20,
         0,
         20,
-        400
+        620
        ]
       },
       {
@@ -60,8 +60,8 @@
        "kind": "exterior",
        "rect": [
         -20,
-        400,
-        861,
+        620,
+        1041,
         20
        ]
       },
@@ -69,72 +69,259 @@
        "id": "east",
        "kind": "exterior",
        "rect": [
-        821,
+        1000,
         0,
         20,
-        400
+        620
        ]
       },
       {
        "id": "part",
        "kind": "interior",
        "rect": [
-        480,
+        520,
         0,
-        11,
-        400
+        10,
+        620
+       ]
+      },
+      {
+       "id": "bed-s",
+       "kind": "interior",
+       "rect": [
+        530,
+        300,
+        470,
+        10
+       ]
+      },
+      {
+       "id": "hall-s",
+       "kind": "interior",
+       "rect": [
+        530,
+        400,
+        470,
+        10
+       ]
+      },
+      {
+       "id": "wc-bath",
+       "kind": "interior",
+       "rect": [
+        650,
+        410,
+        10,
+        210
+       ]
+      },
+      {
+       "id": "bath-study",
+       "kind": "interior",
+       "rect": [
+        830,
+        410,
+        10,
+        210
        ]
       }
      ],
      "openings": [
       {
-       "id": "o-door",
+       "id": "o-entry",
        "kind": "door",
-       "label": "דלת",
-       "wallId": "part",
-       "from": 150,
-       "to": 230,
+       "label": "דלת כניסה",
+       "wallId": "south",
+       "from": 80,
+       "to": 170,
        "leaves": [
         {
          "hinge": [
-          480,
-          230
+          170,
+          620
          ],
-         "length": 80,
+         "length": 90,
          "swing": [
-          -1,
-          0
-         ],
-         "toward": [
           0,
           -1
+         ],
+         "toward": [
+          -1,
+          0
          ]
         }
        ]
       },
       {
+       "id": "o-passage",
+       "kind": "passage",
+       "wallId": "part",
+       "from": 315,
+       "to": 395
+      },
+      {
+       "id": "o-bed",
+       "kind": "door",
+       "label": "דלת",
+       "wallId": "bed-s",
+       "from": 700,
+       "to": 780,
+       "leaves": [
+        {
+         "hinge": [
+          780,
+          300
+         ],
+         "length": 80,
+         "swing": [
+          0,
+          -1
+         ],
+         "toward": [
+          -1,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "id": "o-wc",
+       "kind": "door",
+       "label": "דלת",
+       "wallId": "hall-s",
+       "from": 560,
+       "to": 640,
+       "leaves": [
+        {
+         "hinge": [
+          640,
+          410
+         ],
+         "length": 80,
+         "swing": [
+          0,
+          1
+         ],
+         "toward": [
+          -1,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "id": "o-bath",
+       "kind": "door",
+       "label": "דלת",
+       "wallId": "hall-s",
+       "from": 740,
+       "to": 810,
+       "leaves": [
+        {
+         "hinge": [
+          810,
+          410
+         ],
+         "length": 70,
+         "swing": [
+          0,
+          1
+         ],
+         "toward": [
+          -1,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "id": "o-study",
+       "kind": "door",
+       "label": "דלת",
+       "wallId": "hall-s",
+       "from": 880,
+       "to": 960,
+       "leaves": [
+        {
+         "hinge": [
+          960,
+          410
+         ],
+         "length": 80,
+         "swing": [
+          0,
+          1
+         ],
+         "toward": [
+          -1,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "id": "w-dining",
+       "kind": "window",
+       "wallId": "north",
+       "from": 90,
+       "to": 210,
+       "sill": 105,
+       "head": 215
+      },
+      {
        "id": "w-living",
        "kind": "window",
        "wallId": "north",
-       "from": 100,
-       "to": 300
+       "from": 300,
+       "to": 480,
+       "sill": 60,
+       "head": 225
       },
       {
        "id": "w-bed",
        "kind": "window",
        "wallId": "north",
-       "from": 560,
-       "to": 720
+       "from": 640,
+       "to": 900,
+       "sill": 90,
+       "head": 220
+      },
+      {
+       "id": "w-wc",
+       "kind": "window",
+       "wallId": "south",
+       "from": 565,
+       "to": 615,
+       "sill": 140,
+       "head": 200
+      },
+      {
+       "id": "w-bath",
+       "kind": "window",
+       "wallId": "south",
+       "from": 700,
+       "to": 780,
+       "sill": 130,
+       "head": 200
+      },
+      {
+       "id": "w-study",
+       "kind": "window",
+       "wallId": "south",
+       "from": 880,
+       "to": 960,
+       "sill": 90,
+       "head": 210
       }
      ],
      "rooms": [
       {
        "id": "living",
-       "name": "סלון",
+       "name": "סלון ומטבח",
        "type": "living",
        "labelAt": [
-        240,
-        200
+        300,
+        330
        ],
        "polygon": [
         [
@@ -142,16 +329,16 @@
          0
         ],
         [
-         480,
+         520,
          0
         ],
         [
-         480,
-         400
+         520,
+         620
         ],
         [
          0,
-         400
+         620
         ]
        ],
        "ceilingHeight": 260
@@ -161,25 +348,137 @@
        "name": "חדר שינה",
        "type": "bedroom",
        "labelAt": [
-        656,
-        200
+        765,
+        260
        ],
        "polygon": [
         [
-         491,
+         530,
          0
         ],
         [
-         821,
+         1000,
          0
         ],
         [
-         821,
+         1000,
+         300
+        ],
+        [
+         530,
+         300
+        ]
+       ],
+       "ceilingHeight": 260
+      },
+      {
+       "id": "hall",
+       "name": "מסדרון",
+       "type": "hall",
+       "labelAt": [
+        765,
+        355
+       ],
+       "polygon": [
+        [
+         530,
+         310
+        ],
+        [
+         1000,
+         310
+        ],
+        [
+         1000,
          400
         ],
         [
-         491,
+         530,
          400
+        ]
+       ],
+       "ceilingHeight": 260
+      },
+      {
+       "id": "wc",
+       "name": "שירותים",
+       "type": "toilet",
+       "labelAt": [
+        590,
+        470
+       ],
+       "polygon": [
+        [
+         530,
+         410
+        ],
+        [
+         650,
+         410
+        ],
+        [
+         650,
+         620
+        ],
+        [
+         530,
+         620
+        ]
+       ],
+       "ceilingHeight": 260
+      },
+      {
+       "id": "bath",
+       "name": "מקלחת",
+       "type": "bathroom",
+       "labelAt": [
+        745,
+        600
+       ],
+       "polygon": [
+        [
+         660,
+         410
+        ],
+        [
+         830,
+         410
+        ],
+        [
+         830,
+         620
+        ],
+        [
+         660,
+         620
+        ]
+       ],
+       "ceilingHeight": 260
+      },
+      {
+       "id": "study",
+       "name": "חדר עבודה",
+       "type": "office",
+       "labelAt": [
+        920,
+        440
+       ],
+       "polygon": [
+        [
+         840,
+         410
+        ],
+        [
+         1000,
+         410
+        ],
+        [
+         1000,
+         620
+        ],
+        [
+         840,
+         620
         ]
        ],
        "ceilingHeight": 260
@@ -211,11 +510,53 @@
      "living": {
       "floor": {
        "tex": "oak-natural"
+      },
+      "wall": {
+       "tex": "paint",
+       "color": "#ece7dd"
       }
      },
      "bedroom": {
       "floor": {
        "tex": "oak-light"
+      },
+      "wall": {
+       "tex": "paint",
+       "color": "#a9b5a8"
+      }
+     },
+     "hall": {
+      "floor": {
+       "tex": "oak-natural"
+      },
+      "wall": {
+       "tex": "paint",
+       "color": "#ece7dd"
+      }
+     },
+     "wc": {
+      "floor": {
+       "tex": "porcelain-60-light"
+      },
+      "wall": {
+       "tex": "ceramic-30-white"
+      }
+     },
+     "bath": {
+      "floor": {
+       "tex": "porcelain-60-graphite"
+      },
+      "wall": {
+       "tex": "ceramic-30-white"
+      }
+     },
+     "study": {
+      "floor": {
+       "tex": "oak-light"
+      },
+      "wall": {
+       "tex": "paint",
+       "color": "#d9d2c4"
       }
      }
     },
@@ -223,6 +564,151 @@
    }
   ],
   "products": [
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-fridge",
+    "name": "מקרר",
+    "category": "appliance",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "rect",
+     "w": 70,
+     "d": 70
+    },
+    "height": 180,
+    "symbol": "fridge",
+    "color": "#b8bfc2",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-counter",
+    "name": "משטח מטבח",
+    "category": "kitchen",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "rect",
+     "w": 120,
+     "d": 60
+    },
+    "height": 90,
+    "symbol": "counter",
+    "color": "#6b7f7b",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-cooktop",
+    "name": "כיריים",
+    "category": "appliance",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "rect",
+     "w": 60,
+     "d": 52
+    },
+    "height": 3,
+    "symbol": "cooktop",
+    "color": "#3a3f42",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-kitchen-sink",
+    "name": "כיור מטבח",
+    "category": "sanitary",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "rect",
+     "w": 80,
+     "d": 50
+    },
+    "height": 90,
+    "symbol": "sink",
+    "color": "#c9d1d4",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-dining-table-6",
+    "name": "שולחן אוכל ל־6",
+    "category": "table",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 180,
+     "d": 90
+    },
+    "height": 75,
+    "symbol": "table",
+    "color": "#a0763f",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-dining-chair",
+    "name": "כיסא אוכל",
+    "category": "chair",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 44,
+     "d": 46
+    },
+    "height": 88,
+    "symbol": "chair",
+    "color": "#d9d4cc",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    },
+    "seatHeight": 46
+   },
    {
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
@@ -252,6 +738,30 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-rug",
+    "name": "שטיח 200×300",
+    "category": "rug",
+    "kind": "custom",
+    "defaultLayer": "decor",
+    "footprint": {
+     "shape": "rect",
+     "w": 200,
+     "d": 300
+    },
+    "height": 1,
+    "symbol": "rect",
+    "color": "#c8bfb0",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
     "id": "pr-coffee-table",
     "name": "שולחן סלון",
     "category": "table",
@@ -265,6 +775,30 @@
     "height": 40,
     "symbol": "rect",
     "color": "#a0763f",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-plant-small",
+    "name": "עציץ קטן",
+    "category": "plant",
+    "kind": "custom",
+    "defaultLayer": "decor",
+    "footprint": {
+     "shape": "ellipse",
+     "w": 28,
+     "d": 28
+    },
+    "height": 45,
+    "symbol": "plant",
+    "color": "#2f7d4a",
     "images": [],
     "sourceUrl": null,
     "notes": null,
@@ -300,17 +834,150 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "pr-plant-small",
-    "name": "עציץ קטן",
+    "id": "pr-tv",
+    "name": "טלוויזיה",
+    "category": "electronics",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 123,
+     "d": 8
+    },
+    "height": 71,
+    "symbol": "tv",
+    "color": "#1d2022",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-floor-lamp",
+    "name": "מנורת עמידה",
+    "category": "lighting",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "ellipse",
+     "w": 34,
+     "d": 34
+    },
+    "height": 165,
+    "symbol": "light",
+    "color": "#f6b715",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    },
+    "model": {
+     "v": 1,
+     "size": [
+      34,
+      34,
+      165
+     ],
+     "materials": {
+      "metal": {
+       "color": "#2b2b2b",
+       "roughness": 0.4,
+       "metalness": 0.7
+      },
+      "shade": {
+       "color": "#f1e8d4",
+       "roughness": 0.9,
+       "opacity": 0.92,
+       "glow": "#ffe2b0",
+       "glowI": 0.9
+      }
+     },
+     "parts": [
+      {
+       "cyl": [
+        0,
+        0,
+        0,
+        14,
+        14,
+        2
+       ],
+       "m": "metal"
+      },
+      {
+       "cyl": [
+        0,
+        0,
+        2,
+        1,
+        1,
+        125
+       ],
+       "m": "metal"
+      },
+      {
+       "lathe": {
+        "at": [
+         0,
+         0,
+         125
+        ],
+        "profile": [
+         [
+          11,
+          0
+         ],
+         [
+          17,
+          36
+         ],
+         [
+          15,
+          36
+         ],
+         [
+          10,
+          0
+         ]
+        ]
+       },
+       "m": "shade"
+      }
+     ]
+    },
+    "light": {
+     "on": true,
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "color": "#ffd9a8",
+     "intensity": 7,
+     "distance": 5
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-plant-large",
+    "name": "עץ בעציץ",
     "category": "plant",
     "kind": "custom",
     "defaultLayer": "decor",
     "footprint": {
      "shape": "ellipse",
-     "w": 28,
-     "d": 28
+     "w": 50,
+     "d": 50
     },
-    "height": 45,
+    "height": 160,
     "symbol": "plant",
     "color": "#2f7d4a",
     "images": [],
@@ -391,6 +1058,287 @@
     "source": {
      "catalog": "spaces-v1"
     }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-dresser",
+    "name": "שידה",
+    "category": "storage",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 120,
+     "d": 48
+    },
+    "height": 90,
+    "symbol": "rect",
+    "color": "#b9b0ad",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-toilet",
+    "name": "אסלה",
+    "category": "sanitary",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "rect",
+     "w": 38,
+     "d": 65
+    },
+    "height": 78,
+    "symbol": "toilet",
+    "color": "#e9eef0",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-bath-sink",
+    "name": "כיור אמבטיה",
+    "category": "sanitary",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "rect",
+     "w": 55,
+     "d": 45
+    },
+    "height": 85,
+    "symbol": "sink",
+    "color": "#e9eef0",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-shower",
+    "name": "מקלחון 90×90",
+    "category": "sanitary",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "rect",
+     "w": 90,
+     "d": 90
+    },
+    "height": 200,
+    "symbol": "shower",
+    "color": "#c9d1d4",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-washer",
+    "name": "מכונת כביסה",
+    "category": "appliance",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "rect",
+     "w": 60,
+     "d": 60
+    },
+    "height": 85,
+    "symbol": "washer",
+    "color": "#dfe3e6",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-desk",
+    "name": "שולחן עבודה",
+    "category": "table",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 140,
+     "d": 65
+    },
+    "height": 75,
+    "symbol": "rect",
+    "color": "#9a9a9a",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-office-chair",
+    "name": "כיסא משרדי",
+    "category": "chair",
+    "kind": "custom",
+    "defaultLayer": "furniture",
+    "footprint": {
+     "shape": "rect",
+     "w": 55,
+     "d": 55
+    },
+    "height": 100,
+    "symbol": "chair",
+    "color": "#444444",
+    "images": [],
+    "sourceUrl": null,
+    "notes": null,
+    "source": {
+     "catalog": "spaces-v1"
+    },
+    "seatHeight": 47
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-curtain",
+    "name": "וילון פשתן",
+    "category": "curtain",
+    "kind": "custom",
+    "defaultLayer": "decor",
+    "footprint": {
+     "shape": "rect",
+     "w": 240,
+     "d": 12
+    },
+    "height": 255,
+    "symbol": "rect",
+    "color": "#e4dccb",
+    "images": [],
+    "sourceUrl": null,
+    "notes": "להציב על קיר החלון; drop בין 0 (פתוח) ל-1 (סגור)",
+    "source": {
+     "catalog": "spaces-v1"
+    },
+    "curtain": {
+     "fabric": {
+      "tex": "linen-sheer",
+      "color": "#ece6d8",
+      "opacity": 0.85
+     },
+     "split": "center",
+     "fullness": 1.8
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pr-ceiling-light",
+    "name": "גוף תאורה עגול צמוד תקרה",
+    "category": "lighting",
+    "kind": "custom",
+    "defaultLayer": "builtin",
+    "footprint": {
+     "shape": "ellipse",
+     "w": 32,
+     "d": 32
+    },
+    "height": 4,
+    "symbol": "light",
+    "color": "#f3efe2",
+    "images": [],
+    "sourceUrl": null,
+    "notes": "להציב עם elev = גובה תקרה פחות 4",
+    "source": {
+     "catalog": "spaces-v1"
+    },
+    "model": {
+     "v": 1,
+     "size": [
+      32,
+      32,
+      4
+     ],
+     "materials": {
+      "rim": {
+       "color": "#f4f2ec",
+       "roughness": 0.5
+      },
+      "glass": {
+       "color": "#fff6e0",
+       "roughness": 0.3,
+       "glow": "#ffe2b0",
+       "glowI": 1.6
+      }
+     },
+     "parts": [
+      {
+       "cyl": [
+        0,
+        0,
+        1.2,
+        16,
+        16,
+        2.8
+       ],
+       "m": "rim"
+      },
+      {
+       "cyl": [
+        0,
+        0,
+        0,
+        14,
+        14,
+        1.4
+       ],
+       "m": "glass"
+      }
+     ]
+    },
+    "light": {
+     "on": true,
+     "at": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#ffd9a8",
+     "intensity": 14,
+     "distance": 8
+    }
    }
   ],
   "items": [
@@ -398,7 +1346,163 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "it-sofa-2",
+    "id": "it-fridge-0",
+    "productId": "pr-fridge",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-counter-1",
+    "productId": "pr-counter",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-cooktop-2",
+    "productId": "pr-cooktop",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-kitchen-sink-3",
+    "productId": "pr-kitchen-sink",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-counter-4",
+    "productId": "pr-counter",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-dining-table-6-5",
+    "productId": "pr-dining-table-6",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-dining-chair-6",
+    "productId": "pr-dining-chair",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-dining-chair-7",
+    "productId": "pr-dining-chair",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-dining-chair-8",
+    "productId": "pr-dining-chair",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-dining-chair-9",
+    "productId": "pr-dining-chair",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-dining-chair-10",
+    "productId": "pr-dining-chair",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-dining-chair-11",
+    "productId": "pr-dining-chair",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-sofa-2-12",
     "productId": "pr-sofa-2",
     "label": null,
     "homeSpaceId": "sp-demo",
@@ -411,7 +1515,20 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "it-coffee-table",
+    "id": "it-rug-13",
+    "productId": "pr-rug",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-coffee-table-14",
     "productId": "pr-coffee-table",
     "label": null,
     "homeSpaceId": "sp-demo",
@@ -424,20 +1541,7 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "it-tv-console",
-    "productId": "pr-tv-console",
-    "label": null,
-    "homeSpaceId": "sp-demo",
-    "notes": null,
-    "source": {
-     "demo": true
-    }
-   },
-   {
-    "schemaVersion": 1,
-    "createdAt": "2026-12-06T00:00:00Z",
-    "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "it-plant-small",
+    "id": "it-plant-small-15",
     "productId": "pr-plant-small",
     "label": null,
     "homeSpaceId": "sp-demo",
@@ -450,7 +1554,59 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "it-bed-double",
+    "id": "it-tv-console-16",
+    "productId": "pr-tv-console",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-tv-17",
+    "productId": "pr-tv",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-floor-lamp-18",
+    "productId": "pr-floor-lamp",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-plant-large-19",
+    "productId": "pr-plant-large",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-bed-double-20",
     "productId": "pr-bed-double",
     "label": null,
     "homeSpaceId": "sp-demo",
@@ -463,7 +1619,7 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "it-nightstand",
+    "id": "it-nightstand-21",
     "productId": "pr-nightstand",
     "label": null,
     "homeSpaceId": "sp-demo",
@@ -476,8 +1632,268 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "it-wardrobe",
+    "id": "it-nightstand-22",
+    "productId": "pr-nightstand",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-wardrobe-23",
     "productId": "pr-wardrobe",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-dresser-24",
+    "productId": "pr-dresser",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-floor-lamp-25",
+    "productId": "pr-floor-lamp",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-plant-large-26",
+    "productId": "pr-plant-large",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-toilet-27",
+    "productId": "pr-toilet",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-bath-sink-28",
+    "productId": "pr-bath-sink",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-shower-29",
+    "productId": "pr-shower",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-bath-sink-30",
+    "productId": "pr-bath-sink",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-washer-31",
+    "productId": "pr-washer",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-desk-32",
+    "productId": "pr-desk",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-office-chair-33",
+    "productId": "pr-office-chair",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-curtain-34",
+    "productId": "pr-curtain",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-curtain-35",
+    "productId": "pr-curtain",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-ceiling-light-36",
+    "productId": "pr-ceiling-light",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-ceiling-light-37",
+    "productId": "pr-ceiling-light",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-ceiling-light-38",
+    "productId": "pr-ceiling-light",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-ceiling-light-39",
+    "productId": "pr-ceiling-light",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-ceiling-light-40",
+    "productId": "pr-ceiling-light",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-ceiling-light-41",
+    "productId": "pr-ceiling-light",
+    "label": null,
+    "homeSpaceId": "sp-demo",
+    "notes": null,
+    "source": {
+     "demo": true
+    }
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "it-ceiling-light-42",
+    "productId": "pr-ceiling-light",
     "label": null,
     "homeSpaceId": "sp-demo",
     "notes": null,
@@ -491,13 +1907,13 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "pl-sofa-2",
+    "id": "pl-fridge-0",
     "scenarioId": "sc-demo-current",
-    "itemId": "it-sofa-2",
-    "layer": "furniture",
-    "x": 240,
-    "y": 330,
-    "rotation": 180,
+    "itemId": "it-fridge-0",
+    "layer": "builtin",
+    "x": 35,
+    "y": 35,
+    "rotation": 270,
     "mirror": false,
     "overrides": {}
    },
@@ -505,12 +1921,68 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "pl-coffee-table",
+    "id": "pl-counter-1",
     "scenarioId": "sc-demo-current",
-    "itemId": "it-coffee-table",
-    "layer": "furniture",
-    "x": 240,
+    "itemId": "it-counter-1",
+    "layer": "builtin",
+    "x": 30,
+    "y": 130,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-cooktop-2",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-cooktop-2",
+    "layer": "builtin",
+    "x": 30,
+    "y": 130,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-kitchen-sink-3",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-kitchen-sink-3",
+    "layer": "builtin",
+    "x": 25,
     "y": 230,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-counter-4",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-counter-4",
+    "layer": "builtin",
+    "x": 30,
+    "y": 330,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-dining-table-6-5",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-dining-table-6-5",
+    "layer": "furniture",
+    "x": 230,
+    "y": 170,
     "rotation": 0,
     "mirror": false,
     "overrides": {}
@@ -519,11 +1991,221 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "pl-tv-console",
+    "id": "pl-dining-chair-6",
     "scenarioId": "sc-demo-current",
-    "itemId": "it-tv-console",
+    "itemId": "it-dining-chair-6",
     "layer": "furniture",
-    "x": 240,
+    "x": 185,
+    "y": 98,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-dining-chair-7",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-dining-chair-7",
+    "layer": "furniture",
+    "x": 230,
+    "y": 98,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-dining-chair-8",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-dining-chair-8",
+    "layer": "furniture",
+    "x": 275,
+    "y": 98,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-dining-chair-9",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-dining-chair-9",
+    "layer": "furniture",
+    "x": 185,
+    "y": 242,
+    "rotation": 180,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-dining-chair-10",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-dining-chair-10",
+    "layer": "furniture",
+    "x": 230,
+    "y": 242,
+    "rotation": 180,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-dining-chair-11",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-dining-chair-11",
+    "layer": "furniture",
+    "x": 275,
+    "y": 242,
+    "rotation": 180,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-sofa-2-12",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-sofa-2-12",
+    "layer": "furniture",
+    "x": 290,
+    "y": 515,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-rug-13",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-rug-13",
+    "layer": "decor",
+    "x": 370,
+    "y": 515,
+    "rotation": 90,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-coffee-table-14",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-coffee-table-14",
+    "layer": "furniture",
+    "x": 400,
+    "y": 515,
+    "rotation": 90,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-plant-small-15",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-plant-small-15",
+    "layer": "decor",
+    "x": 400,
+    "y": 515,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-tv-console-16",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-tv-console-16",
+    "layer": "furniture",
+    "x": 500,
+    "y": 515,
+    "rotation": 90,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-tv-17",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-tv-17",
+    "layer": "furniture",
+    "x": 500,
+    "y": 515,
+    "rotation": 90,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-floor-lamp-18",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-floor-lamp-18",
+    "layer": "furniture",
+    "x": 290,
+    "y": 418,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-plant-large-19",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-plant-large-19",
+    "layer": "decor",
+    "x": 60,
+    "y": 590,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-bed-double-20",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-bed-double-20",
+    "layer": "furniture",
+    "x": 765,
+    "y": 105,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-nightstand-21",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-nightstand-21",
+    "layer": "furniture",
+    "x": 654,
     "y": 22,
     "rotation": 0,
     "mirror": false,
@@ -533,11 +2215,67 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "pl-plant-small",
+    "id": "pl-nightstand-22",
     "scenarioId": "sc-demo-current",
-    "itemId": "it-plant-small",
+    "itemId": "it-nightstand-22",
+    "layer": "furniture",
+    "x": 876,
+    "y": 22,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-wardrobe-23",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-wardrobe-23",
+    "layer": "furniture",
+    "x": 970,
+    "y": 200,
+    "rotation": 90,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-dresser-24",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-dresser-24",
+    "layer": "furniture",
+    "x": 554,
+    "y": 150,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-floor-lamp-25",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-floor-lamp-25",
+    "layer": "furniture",
+    "x": 590,
+    "y": 35,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-plant-large-26",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-plant-large-26",
     "layer": "decor",
-    "x": 30,
+    "x": 975,
     "y": 30,
     "rotation": 0,
     "mirror": false,
@@ -547,43 +2285,234 @@
     "schemaVersion": 1,
     "createdAt": "2026-12-06T00:00:00Z",
     "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "pl-bed-double",
+    "id": "pl-toilet-27",
     "scenarioId": "sc-demo-current",
-    "itemId": "it-bed-double",
-    "layer": "furniture",
-    "x": 656,
-    "y": 110,
-    "rotation": 0,
-    "mirror": false,
-    "overrides": {}
-   },
-   {
-    "schemaVersion": 1,
-    "createdAt": "2026-12-06T00:00:00Z",
-    "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "pl-nightstand",
-    "scenarioId": "sc-demo-current",
-    "itemId": "it-nightstand",
-    "layer": "furniture",
-    "x": 560,
-    "y": 25,
-    "rotation": 0,
-    "mirror": false,
-    "overrides": {}
-   },
-   {
-    "schemaVersion": 1,
-    "createdAt": "2026-12-06T00:00:00Z",
-    "updatedAt": "2026-12-06T00:00:00Z",
-    "id": "pl-wardrobe",
-    "scenarioId": "sc-demo-current",
-    "itemId": "it-wardrobe",
-    "layer": "furniture",
-    "x": 760,
-    "y": 370,
+    "itemId": "it-toilet-27",
+    "layer": "builtin",
+    "x": 575,
+    "y": 587,
     "rotation": 180,
     "mirror": false,
     "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-bath-sink-28",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-bath-sink-28",
+    "layer": "builtin",
+    "x": 628,
+    "y": 520,
+    "rotation": 90,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-shower-29",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-shower-29",
+    "layer": "builtin",
+    "x": 785,
+    "y": 575,
+    "rotation": 180,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-bath-sink-30",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-bath-sink-30",
+    "layer": "builtin",
+    "x": 683,
+    "y": 470,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-washer-31",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-washer-31",
+    "layer": "builtin",
+    "x": 690,
+    "y": 570,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-desk-32",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-desk-32",
+    "layer": "furniture",
+    "x": 968,
+    "y": 500,
+    "rotation": 90,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-office-chair-33",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-office-chair-33",
+    "layer": "furniture",
+    "x": 925,
+    "y": 500,
+    "rotation": 270,
+    "mirror": false,
+    "overrides": {}
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-curtain-34",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-curtain-34",
+    "layer": "decor",
+    "x": 390,
+    "y": 8,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "drop": 0.3
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-curtain-35",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-curtain-35",
+    "layer": "decor",
+    "x": 770,
+    "y": 8,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "drop": 0.0
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-ceiling-light-36",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-ceiling-light-36",
+    "layer": "builtin",
+    "x": 200,
+    "y": 170,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "elev": 256
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-ceiling-light-37",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-ceiling-light-37",
+    "layer": "builtin",
+    "x": 380,
+    "y": 500,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "elev": 256
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-ceiling-light-38",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-ceiling-light-38",
+    "layer": "builtin",
+    "x": 765,
+    "y": 150,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "elev": 256
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-ceiling-light-39",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-ceiling-light-39",
+    "layer": "builtin",
+    "x": 765,
+    "y": 355,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "elev": 256
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-ceiling-light-40",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-ceiling-light-40",
+    "layer": "builtin",
+    "x": 590,
+    "y": 515,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "elev": 256
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-ceiling-light-41",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-ceiling-light-41",
+    "layer": "builtin",
+    "x": 745,
+    "y": 515,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "elev": 256
+   },
+   {
+    "schemaVersion": 1,
+    "createdAt": "2026-12-06T00:00:00Z",
+    "updatedAt": "2026-12-06T00:00:00Z",
+    "id": "pl-ceiling-light-42",
+    "scenarioId": "sc-demo-current",
+    "itemId": "it-ceiling-light-42",
+    "layer": "builtin",
+    "x": 920,
+    "y": 515,
+    "rotation": 0,
+    "mirror": false,
+    "overrides": {},
+    "elev": 256
    }
   ]
  }

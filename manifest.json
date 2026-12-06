@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.1",
+  "engine": "0.1.2",
   "schema": 1,
   "homeTitle": "הבית שלי",
   "homeCapabilities": {
@@ -8,7 +8,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "תיקון: בבית ריק, פאנל צד ריק כיסה את כפתורי ההתחלה במסכים צרים.",
+  "changes": "בית הדוגמה גדול ומלא יותר (סלון ומטבח, חדר שינה, מקלחת, שירותים, חדר עבודה) עם גופי תאורה, שטיח ווילונות; תיקון פאנל ריק במסך הפתיחה.",
   "files": [
     {
       "path": "index.html",
@@ -82,13 +82,13 @@
     },
     {
       "path": "engine/seed/catalog.json",
-      "sha256": "219474c86e2d106bc5a816de90947a3917bca400bd027c99144373738bf6f389",
-      "bytes": 15516
+      "sha256": "682301124dd38a52553051ed1f68151c7f38a8051bea49c095c9c697e1ba26cc",
+      "bytes": 18575
     },
     {
       "path": "engine/seed/demo.json",
-      "sha256": "e53ab2756682c3491c9915ef9da8d034ec2a0761724e4eb93b8cd30db44f6509",
-      "bytes": 11647
+      "sha256": "e29b08e2fda310106cc3179bc85b36c4a5c22990989960fe9ae829d8bf05ab90",
+      "bytes": 51420
     }
   ]
 }

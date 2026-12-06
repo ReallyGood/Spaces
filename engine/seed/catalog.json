@@ -739,8 +739,8 @@
    "defaultLayer": "furniture",
    "footprint": {
     "shape": "ellipse",
-    "w": 30,
-    "d": 30
+    "w": 34,
+    "d": 34
    },
    "height": 165,
    "symbol": "light",
@@ -750,6 +750,203 @@
    "notes": null,
    "source": {
     "catalog": "spaces-v1"
+   },
+   "model": {
+    "v": 1,
+    "size": [
+     34,
+     34,
+     165
+    ],
+    "materials": {
+     "metal": {
+      "color": "#2b2b2b",
+      "roughness": 0.4,
+      "metalness": 0.7
+     },
+     "shade": {
+      "color": "#f1e8d4",
+      "roughness": 0.9,
+      "opacity": 0.92,
+      "glow": "#ffe2b0",
+      "glowI": 0.9
+     }
+    },
+    "parts": [
+     {
+      "cyl": [
+       0,
+       0,
+       0,
+       14,
+       14,
+       2
+      ],
+      "m": "metal"
+     },
+     {
+      "cyl": [
+       0,
+       0,
+       2,
+       1,
+       1,
+       125
+      ],
+      "m": "metal"
+     },
+     {
+      "lathe": {
+       "at": [
+        0,
+        0,
+        125
+       ],
+       "profile": [
+        [
+         11,
+         0
+        ],
+        [
+         17,
+         36
+        ],
+        [
+         15,
+         36
+        ],
+        [
+         10,
+         0
+        ]
+       ]
+      },
+      "m": "shade"
+     }
+    ]
+   },
+   "light": {
+    "on": true,
+    "at": [
+     0,
+     0,
+     150
+    ],
+    "color": "#ffd9a8",
+    "intensity": 7,
+    "distance": 5
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-ceiling-light",
+   "name": "גוף תאורה עגול צמוד תקרה",
+   "category": "lighting",
+   "kind": "catalog",
+   "defaultLayer": "builtin",
+   "footprint": {
+    "shape": "ellipse",
+    "w": 32,
+    "d": 32
+   },
+   "height": 4,
+   "symbol": "light",
+   "color": "#f3efe2",
+   "images": [],
+   "sourceUrl": null,
+   "notes": "להציב עם elev = גובה תקרה פחות 4",
+   "source": {
+    "catalog": "spaces-v1"
+   },
+   "model": {
+    "v": 1,
+    "size": [
+     32,
+     32,
+     4
+    ],
+    "materials": {
+     "rim": {
+      "color": "#f4f2ec",
+      "roughness": 0.5
+     },
+     "glass": {
+      "color": "#fff6e0",
+      "roughness": 0.3,
+      "glow": "#ffe2b0",
+      "glowI": 1.6
+     }
+    },
+    "parts": [
+     {
+      "cyl": [
+       0,
+       0,
+       1.2,
+       16,
+       16,
+       2.8
+      ],
+      "m": "rim"
+     },
+     {
+      "cyl": [
+       0,
+       0,
+       0,
+       14,
+       14,
+       1.4
+      ],
+      "m": "glass"
+     }
+    ]
+   },
+   "light": {
+    "on": true,
+    "at": [
+     0,
+     0,
+     0.5
+    ],
+    "color": "#ffd9a8",
+    "intensity": 14,
+    "distance": 8
+   }
+  },
+  {
+   "schemaVersion": 1,
+   "createdAt": "2026-12-06T00:00:00Z",
+   "updatedAt": "2026-12-06T00:00:00Z",
+   "id": "pr-cat-curtain",
+   "name": "וילון פשתן",
+   "category": "curtain",
+   "kind": "catalog",
+   "defaultLayer": "decor",
+   "footprint": {
+    "shape": "rect",
+    "w": 240,
+    "d": 12
+   },
+   "height": 255,
+   "symbol": "rect",
+   "color": "#e4dccb",
+   "images": [],
+   "sourceUrl": null,
+   "notes": "להציב על קיר החלון; drop בין 0 (פתוח) ל-1 (סגור)",
+   "source": {
+    "catalog": "spaces-v1"
+   },
+   "curtain": {
+    "fabric": {
+     "tex": "linen-sheer",
+     "color": "#ece6d8",
+     "opacity": 0.85
+    },
+    "split": "center",
+    "fullness": 1.8
    }
   }
  ]
