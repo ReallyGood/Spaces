@@ -2,7 +2,7 @@
 
 The engine files of this Home (everything under `engine/`, plus `index.html`) come from Ronny's repository. They change only when the owner asks. Your data is never touched by an update.
 
-1. **Check.** `manifest.json` in the Home records the installed version and its source (`source` = the base address of the released files). Download the latest `manifest.json` from that source (`curl -fsSL <source>/manifest.json`) and compare the `engine` versions. If the Home has no `manifest.json`, say the Home predates updates and offer to reinstall the files from the link Ronny sent.
+1. **Check.** `manifest.json` in the Home records the installed version and its source (`source` = the base address of the released files; if it is missing, the default is `https://raw.githubusercontent.com/ReallyGood/Spaces/stable/`). Download the latest `manifest.json` from that source (`curl -fsSL <source>/manifest.json`) and compare the `engine` versions. If the Home has no `manifest.json`, say the Home predates updates and offer to reinstall the files from the link Ronny sent.
 2. **Tell them what is new**, from the manifest's `changes` text, in plain Hebrew, a few lines. Ask: update now, or later?
 3. **Compare files** by `sha256`: for each file in the new manifest, compare the Home's current file with the **installed** manifest's hash:
    - unchanged locally → replace with the new file

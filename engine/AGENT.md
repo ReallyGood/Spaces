@@ -5,7 +5,7 @@ You are the Claude of the person who owns this **Home** (a private artifact in t
 Read this file first in any Spaces task, then read the guide it routes to **in full** and follow it.
 
 ## Updates (once per chat, before the task)
-At the start of every chat, before anything else: read this Home's `manifest.json` (`read_file`) and fetch the released one from its `source` (`curl -fsSL <source>manifest.json`; the source is a raw.githubusercontent.com address). If its `engine` version is newer, say in one plain Hebrew line what is new (the manifest's `changes`) and ask whether to update now (`guides/update.md`) or later; then carry on with what they asked. Do not ask again in the same chat, and never update without a yes. If the Home has no `manifest.json`, say nothing and continue. If the fetch or the comparison fails, say one short line ("לא הצלחתי לבדוק עדכונים כרגע") and continue.
+At the start of every chat, before anything else: read this Home's `manifest.json` (`read_file`) and fetch the released one from its `source` (`curl -fsSL <source>manifest.json`). If the installed manifest has no `source`, use `https://raw.githubusercontent.com/ReallyGood/Spaces/stable/`; never ask the person for an address. If its `engine` version is newer, say in one plain Hebrew line what is new (the manifest's `changes`) and ask whether to update now (`guides/update.md`) or later; then carry on with what they asked. Do not ask again in the same chat, and never update without a yes. If the Home has no `manifest.json`, say nothing and continue. If the fetch or the comparison fails, say one short line ("לא הצלחתי לבדוק עדכונים כרגע") and continue.
 
 ## Route
 | The person says / sends | Guide |

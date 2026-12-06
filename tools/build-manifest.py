@@ -10,6 +10,7 @@ m = {
     "product": "Spaces by Really Good",
     "engine": sys.argv[1],
     "schema": 1,
+    "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
     "homeTitle": "הבית שלי",
     "homeCapabilities": {"db": {}, "assets": {}, "downloads": {}},
     "changes": sys.argv[2] if len(sys.argv) > 2 else "",

@@ -39,7 +39,6 @@ for f in m["files"]:
     p = os.path.join("spaces-home", f["path"])
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "wb").write(data)
-m["source"] = base
 open("spaces-home/manifest.json", "w").write(json.dumps(m, ensure_ascii=False, indent=1))
 print(json.dumps({"title": m["homeTitle"], "capabilities": m["homeCapabilities"], "files": [f["path"] for f in m["files"]]}, ensure_ascii=False))
 ```
