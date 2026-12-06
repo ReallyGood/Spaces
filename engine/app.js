@@ -583,12 +583,18 @@ function renderPop(){
   const pop=$('#pop'), c=current(); if(!popKind) return;
   if (popKind==='space'){
     pop.innerHTML = `<h4>חללים</h4>` + c.spaces.map(s=>{ const n=all('scenarios').filter(x=>x.spaceId===s.id).length;
-      return `<button class="opt" data-space="${esc(s.id)}" aria-current="${s.id===c.space?.id}"><span class="glyph">${s.type==='office'?I.office:I.home}</span><span><span class="ttl">${esc(s.name)}</span><br><span class="s">${esc(s.subtitle||'')} · ${n} הדמיות</span></span></button>` }).join('')
+      return `<div class="vrow"><button class="opt vgo" data-space="${esc(s.id)}" aria-current="${s.id===c.space?.id}"><span class="glyph">${s.type==='office'?I.office:I.home}</span><span><span class="ttl">${esc(s.name)}</span><br><span class="s">${esc(s.subtitle||'')}${s.subtitle?' · ':''}${n} הדמיות</span></span></button><button type="button" class="icon-btn vdel" data-spedit="${esc(s.id)}" aria-label="עריכת שם ותיאור" title="עריכת שם ותיאור">${I.edit}</button><button type="button" class="icon-btn vdel" data-spdel="${esc(s.id)}" aria-label="מחיקת החלל" title="מחיקת החלל">${I.trash}</button></div>` }).join('')
       + `<hr><button class="opt" id="nsOpen"><span class="glyph">${I.plus}</span><span><span class="ttl">חלל חדש</span><br><span class="s">בית נוסף, משרד, הבית של ההורים</span></span></button>`;
-    $('#nsOpen').onclick=()=>{ pop.innerHTML=`<h4>חלל חדש</h4><div class="ns"><input id="nsName" placeholder="שם (למשל: הבית של ההורים)" maxlength="60"><div class="ns-t"><label><input type="radio" name="nsT" value="home" checked> בית</label><label><input type="radio" name="nsT" value="office"> משרד</label></div><button class="pbtn pri" id="nsGo">יצירה</button><div class="wmsg" id="nsMsg"></div><p class="s">החלל נוצר ריק. כדי לבנות אותו מתכנית, פתחו שיחה בפרויקט של הבית וכתבו "בוא נבנה את החלל החדש מתכנית".</p></div>`;
+    $('#nsOpen').onclick=()=>{ pop.innerHTML=`<h4>חלל חדש</h4><div class="ns"><input id="nsName" placeholder="שם (למשל: הבית של ההורים)" maxlength="60"><input id="nsSub" placeholder="תיאור קצר (לא חובה)" maxlength="80"><div class="ns-t"><label><input type="radio" name="nsT" value="home" checked> בית</label><label><input type="radio" name="nsT" value="office"> משרד</label></div><button class="pbtn pri" id="nsGo">יצירה</button><div class="wmsg" id="nsMsg"></div><p class="s">החלל נוצר ריק. כדי לבנות אותו מתכנית, פתחו שיחה בפרויקט של הבית וכתבו "בוא נבנה את החלל החדש מתכנית".</p></div>`;
       $('#nsName').focus();
-      $('#nsGo').onclick=async()=>{ const name=($('#nsName').value||'').trim(); if(!name){ $('#nsMsg').textContent='צריך שם'; return } try{ $('#nsMsg').textContent='יוצר…'; await createEmptySpace(name,pop.querySelector('[name=nsT]:checked').value); closePop(); render() }catch(e){ $('#nsMsg').textContent='היצירה נכשלה: '+(e?.message||e) } } };
+      $('#nsGo').onclick=async()=>{ const name=($('#nsName').value||'').trim(); if(!name){ $('#nsMsg').textContent='צריך שם'; return } try{ $('#nsMsg').textContent='יוצר…'; await createEmptySpace(name,pop.querySelector('[name=nsT]:checked').value,($('#nsSub').value||'').trim()); closePop(); render() }catch(e){ $('#nsMsg').textContent='היצירה נכשלה: '+(e?.message||e) } } };
     pop.querySelectorAll('[data-space]').forEach(b=>b.onclick=()=>{ UI.spaceId=b.dataset.space; UI.scenarioId=null; S.sel.clear(); HOME=null; closePop(); render() });
+    pop.querySelectorAll('[data-spdel]').forEach(b=>b.onclick=async e=>{ e.stopPropagation(); const id=b.dataset.spdel, k='spdel:'+id;
+      if(!armed(k)){ S.armed={key:k,t:performance.now()}; b.classList.add('armed'); b.title='קליק נוסף למחיקה סופית של החלל והדמיותיו'; toast('קליק נוסף על הפח מוחק את החלל וכל מה שבו. אי אפשר לשחזר.'); return }
+      S.armed=null; try{ await deleteSpace(id); closePop(); render() }catch(err){ toast('המחיקה נכשלה: '+(err?.message||err)) } });
+    pop.querySelectorAll('[data-spedit]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const sp=get('spaces',b.dataset.spedit); if(!sp) return;
+      pop.innerHTML=`<h4>עריכת חלל</h4><div class="ns"><input id="seName" value="${esc(sp.name)}" maxlength="60" placeholder="שם"><input id="seSub" value="${esc(sp.subtitle||'')}" maxlength="80" placeholder="תיאור קצר (למשל: דירת שלושה חדרים)"><button class="pbtn pri" id="seGo">שמירה</button></div>`;
+      $('#seName').focus(); $('#seGo').onclick=async()=>{ const name=($('#seName').value||'').trim(); if(!name) return; await write('spaces',{...sp,name,subtitle:($('#seSub').value||'').trim(),updatedAt:nowIso()}); closePop(); render() } });
   } else if (popKind==='scen'){
     const counts=new Map(c.scens.map(s=>[s.id,effRows(s.id).size]));
     const kids=new Map(); c.scens.forEach(s=>{ const k=s.parentId&&c.scens.some(x=>x.id===s.parentId)?s.parentId:'__root'; (kids.get(k)||kids.set(k,[]).get(k)).push(s) });
@@ -1748,11 +1754,11 @@ async function deleteSpace(spId){ const scs=all('scenarios').filter(x=>x.spaceId
   await del('spaces',spId); UI.spaceId=null; UI.scenarioId=null; S.sel.clear(); HOME=null }
 
 /* a new empty space (structure + current scenario) inside this Home; the same Home holds all of a household's spaces */
-async function createEmptySpace(name,type){ const t0=nowIso(), spId=newId('sp'), stId=newId('st'), scId=newId('sc'), base={schemaVersion:SCHEMA_VERSION,createdAt:t0,updatedAt:t0};
+async function createEmptySpace(name,type,subtitle=''){ const t0=nowIso(), spId=newId('sp'), stId=newId('st'), scId=newId('sc'), base={schemaVersion:SCHEMA_VERSION,createdAt:t0,updatedAt:t0};
   const n=Math.max(0,...all('spaces').map(x=>x.sortOrder||0))+1;
   await S.repo.put('structures',{...base,id:stId,spaceId:spId,name:'מבנה בסיס',units:'cm',origin:'inner face of west wall × inner face of north wall; +x east, +y south',bounds:{x:-100,y:-100,w:1200,h:900},northAngle:0,geometry:{walls:[],openings:[],rooms:[],outdoor:[],annotations:{dimensions:[]}},sources:[]});
   await S.repo.put('scenarios',{...base,id:scId,spaceId:spId,structureId:stId,parentId:null,kind:'current',name:'מצב נוכחי',notes:null,finishes:{},wallFinishes:{}});
-  await S.repo.put('spaces',{...base,id:spId,name,subtitle:'',type:type==='office'?'office':'home',activeStructureId:stId,sortOrder:n});
+  await S.repo.put('spaces',{...base,id:spId,name,subtitle,type:type==='office'?'office':'home',activeStructureId:stId,sortOrder:n});
   UI.spaceId=spId; UI.scenarioId=null; S.sel.clear(); HOME=null; return spId }
 
 /* ---------- first run: an empty Home offers a new space or the demo ---------- */

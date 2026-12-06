@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.4",
+  "engine": "0.1.5",
   "schema": 1,
   "homeTitle": "הבית שלי",
   "homeCapabilities": {
@@ -8,7 +8,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "כיוון השמש והירח לכל חלל (structure.sky) במקום ערכים קבועים: הצללים והאור נכנסים מהחלונות הנכונים.",
+  "changes": "עריכת שם ותיאור למחיקת חלל ישירות מרשימת החללים, תיאור קצר לחלל חדש, והודעה כשבדיקת עדכונים נכשלת.",
   "files": [
     {
       "path": "index.html",
@@ -17,13 +17,13 @@
     },
     {
       "path": "engine/AGENT.md",
-      "sha256": "f970fdccf36162c48ca02a316b484f79aa113a669a1b5b5c155085ffd460d664",
-      "bytes": 5408
+      "sha256": "23771ea35c77e3d8b2182a7f1471edf5bb390a6642f5b81c989aab09627ecd22",
+      "bytes": 5517
     },
     {
       "path": "engine/app.js",
-      "sha256": "ed13f4bdc1cec34c6daa0a6cef19e310f74e35de194107ed5d55408fc00593da",
-      "bytes": 200208
+      "sha256": "db6e4eccf5494d7a1a125191ffb3c9876220e4d8aef0142bf93261047447db1c",
+      "bytes": 201991
     },
     {
       "path": "engine/app3d.js",
