@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.10",
+  "engine": "0.1.11",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "מחיקת חלל רק מרשימת החללים (הוסרה הכפילות מתפריט ״⋯״).",
+  "changes": "שדה השם במסך הפתיחה ובטפסי החלל מותאם עכשיו למצב יום ולילה.",
   "files": [
     {
       "path": "index.html",
@@ -33,8 +33,8 @@
     },
     {
       "path": "engine/engine.css",
-      "sha256": "a440ed841407f01b300cd50f222609c4560439c4ccb1745ca43d3c08aae0cf2d",
-      "bytes": 30910
+      "sha256": "69fa07c2ddbe94513f1b9e6dab86e0e593a5529d23af505dced62d163c0e441c",
+      "bytes": 31300
     },
     {
       "path": "engine/guides/design-from-photos.md",
