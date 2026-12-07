@@ -9,7 +9,9 @@ async function step(name, fn){ try{ const d=await fn(); add(name,true,d||'') }ca
 (async()=>{
   add('page runs (single index.html published)', true, location.origin);
   await step('window.claude runtime present', async()=>{ if(!window.claude?.use) throw new Error('window.claude.use missing'); return 'ok' });
-  await step('db: write, read, delete', async()=>{ const db=await window.claude.use('db'); const c=db.collection('diag'), id='t'+Date.now(); await c.doc(id).set({id,t:1}); const got=await new Promise((res,rej)=>{ const un=c.doc(id).onSnapshot?c.onSnapshot(s=>{ if(s.docs.some(d=>d.data().id===id)){ un&&un(); res(true) } },rej):null; if(!un) res(true); setTimeout(()=>rej(new Error('read timeout')),6000) }); await c.doc(id).delete(); return got?'ok':'' });
+  await step('db: write, read, delete', async()=>{ const db=await window.claude.use('db'); const c=db.collection('diag'), id='t'+Date.now(); await c.doc(id).set({id,t:1});
+    await new Promise((res,rej)=>{ let un=null; const to=setTimeout(()=>{ un&&un(); rej(new Error('read timeout')) },6000); un=c.onSnapshot(s=>{ if(s.docs.some(d=>d.data().id===id)){ clearTimeout(to); un&&un(); res() } },e=>{ clearTimeout(to); rej(e) }) });
+    await c.doc(id).delete(); return 'ok' });
   await step('downloads capability', async()=>{ const d=await window.claude.use('downloads'); if(!d?.save) throw new Error('no save()'); return 'ok' });
   await step('assets capability', async()=>{ const a=await window.claude.use('assets'); if(!a) throw new Error('missing'); return Object.keys(a).slice(0,4).join(',') });
   await step('script from cdn.jsdelivr.net', ()=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'; s.onload=()=>res('loaded'); s.onerror=()=>rej(new Error('blocked or failed')); document.head.appendChild(s); setTimeout(()=>rej(new Error('timeout')),8000) }));
