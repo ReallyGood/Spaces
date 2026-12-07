@@ -19,10 +19,14 @@ BASE is the address you fetched this file from, without its last path segment (t
 
 0. Two different failures look alike here; tell them apart:
    - If a download fails with **403 / "host not allowed" / blocked domain** for `raw.githubusercontent.com`,
-     the person's network settings do not allow that address. Reply only, in Hebrew:
-     "הגדרות הרשת בחשבון שלך חוסמות את הכתובת raw.githubusercontent.com. ב-claude.ai נכנסים
-     להגדרות (Settings), ל-Capabilities, מוסיפים את הכתובת הזו לכתובות המותרות, פותחים שיחה חדשה
-     ושולחים שוב את הקישור." and stop.
+     the person's network settings do not allow that address. Do not stop yet: if the person has
+     attached a zip of the repository (a file named like `Spaces-stable.zip`), unpack it into a new
+     empty folder in your working directory and use that folder, with a trailing slash, as BASE in
+     step 1 (the script reads local folders too; BASE then contains `manifest.json`). Otherwise
+     reply only, in Hebrew: "הגדרות הרשת בחשבון שלך חוסמות את ההורדה. אפשר לעקוף בלי שינוי
+     הגדרות: מורידים את הקובץ https://github.com/ReallyGood/Spaces/archive/refs/heads/stable.zip
+     (בדפדפן), מצרפים אותו לשיחה הזו וכותבים "המשך". (או: ב-Settings, Capabilities מוסיפים את
+     raw.githubusercontent.com לכתובות המותרות ופותחים שיחה חדשה.)" and stop.
    - If you cannot download files at all or cannot publish artifacts (no such tools), reply only, in
      Hebrew: "Spaces צריך מנוי Claude בתשלום." and stop.
    - If the publish tool accepts only a single page, not a set of files, stop and report the full
@@ -37,11 +41,13 @@ BASE is the address you fetched this file from, without its last path segment (t
 ```python
 import sys, json, hashlib, os, subprocess
 base = sys.argv[1]
-def get(u):
-    return subprocess.run(["curl", "-fsSL", u], check=True, capture_output=True).stdout
-m = json.loads(get(base + "manifest.json"))
+def get(path):
+    if not base.startswith("http"):  # BASE is a local folder (an unpacked zip the person attached)
+        return open(os.path.join(base, path), "rb").read()
+    return subprocess.run(["curl", "-fsSL", base + path], check=True, capture_output=True).stdout
+m = json.loads(get("manifest.json"))
 for f in m["files"]:
-    data = get(base + f["path"])
+    data = get(f["path"])
     if hashlib.sha256(data).hexdigest() != f["sha256"] or len(data) != f["bytes"]:
         sys.exit("MISMATCH: " + f["path"])
     p = os.path.join("spaces-home", f["path"])
