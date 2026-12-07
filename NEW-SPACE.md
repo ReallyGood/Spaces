@@ -24,9 +24,10 @@ BASE is the address you fetched this file from, without its last path segment (t
      empty folder in your working directory and use that folder, with a trailing slash, as BASE in
      step 1 (the script reads local folders too; BASE then contains `manifest.json`). Otherwise
      reply only, in Hebrew: "הגדרות הרשת בחשבון שלך חוסמות את ההורדה. אפשר לעקוף בלי שינוי
-     הגדרות: מורידים את הקובץ https://github.com/ReallyGood/Spaces/archive/refs/heads/stable.zip
-     (בדפדפן), מצרפים אותו לשיחה הזו וכותבים "המשך". (או: ב-Settings, Capabilities מוסיפים את
-     raw.githubusercontent.com לכתובות המותרות ופותחים שיחה חדשה.)" and stop.
+     הגדרות: לוחצים על [הורדת הקובץ](https://github.com/ReallyGood/Spaces/archive/refs/heads/stable.zip),
+     מצרפים אותו לשיחה הזו וכותבים "המשך". (או: ב-Settings, Capabilities מוסיפים את
+     raw.githubusercontent.com לכתובות המותרות ופותחים שיחה חדשה.)" and stop. Write the download as a clickable Markdown link exactly as shown (a link the
+     person can tap), never as a bare address to copy.
    - If you cannot download files at all or cannot publish artifacts (no such tools), reply only, in
      Hebrew: "Spaces צריך מנוי Claude בתשלום." and stop.
    - If the publish tool accepts only a single page, not a set of files, stop and report the full
