@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.11",
+  "engine": "0.2.0",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "שדה השם במסך הפתיחה ובטפסי החלל מותאם עכשיו למצב יום ולילה.",
+  "changes": "Thin-loader support: boot.js, fetch-free seeds/version/CSS",
   "files": [
     {
       "path": "index.html",
@@ -23,8 +23,8 @@
     },
     {
       "path": "engine/app.js",
-      "sha256": "51a42f1cbe3adc484db0522df12534db5dfee42db5ef3cae583f43d85945780d",
-      "bytes": 202036
+      "sha256": "26cbcff9454409673e9f0ce79d0dc55361df8e9f5a703b9c3e907f5762886dcf",
+      "bytes": 202159
     },
     {
       "path": "engine/app3d.js",
@@ -32,9 +32,19 @@
       "bytes": 110412
     },
     {
+      "path": "engine/boot.js",
+      "sha256": "cada93e36e2a3e21b7beee0f983dcbf7e8c94f6370968c8867ca3895f5bd9d8e",
+      "bytes": 1829
+    },
+    {
       "path": "engine/engine.css",
       "sha256": "69fa07c2ddbe94513f1b9e6dab86e0e593a5529d23af505dced62d163c0e441c",
       "bytes": 31300
+    },
+    {
+      "path": "engine/engine.css.js",
+      "sha256": "34df6e72e79f474188fab4a7cd876829bec4d16d3c4e9b9250783e07258e6fef",
+      "bytes": 31758
     },
     {
       "path": "engine/guides/design-from-photos.md",
@@ -87,9 +97,24 @@
       "bytes": 18575
     },
     {
+      "path": "engine/seed/demo.js",
+      "sha256": "dec1d544402454f83f357d0c57b9ce997e496d8aee5ed3c1a7619cda938e3ba4",
+      "bytes": 35058
+    },
+    {
       "path": "engine/seed/demo.json",
       "sha256": "e29b08e2fda310106cc3179bc85b36c4a5c22990989960fe9ae829d8bf05ab90",
       "bytes": 51420
+    },
+    {
+      "path": "engine/shell.js",
+      "sha256": "9f10218f4e4a3622d80551a2c49bf6b5c9f66227313a60f1b9a954a4f3d1e2ef",
+      "bytes": 3823
+    },
+    {
+      "path": "engine/version.js",
+      "sha256": "012700fc5226632471b16fe67333fb5a987888af088947ff6595242bacec6ea0",
+      "bytes": 34
     }
   ]
 }

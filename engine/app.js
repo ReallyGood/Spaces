@@ -1748,7 +1748,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&CAL.mode) calStop(
 
 /* the installed engine version, read from the Home's manifest.json (shown at the end of the ⋯ menu) */
 let ENGINE_VER=null;
-async function loadEngineVer(){ try{ const r=await fetch(new URL('../manifest.json',ENGINE_BASE)); if(r.ok){ const m=await r.json(); ENGINE_VER=m.engine||''; return ENGINE_VER } }catch{} ENGINE_VER=''; return '' }
+async function loadEngineVer(){ if(window.SPACES_ENGINE_VER){ ENGINE_VER=window.SPACES_ENGINE_VER; return ENGINE_VER } try{ const r=await fetch(new URL('../manifest.json',ENGINE_BASE)); if(r.ok){ const m=await r.json(); ENGINE_VER=m.engine||''; return ENGINE_VER } }catch{} ENGINE_VER=''; return '' }
 
 /* delete a whole space with its structures, scenarios, placements and items (products stay in the shared catalog) */
 async function deleteSpace(spId){ const scs=all('scenarios').filter(x=>x.spaceId===spId).map(x=>x.id), scSet=new Set(scs);
@@ -1776,7 +1776,7 @@ function showWelcome(){ const ld=$('#loading'); ld.hidden=false; svg.replaceChil
     <div class="wmsg" id="wMsg"></div></div>`;
   const msg=t=>{ $('#wMsg').textContent=t||'' }, t0=nowIso();
   $('#wNew').onclick=async()=>{ try{ msg('יוצר…'); await createEmptySpace(($('#wName').value||'').trim()||'הבית שלי','home') }catch(e){ msg('היצירה נכשלה: '+(e?.message||e)) } };
-  $('#wDemo').onclick=async()=>{ try{ msg('טוען דוגמה…'); const r=await fetch(new URL('seed/demo.json',ENGINE_BASE)); if(!r.ok) throw new Error('HTTP '+r.status); const b=await r.json();
+  $('#wDemo').onclick=async()=>{ try{ msg('טוען דוגמה…'); let b=window.SPACES_SEEDS?.demo; if(!b){ const r=await fetch(new URL('seed/demo.json',ENGINE_BASE)); if(!r.ok) throw new Error('HTTP '+r.status); b=await r.json() }
       for (const t of ['structures','scenarios','products','items','placements','spaces']) for (const row of (b.tables[t]||[])) await S.repo.put(t,row);
     }catch(e){ msg('הטעינה נכשלה: '+(e?.message||e)) } } }
 
