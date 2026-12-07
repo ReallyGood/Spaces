@@ -1,0 +1,23 @@
+{
+  "name": "reallygood-spaces",
+  "version": "0.2.0",
+  "description": "Spaces by Really Good — interactive interior-design visualization engine, loaded by a one-file Claude artifact.",
+  "license": "MIT",
+  "homepage": "https://github.com/ReallyGood/Spaces",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ReallyGood/Spaces.git"
+  },
+  "files": [
+    "engine/",
+    "manifest.json",
+    "index.html",
+    "NEW-SPACE.md",
+    "welcome.he.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,19 @@
+name: publish-npm
+# Publishes the engine to npm (served to Homes by jsDelivr/unpkg) when stable moves to a version that is not on npm yet.
+on:
+  push:
+    branches: [stable]
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: "https://registry.npmjs.org" }
+      - name: Publish if this version is new
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if npm view "reallygood-spaces@$V" version >/dev/null 2>&1; then echo "already published: $V"; else npm publish --access public; fi

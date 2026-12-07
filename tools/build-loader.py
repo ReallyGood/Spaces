@@ -15,4 +15,7 @@ w(E("version.js"), "window.SPACES_ENGINE_VER=" + json.dumps(ver) + ";\n")
 w(E("engine.css.js"), "window.SPACES_CSS=" + json.dumps(open(E("engine.css"), encoding="utf8").read(), ensure_ascii=False) + ";\n")
 demo = json.load(open(E("seed", "demo.json"), encoding="utf8"))
 w(E("seed", "demo.js"), "(window.SPACES_SEEDS=window.SPACES_SEEDS||{}).demo=" + json.dumps(demo, ensure_ascii=False, separators=(",", ":")) + ";\n")
+pj=os.path.join(root,"package.json")
+d=json.load(open(pj)); d["version"]=ver
+w(pj, json.dumps(d,indent=2,ensure_ascii=False)+"\n")
 print("ok", ver)
