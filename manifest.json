@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.2.0",
+  "engine": "0.2.1",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "Thin-loader support: boot.js, fetch-free seeds/version/CSS",
+  "changes": "Friendly wait right after creation; guidance on an empty home",
   "files": [
     {
       "path": "index.html",
@@ -23,8 +23,8 @@
     },
     {
       "path": "engine/app.js",
-      "sha256": "26cbcff9454409673e9f0ce79d0dc55361df8e9f5a703b9c3e907f5762886dcf",
-      "bytes": 202159
+      "sha256": "1abd42a2fbae44be7846ca856d76980e3cd5c5e71dd843ba7049dad4ae5fc170",
+      "bytes": 203965
     },
     {
       "path": "engine/app3d.js",
@@ -38,13 +38,13 @@
     },
     {
       "path": "engine/engine.css",
-      "sha256": "69fa07c2ddbe94513f1b9e6dab86e0e593a5529d23af505dced62d163c0e441c",
-      "bytes": 31300
+      "sha256": "6eb65a06e0d7fe6d9f05f663ac260f8efbb7e76e99938efaf805d8650de0bab3",
+      "bytes": 31731
     },
     {
       "path": "engine/engine.css.js",
-      "sha256": "34df6e72e79f474188fab4a7cd876829bec4d16d3c4e9b9250783e07258e6fef",
-      "bytes": 31758
+      "sha256": "27213505f4d47f43a6a2c248da1563f882000274c877c5b0729ccb50107f4541",
+      "bytes": 32193
     },
     {
       "path": "engine/guides/design-from-photos.md",
@@ -113,7 +113,7 @@
     },
     {
       "path": "engine/version.js",
-      "sha256": "012700fc5226632471b16fe67333fb5a987888af088947ff6595242bacec6ea0",
+      "sha256": "fdbe6e8030b2fbabcd66076ec0e03b8524be7bff44a2fc708faa2cd5d6b0e379",
       "bytes": 34
     }
   ]

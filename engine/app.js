@@ -878,6 +878,16 @@ function snapDelta(c, startBB, dx, dy, exclude){
 /* ---------- side panel ---------- */
 function renderSide(c){
   const side=$('#side'), g=c.structure.geometry;
+  if (UI.mode==='plan' && !g.rooms.length && !g.walls.length && !c.structure.underlay){
+    const ask='תבנה לי את הבית מהתכנית';
+    side.innerHTML=`<div class="side-body empty-home">
+      <div class="eh-t">הבית עדיין ריק</div>
+      <p>הצעד הבא נעשה בצ׳אט: פותחים שיחה חדשה <b>בתוך הפרויקט של הבית</b> ושולחים שם תכנית (תמונה או PDF), ואז כותבים:</p>
+      <div class="eh-copy"><span id="ehTxt">${ask}</span><button type="button" class="pbtn" id="ehCopy">העתקה</button></div>
+      <p class="eh-sub">אין תכנית? אפשר גם לכתוב, למשל: ״תיצור דירה של 3 חדרים, בערך 80 מ״ר״. הבית יופיע כאן מיד.</p></div>`;
+    $('#ehCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(ask); toast('הועתק') }catch{ const r=document.createRange(); r.selectNodeContents($('#ehTxt')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r) } };
+    return;
+  }
   if (UI.mode==='plan'){
     let tot=0; const rows=g.rooms.map(r=>{const a=area(r.polygon);tot+=a;return `<tr data-room="${esc(r.id)}"><td>${esc(r.name)}</td><td class="n">${a.toFixed(1)} m²</td></tr>`}).join('');
     const out=g.outdoor.reduce((s,o)=>s+area(o.polygon),0);
@@ -1791,8 +1801,13 @@ function connect(repo){
 }
 (async()=>{
   if (window.__SPACES_SEED){ connect(new MemoryAdapter(window.__SPACES_SEED)); return }
-  const db = window.claude?.use ? await window.claude.use('db') : null;
-  if (!db){ $('#loading').innerHTML='<div><b>אין גישה לנתונים בתצוגה הזו</b>Spaces צריך מנוי Claude בתשלום, והדף נפתח מחשבון Claude שלך. אם זה המצב, בקשו מ-Claude לבדוק את ההרשאות של הדף (db).</div>'; return }
+  const getDb=async()=>{ try{ return window.claude?.use ? await window.claude.use('db') : null }catch{ return null } };
+  let db=await getDb();
+  if (!db){ // right after creation the permissions are still being set up: wait quietly (and reload once) before showing a problem
+    $('#loading').innerHTML='<div><b>מכין את הבית שלך…</b>זה לוקח כמה שניות אחרי היצירה הראשונה.</div>';
+    for (let i=0;i<12 && !db;i++){ await new Promise(r=>setTimeout(r,2500)); db=await getDb();
+      if (!db && i===5){ try{ if(!sessionStorage.getItem('spaces-reloaded')){ sessionStorage.setItem('spaces-reloaded','1'); location.reload(); return } }catch{} } } }
+  if (!db){ $('#loading').innerHTML='<div><b>אין גישה לנתונים בתצוגה הזו</b>Spaces צריך מנוי Claude בתשלום, והדף נפתח מחשבון Claude שלך. אם זה המצב, בקשו מ-Claude לבדוק את ההרשאות של הדף (db).<div class="wbtns"><button type="button" class="pbtn pri" id="retryDb">נסו שוב</button></div></div>'; $('#retryDb').onclick=()=>location.reload(); return }
   connect(new ArtifactDbAdapter(db));
   S.downloads = await window.claude.use('downloads');
 })();
