@@ -17,8 +17,16 @@ step fails, report the full error message (English is fine).
 BASE is the address you fetched this file from, without its last path segment (the file name)
 (it ends with a slash and contains a branch name or a commit hash).
 
-0. If you cannot download files or cannot publish artifacts, reply only, in Hebrew:
-   "Spaces צריך מנוי Claude בתשלום." and stop.
+0. Two different failures look alike here; tell them apart:
+   - If a download fails with **403 / "host not allowed" / blocked domain** for `raw.githubusercontent.com`,
+     the person's network settings do not allow that address. Reply only, in Hebrew:
+     "הגדרות הרשת בחשבון שלך חוסמות את הכתובת raw.githubusercontent.com. ב-claude.ai נכנסים
+     להגדרות (Settings), ל-Capabilities, מוסיפים את הכתובת הזו לכתובות המותרות, פותחים שיחה חדשה
+     ושולחים שוב את הקישור." and stop.
+   - If you cannot download files at all or cannot publish artifacts (no such tools), reply only, in
+     Hebrew: "Spaces צריך מנוי Claude בתשלום." and stop.
+   - If the publish tool accepts only a single page, not a set of files, stop and report the full
+     error message in English so the person can pass it on.
 1. Run this once, **from your normal working directory** (the folder where you create
    files for the user, for example `/home/claude`; never `/tmp` or another temporary
    folder, because the publish tool does not attach files from there), with BASE as the
