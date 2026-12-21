@@ -8,6 +8,7 @@ The engine files of this Home (everything under `engine/`, plus `index.html`) co
    - unchanged locally → replace with the new file
    - new → add; removed (`removed[]`) → delete
    - **changed locally** (the Home's file differs from the installed hash) → conflict. Explain in plain words what is different and what is new, and offer: keep mine, take the new one, or try to merge (take the original from the source at the installed `commit`, then do a three-way merge). Never overwrite local changes without asking.
+   - **`index.html` is special.** The artifact service rewrites its `<title>` line to the Home's name, and its `window.SPACES_CONFIG = …` line holds this Home's own settings. So a hash difference on `index.html` alone does not mean a local change: compare it with those two lines taken out, against the original at the installed `commit` when the manifest has one; without a `commit`, treat it as unchanged. When you write the new `index.html`, put the Home's own `<title>` and `SPACES_CONFIG` lines back in place of the new file's.
 4. **Publish** the result as a new version of the same artifact (keep its address); the old version stays in its history, so it can be undone. Update `manifest.json` in the Home to the new one.
 5. Say what changed in one or two lines, and that nothing in their data changed.
 6. If something fails, report the exact error to the person and stop. Do not leave the Home half-updated: either all files or none.

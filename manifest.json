@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.11",
+  "engine": "0.1.12",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "שדה השם במסך הפתיחה ובטפסי החלל מותאם עכשיו למצב יום ולילה.",
+  "changes": "שיפור קטן בעדכונים: שינוי שם הבית כבר לא נראה כמו שינוי מקומי.",
   "files": [
     {
       "path": "index.html",
@@ -68,8 +68,8 @@
     },
     {
       "path": "engine/guides/update.md",
-      "sha256": "4c4daf43d338eb4b19db8ec2727e4f0f9820ba47ebdad57042f12e5b10e6284c",
-      "bytes": 2785
+      "sha256": "5fce8deecdc3a337f998eaed51b3a21d82ae8f54bc61f9832c39ef2c99d8cce0",
+      "bytes": 3320
     },
     {
       "path": "engine/model-spec.md",
