@@ -234,16 +234,17 @@ export default function switches(api) {
       const keys = s.keys || [];
       return `<div class="insp-head"><h3>${esc(s.code)}</h3><span class="chip">קופסת מתגים</span></div>
         <div class="meta">${esc(roomName(c, s))}${s.estimate ? ' · מיקום וגובה משוערים' : ''}</div>
+        <div class="eyebrow" style="margin-top:0">לחיצה על המקשים</div>
+        <div class="swplate" style="display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)">${keys.map((k, i) => { const p = pressable(k), on = p && keyOn(k);
+          return `<button type="button" data-sw-press="${i}" data-tip="${esc(`${k.n}. ${k.label || KIND[k.kind]?.label || ''}${p ? (on ? ' · דולק' : ' · כבוי') : ''}`)}" aria-label="${esc(`מקש ${k.n}: ${k.label || ''}${p ? (on ? ', דולק' : ', כבוי') : ''}`)}" aria-pressed="${on}" style="flex:1;min-width:0;height:54px;border-radius:7px;border:1px solid ${on ? '#d79a2b' : 'var(--line)'};background:${on ? '#ffd98a' : 'var(--panel)'};color:${on ? '#5a3c00' : 'inherit'};cursor:pointer;opacity:${p ? 1 : .5};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:1.1;padding:2px"><b style="font-family:var(--f-num)">${k.n}</b><span class="sw-lbl" style="overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;font-size:10.5px;text-align:center;word-break:break-word">${esc(k.label || KIND[k.kind]?.label || '')}</span></button>` }).join('')}</div>
+        <p class="muted" style="margin:4px 0 0">מדליק ומכבה בתלת־ממד את מה שהמקש מקושר אליו. מקלדת: 1–${keys.length || 1}.</p>
+        <div class="eyebrow">פרטים</div>
         <div class="fields f2" style="margin-bottom:8px">
           <label>קוד<input id="sw-code" value="${esc(s.code)}" style="direction:ltr"></label>
           <label>גובה מרכז (ס״מ)<input id="sw-elev" type="number" step="1" value="${s.elev ?? ''}"></label>
           <label>מודולים<input id="sw-gang" type="number" min="1" max="12" step="1" value="${s.gang ?? 2}"></label>
           <label style="justify-content:flex-end"><span style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input id="sw-est" type="checkbox" ${s.estimate ? 'checked' : ''} style="width:auto;height:auto"> משוער</span></label>
         </div>
-        <div class="eyebrow">לחיצה על המקשים</div>
-        <div class="swplate" style="display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)">${keys.map((k, i) => { const p = pressable(k), on = p && keyOn(k);
-          return `<button type="button" data-sw-press="${i}" title="${esc((k.label || '') + (p ? (on ? ' · דולק' : ' · כבוי') : ''))}" aria-pressed="${on}" style="flex:1;min-width:0;height:46px;border-radius:7px;border:1px solid ${on ? '#d79a2b' : 'var(--line)'};background:${on ? '#ffd98a' : 'var(--panel)'};color:${on ? '#5a3c00' : 'inherit'};cursor:pointer;opacity:${p ? 1 : .5};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:1.1;padding:2px"><b style="font-family:var(--f-num)">${k.n}</b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">${esc((k.label || KIND[k.kind]?.label || '').split(/[–:(,]/)[0].trim())}</span></button>` }).join('')}</div>
-        <p class="muted" style="margin:4px 0 0">מדליק ומכבה בתלת־ממד את מה שהמקש מקושר אליו. מקלדת: 1–${keys.length || 1}.</p>
         <div class="eyebrow">מקשים</div>
         ${keys.map((k, i) => `<div class="swkey" style="border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px">
           <div style="display:flex;gap:6px;align-items:center">
@@ -281,10 +282,22 @@ export default function switches(api) {
       box.querySelectorAll('[data-sw-target]').forEach(b => b.onclick = () => { const i = +b.dataset.swTarget; if (api.ui().mode === '3d') api.goto('plan'); mode = mode?.pick === i ? null : { pick: i }; api.render() });
       on('#sw-addkey', 'click', () => { const keys = structuredClone(s().keys || []); keys.push({ n: keys.length + 1, label: '', kind: 'light', targets: [] }); save(s(), { keys, gang: Math.max(s().gang || 1, keys.length) }, 'מקש חדש') });
       on('#sw-3d', 'click', () => look(s()));
-      box.querySelectorAll('[data-sw-press]').forEach(b => b.onclick = () => press(s(), +b.dataset.swPress));
+      box.querySelectorAll('[data-sw-press]').forEach(b => { b.onclick = () => press(s(), +b.dataset.swPress); tipOn(b) });
       on('#sw-del', 'click', () => { if (Date.now() - armedDel < 5000) { armedDel = 0; remove(id) } else { armedDel = Date.now(); api.render(); setTimeout(() => api.render(), 5100) } });
     },
   };
+  // a quick tooltip with the full name, only when the label on the key is cut
+  let tipEl = null;
+  function tipOn(b) {
+    const hide = () => { tipEl?.remove(); tipEl = null }; hide();
+    b.addEventListener('mouseenter', () => { const l = b.querySelector('.sw-lbl'); if (!l || (l.scrollHeight <= l.clientHeight + 1 && l.scrollWidth <= l.clientWidth + 1)) return;
+      hide(); tipEl = document.createElement('div'); tipEl.textContent = b.dataset.tip; const r = b.getBoundingClientRect();
+      Object.assign(tipEl.style, { position: 'fixed', zIndex: 50, maxWidth: '240px', padding: '6px 9px', borderRadius: '8px', background: 'var(--ink, #222)', color: 'var(--panel, #fff)', fontSize: '12px', lineHeight: '1.35', pointerEvents: 'none', boxShadow: '0 4px 14px rgba(0,0,0,.25)' });
+      document.body.appendChild(tipEl); const t = tipEl.getBoundingClientRect();
+      tipEl.style.left = Math.max(6, Math.min(innerWidth - t.width - 6, r.left + r.width / 2 - t.width / 2)) + 'px';
+      tipEl.style.top = (r.top - t.height - 6 < 6 ? r.bottom + 6 : r.top - t.height - 6) + 'px' });
+    b.addEventListener('mouseleave', hide); b.addEventListener('click', hide);
+  }
   async function remove(id) { const s = api.row(id); if (!s) return; mode = null; await api.tx(`מחיקת ${s.code}`, () => api.remove(id)); api.select(null) }
 
   /* ---- keys ---- */

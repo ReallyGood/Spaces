@@ -626,7 +626,11 @@ function create(container, hooks){
         g.position.y = e ?? g.userData.floorElev ?? 0 });
       // coplanar faces (a sink set into a counter, a bench on a tray) z-fight while the camera moves: smaller items win depth ties
       const shared = new Set(Object.values(finishCache));
-      items.forEach(it => { const a = (it.footprint.w || 0) * (it.footprint.d || 0) / 1e4, k = a < 0.3 ? 3 : a < 1.2 ? 2 : a < 2.5 ? 1 : 0; if (!k) return;
+      // sheer blinds and curtains hang in front of windows, behind lamps and furniture: no depth offset for them (a slope-scaled offset
+      // pulled them in front of lamps seen at a grazing angle), and they draw first among the see-through things
+      const sheer = it => it.product.roller || it.product.curtain;
+      items.forEach(it => { if (!sheer(it)) return; st.groups.get(it.id)?.traverse(o => { if (o.isMesh && [].concat(o.material).some(m => m?.transparent)) o.renderOrder = -1 }) });
+      items.forEach(it => { if (sheer(it)) return; const a = (it.footprint.w || 0) * (it.footprint.d || 0) / 1e4, k = a < 0.3 ? 3 : a < 1.2 ? 2 : a < 2.5 ? 1 : 0; if (!k) return;
         const cl = new Map(); // one clone per shared material per item, so the item's parts can still be merged
         st.groups.get(it.id)?.traverse(o => { if (!o.isMesh) return;
           const fix = m => { if (!m) return m; if (shared.has(m)) m = cl.get(m) || cl.set(m, m.clone()).get(m); m.polygonOffset = true; m.polygonOffsetFactor = -k; m.polygonOffsetUnits = -2 * k; return m };
