@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.2.0",
+  "engine": "0.2.1",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "תוספים: אפשר להוסיף לבית יכולות משלו (למשל תכנית מתגים לחשמלאי) בלי לחכות לעדכון כללי, והעדכונים לא נוגעים בהם.",
+  "changes": "מתגים בתוסף: לחיצה על מקש מדליקה ומכבה בתלת־ממד את גופי התאורה שמקושרים אליו.",
   "files": [
     {
       "path": "index.html",
@@ -23,13 +23,13 @@
     },
     {
       "path": "engine/app.js",
-      "sha256": "2595addfc93d28b0f4da422ff3730826dca483a415c5ed653a813e0a3761e7aa",
-      "bytes": 208920
+      "sha256": "08c184a5a73fd41887e79c1ba1251b071934923b1beda2860eb05c8d523fb02c",
+      "bytes": 209322
     },
     {
       "path": "engine/app3d.js",
-      "sha256": "2d7bac9f50882c7a881b7af4e5f3ebc3eac520060ee8da05fd35c1ba7d1c4a23",
-      "bytes": 110412
+      "sha256": "0b76191e75b166d03f2d812580b3c7d57e64d819c83cb8ef3b7783f1491d041c",
+      "bytes": 111128
     },
     {
       "path": "engine/engine.css",

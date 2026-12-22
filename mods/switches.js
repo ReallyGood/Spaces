@@ -26,6 +26,19 @@ export default function switches(api) {
   const rowsOf = c => api.rows().filter(r => r.spaceId === c.space?.id).sort((a, b) => (a.code || '').localeCompare(b.code || '', 'he', { numeric: true }));
   const sel = () => api.selected();
 
+  /* ---- pressing a key: light fixtures on / off in 3D (per viewer, not saved in the home's data) ---- */
+  const overrides = () => api.setting('lights') || {};
+  const fixtureIds = k => (k.targets || []).filter(t => t.t === 'pl').map(t => t.id);
+  const pressable = k => k.kind === 'light' && fixtureIds(k).length > 0;
+  const fixtureOn = pid => { const o = overrides(); return pid in o ? !!o[pid] : api.ui().night };
+  const keyOn = k => fixtureIds(k).some(fixtureOn);
+  function press(s, i) {
+    const k = s?.keys?.[i]; if (!k) return;
+    if (!pressable(k)) { api.toast(k.kind === 'light' ? 'המקש לא מקושר לגוף תאורה בהדמיה' : `מקש של ${KIND[k.kind]?.label || 'אחר'}: אין לו עדיין תצוגה בהדמיה`); return }
+    const on = !keyOn(k), o = { ...overrides() }; for (const pid of fixtureIds(k)) o[pid] = on;
+    api.setting('lights', o);
+  }
+
   /* ---- geometry: snap a point to the nearest wall face ---- */
   function snapToWall(c, px, py, maxD = 80) {
     let best = null;
@@ -155,8 +168,9 @@ export default function switches(api) {
     for (const key of s.keys || []) for (const t of key.targets || []) {
       const p = targetPt(c, t); if (!p) continue; const col = KIND[key.kind]?.color || ACCENT;
       h.el('line', { x1: s.x, y1: s.y, x2: p[0], y2: p[1], stroke: col, 'stroke-width': 1.6 * k, 'stroke-dasharray': `${6 * k} ${4 * k}`, style: 'pointer-events:none' }, g);
-      h.el('circle', { cx: p[0], cy: p[1], r: S * .75, fill: col, style: 'pointer-events:none' }, g);
-      const n = h.el('text', { x: p[0], y: p[1], 'font-size': S * .8, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-weight': 700, style: 'pointer-events:none' }, g);
+      const off = key.kind === 'light' && t.t === 'pl' && !fixtureOn(t.id);
+      h.el('circle', { cx: p[0], cy: p[1], r: S * .75, fill: off ? 'var(--panel, #fff)' : col, stroke: col, 'stroke-width': 1.4 * k, style: 'pointer-events:none' }, g);
+      const n = h.el('text', { x: p[0], y: p[1], 'font-size': S * .8, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: off ? col : '#fff', 'font-weight': 700, style: 'pointer-events:none' }, g);
       n.textContent = key.n;
     }
   }
@@ -188,7 +202,8 @@ export default function switches(api) {
       return `<div class="toggles"><label><input type="checkbox" data-sw-show ${show() ? 'checked' : ''}> הצגת מתגים בתכנית ובתלת־ממד</label></div>
         <div style="display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap">
           <button type="button" class="mini" data-sw-add aria-pressed="${mode === 'add'}">${mode === 'add' ? 'לחץ ליד קיר בתכנית… (Esc לביטול)' : '+ קופסת מתגים'}</button>
-          ${list.length ? '<button type="button" class="mini" data-sw-copy>העתקת טבלה</button>' : ''}</div>
+          ${list.length ? '<button type="button" class="mini" data-sw-copy>העתקת טבלה</button>' : ''}
+          ${Object.keys(overrides()).length ? '<button type="button" class="mini" data-sw-reset title="כל הגופים חוזרים לברירת המחדל: דולקים בלילה, כבויים ביום">איפוס האורות</button>' : ''}</div>
         ${list.length ? `<p class="muted" style="margin:4px 0 8px">${list.length} קופסאות · ${keysN} מקשים · ${shutters} תריסים</p>` : '<p class="muted">עוד אין מתגים. "+ קופסת מתגים" ואז קליק ליד קיר בתכנית.</p>'}
         ${[...byRoom].map(([r, ss]) => `<div class="grp"><span>${esc(r)}</span><span>${ss.length}</span></div><ul class="rows">${ss.map(s => `<li><button class="rowbtn" data-sw-pick="${esc(s.id)}" aria-current="${s.id === cur}"><span class="sw" style="background:${ACCENT}"></span><span class="nm">${esc(s.code)}${s.estimate ? ' <span class="muted">(משוער)</span>' : ''}</span><span class="n" style="font-family:var(--f-num)">${s.keys?.length || 0}</span></button></li>`).join('')}</ul>`).join('')}`;
     },
@@ -198,6 +213,7 @@ export default function switches(api) {
         if (api.ui().mode === '3d') { api.goto('plan') }
         mode = mode === 'add' ? null : 'add'; if (mode) api.setting('show', true); api.render() });
       root.querySelector('[data-sw-copy]')?.addEventListener('click', () => copyTable(c));
+      root.querySelector('[data-sw-reset]')?.addEventListener('click', () => api.setting('lights', {}));
       root.querySelectorAll('[data-sw-pick]').forEach(b => b.onclick = () => { mode = null; api.select(b.dataset.swPick); if (api.ui().mode === '3d') look(api.row(b.dataset.swPick)) });
     },
   };
@@ -224,6 +240,10 @@ export default function switches(api) {
           <label>מודולים<input id="sw-gang" type="number" min="1" max="12" step="1" value="${s.gang ?? 2}"></label>
           <label style="justify-content:flex-end"><span style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input id="sw-est" type="checkbox" ${s.estimate ? 'checked' : ''} style="width:auto;height:auto"> משוער</span></label>
         </div>
+        <div class="eyebrow">לחיצה על המקשים</div>
+        <div class="swplate" style="display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)">${keys.map((k, i) => { const p = pressable(k), on = p && keyOn(k);
+          return `<button type="button" data-sw-press="${i}" title="${esc((k.label || '') + (p ? (on ? ' · דולק' : ' · כבוי') : ''))}" aria-pressed="${on}" style="flex:1;min-width:0;height:46px;border-radius:7px;border:1px solid ${on ? '#d79a2b' : 'var(--line)'};background:${on ? '#ffd98a' : 'var(--panel)'};color:${on ? '#5a3c00' : 'inherit'};cursor:pointer;opacity:${p ? 1 : .5};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:1.1;padding:2px"><b style="font-family:var(--f-num)">${k.n}</b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">${esc((k.label || KIND[k.kind]?.label || '').split(/[–:(,]/)[0].trim())}</span></button>` }).join('')}</div>
+        <p class="muted" style="margin:4px 0 0">מדליק ומכבה בתלת־ממד את מה שהמקש מקושר אליו. מקלדת: 1–${keys.length || 1}.</p>
         <div class="eyebrow">מקשים</div>
         ${keys.map((k, i) => `<div class="swkey" style="border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px">
           <div style="display:flex;gap:6px;align-items:center">
@@ -261,6 +281,7 @@ export default function switches(api) {
       box.querySelectorAll('[data-sw-target]').forEach(b => b.onclick = () => { const i = +b.dataset.swTarget; if (api.ui().mode === '3d') api.goto('plan'); mode = mode?.pick === i ? null : { pick: i }; api.render() });
       on('#sw-addkey', 'click', () => { const keys = structuredClone(s().keys || []); keys.push({ n: keys.length + 1, label: '', kind: 'light', targets: [] }); save(s(), { keys, gang: Math.max(s().gang || 1, keys.length) }, 'מקש חדש') });
       on('#sw-3d', 'click', () => look(s()));
+      box.querySelectorAll('[data-sw-press]').forEach(b => b.onclick = () => press(s(), +b.dataset.swPress));
       on('#sw-del', 'click', () => { if (Date.now() - armedDel < 5000) { armedDel = 0; remove(id) } else { armedDel = Date.now(); api.render(); setTimeout(() => api.render(), 5100) } });
     },
   };
@@ -270,6 +291,7 @@ export default function switches(api) {
   async function key(e, id) {
     const s = api.row(id); if (!s) return false;
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); await remove(id); return true }
+    if (/^[1-9]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); press(s, +e.key - 1); return true }
     const st = e.shiftKey ? 10 : 1, mv = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
     if (!mv) return false; e.preventDefault();
     const horiz = s.rot % 180 === 0, d = horiz ? mv[0] : mv[1]; if (!d) return true;
@@ -282,18 +304,19 @@ export default function switches(api) {
   /* ---- 3D ---- */
   function items3d(c) {
     if (!show()) return [];
-    const cur = sel();
     return rowsOf(c).map(s => {
-      const W = r1(plateW(s.gang)), on = s.id === cur, n = Math.max(1, s.gang || 2), pitch = (W - 1.6) / n;
+      const W = r1(plateW(s.gang)), n = Math.max(1, s.gang || 2), pitch = (W - 1.6) / n;
       const parts = [{ box: [0, 0, 0, W, 1, PLATE_H], m: 'plate', r: .5 }];
       for (let i = 0; i < n; i++) parts.push({ box: [r1(-W / 2 + .8 + pitch * (i + .5)), .9, 1.6, r1(pitch - .5), .5, PLATE_H - 3.2], m: 'key', r: .3 });
-      const product = { id: `mod-switch-${n}-${on ? 1 : 0}`, updatedAt: 'sw1', name: s.code, category: 'other',
+      const product = { id: `mod-switch-${n}`, updatedAt: 'sw2', name: s.code, category: 'other',
         footprint: { shape: 'rect', w: W, d: 1.4 }, height: PLATE_H,
-        model: { v: 1, size: [W, 1.4, PLATE_H], materials: { plate: { color: on ? ACCENT : '#f3f1ec', roughness: .35 }, key: { color: on ? '#ffd9c2' : '#e9e6df', roughness: .3 } }, parts } };
+        model: { v: 1, size: [W, 1.4, PLATE_H], materials: { plate: { color: '#f3f1ec', roughness: .35 }, key: { color: '#e9e6df', roughness: .3 } }, parts } };
       const [fx, fy] = frontOf(s, .7);
       return { id: s.id, x: r1(fx), y: r1(fy), rotation: s.rot, elev: Math.max(0, (s.elev ?? 115) - PLATE_H / 2), product };
     });
   }
 
-  return { name: 'מתגים', plan, panel, inspector, items3d, key };
+  function lights(c) { const o = overrides(), out = {}; for (const [pid, v] of Object.entries(o)) if (c.byId.has(pid)) out[pid] = !!v; return out }
+
+  return { name: 'מתגים', plan, panel, inspector, items3d, lights, key };
 }

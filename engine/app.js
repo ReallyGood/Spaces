@@ -1422,8 +1422,9 @@ function render3d(c){
   if (c.store) items.push(...storeLights(c)); else items.push(...modItems3d(c));
   if (V3.grab && !S.sel.size) V3.setGrab(false);
   const cmp=cmpPrepare(c);
-  V3.update({structure:c.structure, items, selected:S.sel, marks:cmp?cmp.mark(0):[], cut:UI.cut, doors:UI.doors!==false, finishes:effFinishes(c), wallFinishes:wallFaces(c), wallSel:S.wallSel, doorOpenings});
-  V3.setActive(true); renderGrabChip(); renderCompare(c, cmp);
+  const sel3=MODSEL&&!c.store?new Set([...S.sel,`mod:${MODSEL.mod}:${MODSEL.id}`]):S.sel;
+  V3.update({structure:c.structure, items, selected:sel3, marks:cmp?cmp.mark(0):[], cut:UI.cut, doors:UI.doors!==false, finishes:effFinishes(c), wallFinishes:wallFaces(c), wallSel:S.wallSel, doorOpenings});
+  V3.setLights?.(c.store?{}:modLights(c)); V3.setActive(true); renderGrabChip(); renderCompare(c, cmp);
 }
 /* ---------- finishes: per scenario, per room (floor + walls) and per wall face, picked from the library ---------- */
 const DEFAULT_FLOOR = { bathroom:'porcelain-60-light', utility:'porcelain-60-light', balcony:'deck', storage:'porcelain-60-light' };
@@ -1797,6 +1798,7 @@ function showWelcome(){ const ld=$('#loading'); ld.hidden=false; svg.replaceChil
      panel {title, modes, html(c), bind(root,c)}   a section in the side panel (modes: plan / design / 3d)
      inspector {html(c,id), bind(box,c,id)}        the inspector card while one of its things is selected
      items3d(c) → [{id,x,y,rotation,elev,product,footprint}]   extra scene-only objects in 3D (built like products)
+     lights(c) → {placementId: true|false}   turn light fixtures on / off in 3D (others follow day / night)
      pick(id)                         a click on one of its 3D objects (default: select it)
      key(e,id) → true when handled    keys while one of its things is selected
    A mod keeps its rows in its own collection "mod_<id>"; updates never touch home/ files or mod collections.
@@ -1837,6 +1839,7 @@ function modInspector(c, box){ const m=MODS.find(x=>x.id===MODSEL.mod), I2=m?.ho
 function modItems3d(c){ const out=[]; for (const m of MODS) if (m.hooks.items3d){
     for (const it of modCall(m,'items3d',()=>m.hooks.items3d(c),[])||[]) if (it?.product) out.push({layer:'builtin', ...it, id:`mod:${m.id}:${it.id}`, locked:true, footprint:it.footprint||it.product.footprint}) }
   return out }
+function modLights(c){ const out={}; for (const m of MODS) if (m.hooks.lights) Object.assign(out, modCall(m,'lights',()=>m.hooks.lights(c),{})||{}); return out }
 function modPick(id){ if(typeof id!=='string' || !id.startsWith('mod:')) return false; const [,mid,...rest]=id.split(':'), m=MODS.find(x=>x.id===mid); if(!m) return true;
   const rid=rest.join(':'); if (m.hooks.pick) modCall(m,'pick',()=>m.hooks.pick(rid)); else { MODSEL={mod:m.id,id:rid}; S.sel.clear(); S.wallSel=null; render() } return true }
 async function modKey(e){ const m=MODS.find(x=>x.id===MODSEL?.mod); if(!m?.hooks.key) return false; return !!(await modCall(m,'key',()=>m.hooks.key(e,MODSEL.id),false)) }

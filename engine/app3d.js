@@ -315,8 +315,10 @@ function create(container, hooks){
      generic ceiling light so it is not black. By day fixtures are off and the sun/sky through the openings does the work. */
   function updateLights(){ const night = st.sky === 'night', lit = st.fixtureRooms || new Set();
     roomLights.visible = false; // no fallback room light (2026-10-11): night = moonlight ambient everywhere; fixtures add light only while on
-    (st.fixtureLights || []).forEach(L => { L.visible = night || L.userData.always }); // always-on fixtures (the store's ceiling lights) light by day too
-    (st.glowMats || []).forEach(m => { m.emissive.set(m.userData.glow); m.emissiveIntensity = night || m.userData.always ? (m.userData.glowI ?? 1.2) : 0 });
+    // a switch (setLights) can turn a fixture on or off regardless of the sky; without one: on at night, off by day
+    const ov = st.lightOv || new Map(), isOn = (pid, dflt) => ov.has(pid) ? ov.get(pid) : dflt;
+    (st.fixtureLights || []).forEach(L => { L.visible = isOn(L.userData.pid, night || L.userData.always) }); // always-on fixtures (the store's ceiling lights) light by day too
+    (st.glowMats || []).forEach(m => { m.emissive.set(m.userData.glow); m.emissiveIntensity = isOn(m.userData.pid, night || m.userData.always) ? (m.userData.glowI ?? 1.2) : 0 });
     (st.liftMats || []).forEach(m => { m.emissiveIntensity = night ? m.userData.lift * 0.15 : m.userData.lift }) }
   function applySky(){ st.dirty = st.shadowDirty = true; const k = SKY[st.sky];
     skyU.top.value.set(k.top); skyU.mid.value.set(k.mid); skyU.bot.value.set(k.bot); scene.fog.color.set(k.fog); scene.background = new THREE.Color(k.fog);
@@ -353,7 +355,7 @@ function create(container, hooks){
       const mm = new THREE.MeshStandardMaterial({ color: new THREE.Color(m.color || '#cccccc'), roughness: m.roughness ?? 0.7, metalness: m.metalness ?? 0,
         transparent: m.opacity != null && m.opacity < 1, opacity: m.opacity ?? 1, depthWrite: !(m.opacity < 1), side: m.opacity < 1 || m.twoSided ? THREE.DoubleSide : THREE.FrontSide });
       if (m.lift){ mm.emissive = new THREE.Color(m.color || '#cccccc'); mm.userData.lift = m.lift; mm.emissiveIntensity = st.sky === 'night' ? m.lift * 0.15 : m.lift; (st.liftMats ||= []).push(mm) } // bounce light on surfaces seen from below (pergola louvers)
-      if (m.glow && p.light?.on !== false){ mm.userData.glow = m.glow; mm.userData.glowI = m.glowI ?? 1.2; (st.glowMats ||= []).push(mm) } // lit glass / bulbs glow at night
+      if (m.glow && p.light?.on !== false){ mm.userData.glow = m.glow; mm.userData.glowI = m.glowI ?? 1.2; mm.userData.pid = st.buildPid; (st.glowMats ||= []).push(mm) } // lit glass / bulbs glow at night
       // an opaque glowing part (a bulb inside a glass shade) is drawn after the glass, so the shade never dims it
       if (m.glow && p.light?.on !== false && !(m.opacity < 1)){ mm.transparent = true; mm.userData.front = true }
       return mats[name] = mm };
@@ -482,7 +484,7 @@ function create(container, hooks){
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(0, h / 2, -D / 2 + 0.0015); if (d.mirror) q.scale.x = -1;
     q.renderOrder = 2; q.receiveShadow = true; q.userData.ownMat = true; grp.add(q) }
-  function buildItem(it){
+  function buildItem(it){ st.buildPid = it.id;
     const grp = new THREE.Group(); grp.userData.pid = it.id; if (it.product.overhead) grp.userData.overhead = true; if (it.product.noPick) grp.userData.noPick = true;
     const p = it.product, fp = it.footprint, W = M(fp.w), D = M(fp.d), shape = fp.shape || 'rect';
     let sym = p.symbol || 'rect';
@@ -545,7 +547,7 @@ function create(container, hooks){
       case 'fridge': Hh = p.height ? Hh : 1.8; box(grp, W, Hh, D, 0, 0, 0, mk(color, 0.3)); box(grp, 0.02, Hh * 0.5, 0.03, W * 0.35, Hh * 0.35, D / 2 + 0.015, dark); break;
       case 'cooktop': box(grp, W, 0.02, D, 0, 0, 0, black, { cast: false }); break; // sits on the counter
       case 'tv': { const th = p.height ? Hh : 0.72; box(grp, W, th, D, 0, 0, 0, black); grp.userData.floorElev = 0.55; break }
-      case 'light': { const r = Math.min(W, D) / 2, gl = mk(new THREE.Color(0xf3efe2), 0.3); gl.userData.glow = '#ffe2b0'; (st.glowMats ||= []).push(gl);
+      case 'light': { const r = Math.min(W, D) / 2, gl = mk(new THREE.Color(0xf3efe2), 0.3); gl.userData.glow = '#ffe2b0'; gl.userData.pid = st.buildPid; (st.glowMats ||= []).push(gl);
         cyl(grp, r, r, 0.14, 0, 0, 0, gl); cyl(grp, 0.006, 0.006, Math.max(0.05, Hh - 0.14), 0, 0.14, 0, black); break }
       case 'grill': { Hh = p.height ? Hh : 1.05; const wk = 0.85, bw = Math.min(W * 0.6, 0.65); // cart grill: cabinet, side shelves, hood
         box(grp, bw, wk - 0.04, D * 0.9, 0, 0, 0, dark); box(grp, W, 0.03, D, 0, wk - 0.03, 0, steel);
@@ -643,7 +645,7 @@ function create(container, hooks){
           if (lt.spot){ L = new THREE.SpotLight(col, I, lt.distance ?? 9, Math.min(Math.PI / 2 - 0.01, lt.spot * Math.PI / 360), lt.penumbra ?? 0.75, 2);
             const tg = new THREE.Object3D(); tg.position.set(M(lx), M(lz) - 1, M(ly)); g.add(tg); L.target = tg }
           else L = new THREE.PointLight(col, I, lt.distance ?? 9, 2);
-          L.position.set(M(lx), M(lz), M(ly)); L.userData.always = !!lt.always; g.add(L); st.fixtureLights.push(L) });
+          L.position.set(M(lx), M(lz), M(ly)); L.userData.always = !!lt.always; L.userData.pid = it.id; g.add(L); st.fixtureLights.push(L) });
         if (lt.always) g.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { if (m?.userData?.glow) m.userData.always = true }) });
         const r = spaces.find(r => inPolyCm([it.x, it.y], r.polygon)); if (r) st.fixtureRooms.add(r.id) } catch (err){ console.warn('3D: light skipped', it.id, err) } });
       updateLights();
@@ -957,6 +959,9 @@ function create(container, hooks){
     get follower(){ return !!st.follower },
     dispose(){ st.active = false; try { renderer.dispose(); renderer.forceContextLoss() } catch {} dom.remove() },
     get grab(){ return !!st.grab },
+    // per-fixture on/off by placement id ({pid: true|false}); fixtures not listed follow day / night
+    setLights(map){ const sig = JSON.stringify(Object.entries(map || {}).sort()); if (sig === st.lightSig) return; st.lightSig = sig;
+      st.lightOv = new Map(Object.entries(map || {}).map(([k, v]) => [k, !!v])); updateLights(); st.dirty = true },
     setSky(mode){ const m = mode === 'night' ? 'night' : 'day'; if (m === st.sky && st.skySet) return; st.sky = m; st.skySet = true; applySky() },
     get view(){ return st.view },
     rooms(){ return st.rooms.map(r => ({ id: r.id, name: r.name, outdoor: !!r.outdoor })) },
