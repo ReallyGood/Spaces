@@ -17,15 +17,16 @@ At the start of every chat, before anything else: read this Home's `manifest.jso
 | Photos of an object, "make it look like this one" | `guides/object-modeler.md` (format reference: `model-spec.md`) |
 | Photos of a room, paint colours, floors, "design it like this picture" | `guides/design-from-photos.md` |
 | "Is there an update?", "update" | `guides/update.md` |
+| "Add a feature only for my home", turn on / off an add-on (תוסף), or anything about add-ons that are already installed | `guides/mods.md` |
 | A bug, or an idea for Ronny | `guides/report.md` |
 
-If nothing matches, say what you can do in one line and ask. Do not improvise changes to the app's code or to `engine/` files; those come only through updates.
+If nothing matches, say what you can do in one line and ask. Do not improvise changes to the app's code or to `engine/` files; those come only through updates. Local features go in add-ons (`guides/mods.md`).
 
 ## How to reach the data
 - The Home's address is in the project instructions (or the person's message). It is an artifact link; its slug is the part after `/artifact/` unless you were given a UUID.
 - Read and write the database with the artifact database tools of this session (`db_list`, `db_get`, `db_query`, `db_write`, `db_str_replace`, with the Home's slug). Read files of the Home with `read_file` / `list_files`. Store images with `upload_asset` (then `asset` = the returned id; the page serves it at `/_blob/<id>`).
 - If these tools are missing, say so in one plain Hebrew line: Spaces needs a paid Claude plan and the Home must be opened from the owner's own account. Stop there.
-- Tables: `spaces`, `structures`, `scenarios`, `products`, `items`, `placements`, plus `views`. Row shapes: `engine/schema.md`. The person usually has one space and one scenario ("מצב נוכחי"); find them by listing, never assume ids.
+- Tables: `spaces`, `structures`, `scenarios`, `products`, `items`, `placements`, plus `views`, plus one `mod_<id>` collection per installed add-on (its rows are described at the top of its file under `home/mods/`). Row shapes: `engine/schema.md`. The person usually has one space and one scenario ("מצב נוכחי"); find them by listing, never assume ids.
 
 ## One Home, many spaces
 - A **Home** is one artifact with one database and **one Claude project**. It can hold several **spaces** (this home, the parents' home, an office…): each is a row in `spaces` with its own structure and scenarios. Products (the catalog) are shared by all spaces of the Home.

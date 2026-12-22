@@ -38,3 +38,6 @@ rect, closet, counter, table, chair, sofa, bed, toilet, wallToilet, sink, vessel
 - A product's **back** (against the wall: sofa back, bed headboard, wardrobe back) is at local −y. `rotation` is clockwise: 0 → back to the north, 90 → east, 180 → south, 270 → west.
 - `height` = top of the object from the floor. `elev` lifts the base (wall TV, wall cabinet, shelf). Small things on furniture (lamp on a nightstand) are lifted automatically from the host under their centre.
 - Finishes: `scenario.finishes[roomId] = {floor: {tex, color?, rot?}, wall: {...}}`; texture ids are listed in `model-spec.md`.
+
+## Add-on collections
+Each installed add-on keeps its rows in `mod_<id>` (dashes become underscores). The engine does not read them; the add-on's own file (`home/mods/<id>.js`) describes its rows in its first comment. Exports include them; updates never touch them.

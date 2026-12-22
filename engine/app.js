@@ -220,11 +220,12 @@ class ArtifactDbAdapter {
   remove(table, id){ return this.db.collection(table).doc(id).delete() }
 }
 class MemoryAdapter {
-  constructor(bundle){ this.t = {}; this.subs = {}; for (const k of [...TABLES,'views']) this.t[k] = new Map((bundle?.tables?.[k]||[]).map(r=>[r.id, structuredClone(r)])) }
-  emit(table){ const rows=[...this.t[table].values()]; (this.subs[table]||[]).forEach(cb=>cb(rows)) }
+  constructor(bundle){ this.t = {}; this.subs = {}; for (const k of new Set([...TABLES,'views',...Object.keys(bundle?.tables||{})])) this.t[k] = new Map((bundle?.tables?.[k]||[]).map(r=>[r.id, structuredClone(r)])) }
+  tab(table){ return this.t[table] ||= new Map() }
+  emit(table){ const rows=[...this.tab(table).values()]; (this.subs[table]||[]).forEach(cb=>cb(rows)) }
   watch(table, cb){ (this.subs[table] ||= []).push(cb); queueMicrotask(()=>this.emit(table)); return ()=>{} }
-  async put(table,row){ this.t[table].set(row.id, structuredClone(row)); this.emit(table) }
-  async remove(table,id){ this.t[table].delete(id); this.emit(table) }
+  async put(table,row){ this.tab(table).set(row.id, structuredClone(row)); this.emit(table) }
+  async remove(table,id){ this.tab(table).delete(id); this.emit(table) }
 }
 
 /* ---------- state ---------- */
@@ -814,6 +815,7 @@ function renderPlan(c){
       const fs=Math.max(10,Math.min(16,thick*.32)); if (thick<26 || name.length*fs*.55>len*.92) continue;
       const t=el('text',{class:'plabel',x:pl.x,y:pl.y,'font-size':fs,transform:vertical?`rotate(-90 ${pl.x} ${pl.y})`:''},gl); t.textContent=name } }
 
+  modPlanLayers(c, L);
   gGuide=L('guides');
   Object.entries(roomEls).forEach(([id,e])=>{ e.addEventListener('mouseenter',()=>hiRoom(id,true)); e.addEventListener('mouseleave',()=>hiRoom(id,false)) });
   calMarks();
@@ -890,13 +892,14 @@ function renderSide(c){
       <div class="eyebrow">תצוגה</div>
       <div class="toggles">${[['names','שמות ומידות חדרים'],['dims','קווי מידה חיצוניים'],['grid','רשת 1 מ׳'],['builtins','צמודי קיר']].map(([k,l])=>`<label><input type="checkbox" data-view="${k}" ${UI.view[k]?'checked':''}> ${l}</label>`).join('')}</div>
       ${c.structure.underlay?underlayPanel(c.structure.underlay):''}
+      <div id="modSlot"></div>
       ${c.structure.sources?.length?`<div class="eyebrow">מקורות</div><ol class="notes">${c.structure.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}</div>`;
     side.querySelectorAll('tr[data-room]').forEach(tr=>{ tr.onmouseenter=()=>hiRoom(tr.dataset.room,true); tr.onmouseleave=()=>hiRoom(tr.dataset.room,false) });
     side.querySelectorAll('[data-view]').forEach(i=>i.onchange=()=>{UI.view[i.dataset.view]=i.checked;saveUI();render()});
-    wireUnderlayPanel(side);
+    wireUnderlayPanel(side); modPanels(c, side);
     return;
   }
-  if (UI.mode==='3d'){ renderSide3d(c); return }
+  if (UI.mode==='3d'){ renderSide3d(c); modPanels(c, side); return }
   const keep=$('#sideBody')?.scrollTop||0;
   const tab=UI.sideTab; let body='';
   if (tab==='finishes'){ body=finishesHTML(c) }
@@ -934,12 +937,14 @@ function renderSide(c){
   side.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>placeItem(b.dataset.place)); bindStore(side); bindBlinds(side,c);
   $('#newItem')?.addEventListener('click', createItem); bindDressed(side);
   if (tab==='finishes') bindFinishes(side,c);
+  if (tab==='items') modPanels(c, side);
   const q=$('#q'); if(q){ q.oninput=()=>{ UI.query=q.value; const pos=q.selectionStart; renderSide(current()); const n=$('#q'); n.focus(); n.setSelectionRange(pos,pos) } }
 }
 
 /* ---------- inspector ---------- */
 function renderInspector(c){
   const box=$('#insp'); const sel=UI.mode!=='plan'?selPlacements(c):[];
+  if (!sel.length && MODSEL && modInspector(c, box)) return;
   if (!sel.length && S.wallSel && UI.mode==='3d'){ renderWallInspector(c, box); return }
   if (!sel.length){ box.hidden=true; return }
   box.hidden=false;
@@ -1190,7 +1195,7 @@ async function createItem(){ const c=current(); if(!c.scen) return; const t=nowI
   await write('products',pr); await write('items',it); await write('placements',pl); S.sel=new Set([pl.id]); render();
   setTimeout(()=>{ const n=$('#p-name'); n?.focus(); n?.select() },60) }
 async function exportBundle(){ closePop(); if(!S.downloads) return;
-  const bundle={format:'spaces-bundle',schemaVersion:SCHEMA_VERSION,exportedAt:nowIso(),tables:Object.fromEntries(TABLES.map(t=>[t,all(t)]))};
+  const bundle={format:'spaces-bundle',schemaVersion:SCHEMA_VERSION,exportedAt:nowIso(),tables:Object.fromEntries([...TABLES,...MODS.map(m=>modTable(m.id))].map(t=>[t,all(t)]))};
   try{ const r=await S.downloads.save({filename:`spaces-export-${nowIso().slice(0,10)}.json`,data:JSON.stringify(bundle,null,1)}); if(r?.status==='saved') toast('הקובץ נשמר') }
   catch(e){ if(!['declined','cancelled'].includes(e?.code)) toast('הייצוא לא הצליח') } }
 
@@ -1206,7 +1211,7 @@ function ensure3d(){
   const go=()=>{ try {
       V3=window.Spaces3DFactory($('#view3d'), {
         isSelected:id=>S.sel.has(id),
-        onSelect:(id,add)=>{ if(id) S.wallSel=null; if(!id){ if(!add){ S.sel.clear(); S.wallSel=null } } else if(add){ S.sel.has(id)?S.sel.delete(id):S.sel.add(id) } else S.sel=new Set([id]); render() },
+        onSelect:(id,add)=>{ if(modPick(id)) return; MODSEL=null; if(id) S.wallSel=null; if(!id){ if(!add){ S.sel.clear(); S.wallSel=null } } else if(add){ S.sel.has(id)?S.sel.delete(id):S.sel.add(id) } else S.sel=new Set([id]); render() },
         onWall:face=>{ S.sel.clear(); S.wallSel=face; render() },
         onMove:(id,x,y,alt)=>{ const p=current().byId.get(id); if(!p) return; tx('הזזה',()=>dropPl(p,x,y,alt)) },
         familyOf:id=>{ const c=current(); return descendants(c,id) },
@@ -1414,7 +1419,7 @@ function render3d(c){
   if (V3.view!==UI.view3d) V3.setView(UI.view3d);
   // door products (product.doorOf = opening id) replace that opening's generated leaves and follow the "הצגת דלתות" toggle
   const {items, doorOpenings}=items3d(c, false);
-  if (c.store) items.push(...storeLights(c));
+  if (c.store) items.push(...storeLights(c)); else items.push(...modItems3d(c));
   if (V3.grab && !S.sel.size) V3.setGrab(false);
   const cmp=cmpPrepare(c);
   V3.update({structure:c.structure, items, selected:S.sel, marks:cmp?cmp.mark(0):[], cut:UI.cut, doors:UI.doors!==false, finishes:effFinishes(c), wallFinishes:wallFaces(c), wallSel:S.wallSel, doorOpenings});
@@ -1494,6 +1499,7 @@ function renderSide3d(c){
     ${blindsHTML(c)}
     <div class="toggles" style="margin-top:10px">${UI.view3d==='overview'?`<label><input type="checkbox" id="cutT" ${UI.cut?'checked':''}> חיתוך הקירות הקרובים (110 ס״מ)</label>`:''}<label><input type="checkbox" id="doorsT" ${UI.doors!==false?'checked':''}> הצגת דלתות</label></div>
     ${c.store?`<div style="margin-top:12px">${storeNoteHTML(c)}</div>`:''}
+    <div id="modSlot"></div>
     <div class="eyebrow">מעבר לחדר</div>
     <div class="roomlist">${rooms.map(r=>`<button type="button" data-room3="${esc(r.id)}" class="${r.outdoor?'out':''}" aria-pressed="${!c.store&&UI.roomSel===r.id}">${esc(r.name)}</button>`).join('')}</div>
     <div class="eyebrow">גימורים</div>
@@ -1547,6 +1553,7 @@ function doRender(){
   ld.hidden=true; ld.dataset.welcome='';
   if (HASH_FOCUS){ HASH_FOCUS=false; if (HASH_ITEM && c.placements.some(p=>p.id===HASH_ITEM)) S.sel=new Set([HASH_ITEM]); if (UI.mode==='3d') S.pendingFocus={prefer:null} }
   for (const id of [...S.sel]) if (!c.placements.some(p=>p.id===id)) S.sel.delete(id);
+  if (S.sel.size) MODSEL=null;
   const is3d=UI.mode==='3d'; svg.style.display=is3d?'none':''; $('#view3d').hidden=!is3d; $('#app').classList.toggle('is3d',is3d);
   // fit only while the SVG is laid out: a hidden SVG (3D) measures 0×0 and would leave a zero-size view box (NaN% zoom)
   if (!HOME || HOME.key!==c.structure.id || !(HOME.w>0) || !(VB?.w>0) || (!is3d && HOME.approx)){ HOME=fitHome(c.structure); VB={...HOME} }
@@ -1619,6 +1626,7 @@ const endPtr=async e=>{ ptrs.delete(e.pointerId); if(ptrs.size<2) pinch=null; if
   const d=S.drag; S.drag=null;
   if (d){ if (d.moved){ const c=current(); await tx(d.items.size>1?`הזזת ${d.items.size} פריטים`:'הזזה',async()=>{ for (const [id,v] of d.items){ const p=c.byId.get(id); if(p&&(v.x!==v.sx||v.y!==v.sy)) await dropPl({...p,x:v.sx,y:v.sy},v.x,v.y,e.altKey) } }) }
     render(); down=null; return }
+  if (down && !down.moved && !down.mod) MODSEL=null;
   if (down && !down.moved && UI.mode==='design'){ const hit=down.pid, had=S.sel.size>0;
     if (down.mod && hit){ S.sel.has(hit)?S.sel.delete(hit):S.sel.add(hit) } else S.sel=hit?new Set([hit]):new Set();
     if (!hit && !down.mod) clickRoom(e,had);
@@ -1644,12 +1652,14 @@ document.addEventListener('keydown',async e=>{
   if (e.key==='Escape'){ if(popKind){ closePop(); return }
     if (S.widen && S.sel.size>1 && [...S.sel].sort().join()===S.widen.key){ S.sel=new Set([S.widen.id]); S.widen=null; render(); return }
     if(V3?.grab){ setGrab(false); return }
+    if(MODSEL){ MODSEL=null; render(); return }
     if(S.sel.size){ S.sel.clear(); render(); return }
     if(UI.roomSel && !current().store){ UI.roomSel=null; saveUI(); render() } return }
   if (UI.mode==='3d' && (e.key==='g'||e.key==='G'||e.key==='ע') && !isMod(e) && !e.altKey && !e.target.closest('input,textarea,select')){ e.preventDefault(); setGrab(!V3?.grab); return }
   if (isMod(e) && (e.code==='KeyZ'||e.code==='KeyY') && !e.target.closest('input,textarea,select')){
     e.preventDefault(); if (S.drag) return;
     if (e.code==='KeyY' || e.shiftKey) redo(); else undo(); return }
+  if (MODSEL && !e.target.closest('input,textarea,select') && await modKey(e)) return;
   if (UI.mode==='plan'||e.target.closest('input,textarea,select')) return;
   if (isMod(e)&&(e.key==='a'||e.key==='ש')){ e.preventDefault(); S.sel=new Set(current().placements.filter(p=>shown(p)&&!layerLocked(p.layer)).map(p=>p.id)); render(); return }
   const sel=selPlacements(current()); if(!sel.length) return;
@@ -1780,6 +1790,66 @@ function showWelcome(){ const ld=$('#loading'); ld.hidden=false; svg.replaceChil
       for (const t of ['structures','scenarios','products','items','placements','spaces']) for (const row of (b.tables[t]||[])) await S.repo.put(t,row);
     }catch(e){ msg('הטעינה נכשלה: '+(e?.message||e)) } } }
 
+/* ---------- mods: local extensions that belong to one Home ----------
+   home/mods.json = {"mods":[{"id":"switches","name":"מתגים","src":"home/mods/switches.js","enabled":true}]}
+   Each src is an ES module of this Home whose default export receives an api (below) and returns hooks:
+     plan(g,c,h)                      draw into an SVG group in plan units (cm); h = {el, scale, toPlan}
+     panel {title, modes, html(c), bind(root,c)}   a section in the side panel (modes: plan / design / 3d)
+     inspector {html(c,id), bind(box,c,id)}        the inspector card while one of its things is selected
+     items3d(c) → [{id,x,y,rotation,elev,product,footprint}]   extra scene-only objects in 3D (built like products)
+     pick(id)                         a click on one of its 3D objects (default: select it)
+     key(e,id) → true when handled    keys while one of its things is selected
+   A mod keeps its rows in its own collection "mod_<id>"; updates never touch home/ files or mod collections.
+   Every hook runs inside try/catch: a broken mod is reported once and the rest of the app keeps working. */
+const MODS=[]; let MODSEL=null; // {mod, id}
+const MOD_ID=/^[a-z][a-z0-9-]{1,30}$/, modTable=id=>'mod_'+id.replace(/-/g,'_');
+function modCall(m, hook, fn, fallback){ try { return fn() } catch(err){ console.error(`mod ${m.id}.${hook}`, err);
+  const k=hook; if(!(m.failed||=new Set()).has(k)){ m.failed.add(k); toast(`תקלה בתוסף "${m.name}" (${hook}): ${err?.message||err}`) } return fallback } }
+function modApi(m){ const table=modTable(m.id);
+  const stamp=row=>{ const t=nowIso(); return {schemaVersion:SCHEMA_VERSION, createdAt:row.createdAt||t, ...row, updatedAt:t} };
+  return Object.freeze({
+    id:m.id, table, version:()=>ENGINE_VER,
+    ctx:()=>current(), home:()=>homeCtx(),
+    ui:()=>({mode:UI.mode, night:isNight(), store:!!current().store, view3d:UI.view3d, roomSel:UI.roomSel||null}),
+    rows:()=>[...(S.rows[table]?.values()||[])], row:id=>S.rows[table]?.get(id)||null,
+    put:row=>write(table, stamp(row)), remove:id=>del(table,id), tx:(label,fn)=>tx(label,fn),
+    resolve:pl=>resolve(pl), roomOf:pt=>roomOf(current(),pt), footprint:pl=>footprint(pl,resolve(pl).product),
+    select:id=>{ MODSEL=id?{mod:m.id,id}:null; if(id){ S.sel.clear(); S.wallSel=null } render() },
+    selected:()=>MODSEL?.mod===m.id?MODSEL.id:null,
+    focus3d:target=>{ if(!target) return; if(target.view && UI.view3d!==target.view){ if(UI.mode==='3d' && V3) switchView3d(target.view); else { UI.view3d=target.view; saveUI() } } if(UI.mode!=='3d') setMode('3d'); let n=0; const go=()=>{ if(V3){ V3.frameSpot(target); return } if(n++<40) setTimeout(go,250) }; whenRendered(go) },
+    goto:mode=>setMode(mode),
+    plan:{ el:(t,a,p)=>el(t,a,p), scale:()=>scale(), toPlan:(x,y)=>toPlan(x,y), svg },
+    esc, toast, render, newId, nowIso,
+    setting:(k,v)=>{ const st=UI.mods||(UI.mods={}), o=st[m.id]||(st[m.id]={}); if(v===undefined) return o[k]; o[k]=v; saveUI(); render() },
+  }) }
+function modPlanLayers(c, L){ if (c.store) return; for (const m of MODS) if (m.hooks.plan){ const g=L('mod mod-'+m.id); modCall(m,'plan',()=>m.hooks.plan(g,c,{el:(t,a,p)=>el(t,a,p),scale,toPlan})) } }
+function modPanels(c, side){ if (c.store) return; const body=side.querySelector('#modSlot')||side.querySelector('#sideBody')||side.querySelector('.side-body'); if(!body) return;
+  for (const m of MODS){ const P=m.hooks.panel; if(!P || !(P.modes||['plan']).includes(UI.mode)) continue;
+    const sec=document.createElement('section'); sec.className='modpanel'; sec.dataset.mod=m.id;
+    sec.innerHTML=`<div class="eyebrow">${esc(P.title||m.name)}</div>`+modCall(m,'panel',()=>P.html(c),'');
+    body.appendChild(sec); modCall(m,'panel',()=>P.bind?.(sec,c)) } }
+function modInspector(c, box){ const m=MODS.find(x=>x.id===MODSEL.mod), I2=m?.hooks.inspector; if(!I2){ MODSEL=null; return false }
+  const a=document.activeElement, fid=a?.closest?.('#insp')?a.id:null, s0=fid&&'selectionStart' in a?a.selectionStart:null;
+  const html=modCall(m,'inspector',()=>I2.html(c,MODSEL.id),null); if(html==null){ MODSEL=null; return false }
+  box.hidden=false; box.innerHTML=html; modCall(m,'inspector',()=>I2.bind?.(box,c,MODSEL.id));
+  if (fid){ const f=document.getElementById(fid); if(f){ f.focus(); if(s0!=null) try { f.setSelectionRange(s0,s0) } catch {} } }
+  return true }
+function modItems3d(c){ const out=[]; for (const m of MODS) if (m.hooks.items3d){
+    for (const it of modCall(m,'items3d',()=>m.hooks.items3d(c),[])||[]) if (it?.product) out.push({layer:'builtin', ...it, id:`mod:${m.id}:${it.id}`, locked:true, footprint:it.footprint||it.product.footprint}) }
+  return out }
+function modPick(id){ if(typeof id!=='string' || !id.startsWith('mod:')) return false; const [,mid,...rest]=id.split(':'), m=MODS.find(x=>x.id===mid); if(!m) return true;
+  const rid=rest.join(':'); if (m.hooks.pick) modCall(m,'pick',()=>m.hooks.pick(rid)); else { MODSEL={mod:m.id,id:rid}; S.sel.clear(); S.wallSel=null; render() } return true }
+async function modKey(e){ const m=MODS.find(x=>x.id===MODSEL?.mod); if(!m?.hooks.key) return false; return !!(await modCall(m,'key',()=>m.hooks.key(e,MODSEL.id),false)) }
+async function loadMods(){ let list=[];
+  const root=new URL('../',ENGINE_BASE).href;
+  try { const r=await fetch(new URL('home/mods.json',root),{cache:'no-store'}); if(r.ok){ const j=await r.json(); list=(Array.isArray(j?.mods)?j.mods:[]).filter(d=>d && MOD_ID.test(d.id||'') && typeof d.src==='string' && d.enabled!==false) } } catch {}
+  for (const d of list){ const m={id:d.id, name:d.name||d.id, src:d.src, hooks:{}};
+    try { const url=new URL(d.src, root); if(!url.href.startsWith(root+'home/mods/')) throw new Error('קובץ מחוץ לתיקיית התוספים');
+      const table=modTable(m.id); S.rows[table]||=new Map();
+      const mod=await import(url.href); m.hooks=(await mod.default(modApi(m)))||{}; MODS.push(m);
+      S.repo.watch(table, rows=>{ S.rows[table]=new Map(rows.map(r=>[r.id,r])); if(!S.drag) render() }, ()=>{});
+    } catch(err){ console.error('mod', d.id, err); toast(`התוסף "${m.name}" לא נטען: ${err?.message||err}`) } }
+  if (MODS.length) render() }
 function connect(repo){
   S.repo=repo;
   // saved views (shared) + "__go": a focus request a chat can write to steer the open page
@@ -1790,9 +1860,10 @@ function connect(repo){
   render();
 }
 (async()=>{
-  if (window.__SPACES_SEED){ connect(new MemoryAdapter(window.__SPACES_SEED)); return }
+  if (window.__SPACES_SEED){ connect(new MemoryAdapter(window.__SPACES_SEED)); loadMods(); return }
   const db = window.claude?.use ? await window.claude.use('db') : null;
   if (!db){ $('#loading').innerHTML='<div><b>אין גישה לנתונים בתצוגה הזו</b>Spaces צריך מנוי Claude בתשלום, והדף נפתח מחשבון Claude שלך. אם זה המצב, בקשו מ-Claude לבדוק את ההרשאות של הדף (db).</div>'; return }
   connect(new ArtifactDbAdapter(db));
+  loadMods();
   S.downloads = await window.claude.use('downloads');
 })();

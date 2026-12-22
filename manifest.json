@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.1.12",
+  "engine": "0.2.0",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "שיפור קטן בעדכונים: שינוי שם הבית כבר לא נראה כמו שינוי מקומי.",
+  "changes": "תוספים: אפשר להוסיף לבית יכולות משלו (למשל תכנית מתגים לחשמלאי) בלי לחכות לעדכון כללי, והעדכונים לא נוגעים בהם.",
   "files": [
     {
       "path": "index.html",
@@ -18,13 +18,13 @@
     },
     {
       "path": "engine/AGENT.md",
-      "sha256": "9eb8a2129769e548d8cee40e9d65f3f50da8eb37188ea13c3b9d2f1e68e6226f",
-      "bytes": 5875
+      "sha256": "e215a7d6359c15c038242f3da830fb5a79f4e30111246e8fe5dac5eabfa91376",
+      "bytes": 6190
     },
     {
       "path": "engine/app.js",
-      "sha256": "51a42f1cbe3adc484db0522df12534db5dfee42db5ef3cae583f43d85945780d",
-      "bytes": 202036
+      "sha256": "2595addfc93d28b0f4da422ff3730826dca483a415c5ed653a813e0a3761e7aa",
+      "bytes": 208920
     },
     {
       "path": "engine/app3d.js",
@@ -33,8 +33,8 @@
     },
     {
       "path": "engine/engine.css",
-      "sha256": "69fa07c2ddbe94513f1b9e6dab86e0e593a5529d23af505dced62d163c0e441c",
-      "bytes": 31300
+      "sha256": "9f1e2839341835377cf8d71ecd169e7f09153f3e97ee626275a7904b65171a24",
+      "bytes": 31487
     },
     {
       "path": "engine/guides/design-from-photos.md",
@@ -45,6 +45,11 @@
       "path": "engine/guides/home-editor.md",
       "sha256": "74acc3f2fa2527fab27c52b226248faa4f0d0dfc5e7bc22dfc82c7a120055c92",
       "bytes": 4708
+    },
+    {
+      "path": "engine/guides/mods.md",
+      "sha256": "fdf323c201ebf1c60337f5561fe9c1ddddb245a7fdd1f9eb510e8fd6849e3e6e",
+      "bytes": 2727
     },
     {
       "path": "engine/guides/object-modeler.md",
@@ -68,8 +73,8 @@
     },
     {
       "path": "engine/guides/update.md",
-      "sha256": "5fce8deecdc3a337f998eaed51b3a21d82ae8f54bc61f9832c39ef2c99d8cce0",
-      "bytes": 3320
+      "sha256": "88cfd9959a9323765cd654265c2ef4195403f3fd9e62082aa28ce12eb5455f7a",
+      "bytes": 3559
     },
     {
       "path": "engine/model-spec.md",
@@ -78,8 +83,8 @@
     },
     {
       "path": "engine/schema.md",
-      "sha256": "fc086c331f35c2e0b09696435b8e4310efeff12e5f8853e6c66ffd9bccc829f5",
-      "bytes": 4488
+      "sha256": "22c37d19c526739052d8d5913312a5d8b78c8b12f173c35d87c48f0f9b4c672a",
+      "bytes": 4755
     },
     {
       "path": "engine/seed/catalog.json",

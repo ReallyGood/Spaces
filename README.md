@@ -4,17 +4,19 @@ Interactive interior-design visualization that each household runs as its own
 Claude artifact, on its own Claude plan. This repo is the engine: the files a
 household's Claude installs into a new artifact (the "Home").
 
-Status: **v0.0.1 – install pipeline test only.** The files here are a stub that
-proves the install path (manifest, download, publish). The real engine arrives
-after the code split.
+Status: **engine 0.2.x** – the real app (plan, design, 3D) runs from these files,
+installed into each household's own Home artifact. Add-ons (mods) let one Home
+have features of its own without forking the engine.
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `manifest.json` | Product name, engine version, and every file to install, with sha256 |
-| `index.html` | The Home shell (8 lines). Published as the Home's `index.html` |
+| `index.html` | The Home shell. Published as the Home's `index.html` |
 | `engine/` | Engine code, styles and data, installed under `engine/` |
+| `engine/guides/` | Guides the household's Claude follows (router: `engine/AGENT.md`) |
+| `mods/` | Optional add-ons, not installed by default (`engine/guides/mods.md`) |
 | `landing/index.html` | Landing page of the public Engine artifact (mirror) |
 
 ## Install
