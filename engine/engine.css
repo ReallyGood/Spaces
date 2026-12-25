@@ -382,3 +382,11 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:30px !importan
 /* mods */
 .modpanel{margin-top:14px;padding-top:2px;border-top:1px solid var(--line)}
 .modpanel .mini[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* chrome is not selectable text (only fields are); the dock moves to the top while comparing, away from the pane labels */
+.app{-webkit-user-select:none;user-select:none}
+.app input,.app textarea,.app [contenteditable]{-webkit-user-select:text;user-select:text}
+.app.cmp .dock{justify-content:flex-start}
+.dock>.mm-show{align-self:flex-end;pointer-events:auto;padding:6px 12px;font:600 12px var(--f-ui);cursor:pointer;color:var(--ink)}
+.app.cmp .dock>.mm-show{display:none}
+.mm-min+.mm-min{margin-inline-start:4px}

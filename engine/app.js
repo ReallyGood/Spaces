@@ -563,7 +563,7 @@ function renderHeader(c){
   document.querySelectorAll('.seg button[data-mode]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode===UI.mode)));
   $('#snapBtn').setAttribute('aria-pressed', String(UI.snap)); $('#snapBtn').hidden = UI.mode!=='design';
   $('#storeBtn').hidden = $('#storeSep').hidden = UI.mode==='plan'; $('#storeBtn').setAttribute('aria-pressed', String(inStore()));
-  const is3d=UI.mode==='3d'; document.querySelector('.zoom').hidden=is3d; $('#minimap').hidden=!is3d;
+  const is3d=UI.mode==='3d'; document.querySelector('.zoom').hidden=is3d; $('#minimap').hidden=!is3d||!!UI.dock.mmHidden; mmShowBtn(is3d&&!!UI.dock.mmHidden);
   if (is3d){ $('#hint').innerHTML = UI.view3d==='walk'
       ? `<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> תנועה</span><span>גרירה להסתכלות</span><span><kbd>Q</kbd><kbd>E</kbd> סיבוב</span><span><kbd>Shift</kbd> מהר</span><span>דאבל־קליק על הרצפה לקפיצה</span><span><kbd>G</kbd> הזזת פריט</span>`
       : `<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> תנועה</span><span><kbd>Q</kbd><kbd>E</kbd> סיבוב</span><span>גרירה לסיבוב</span><span>גלגלת לזום</span><span>דאבל־קליק לקפיצה</span><span>קליק לבחירה</span><span><kbd>G</kbd> הזזת פריט</span>`; return }
@@ -1684,7 +1684,14 @@ const afterPaint=fn=>requestAnimationFrame(()=>requestAnimationFrame(fn));
 $('#themeBtn').onclick=toggleTheme; applyTheme();
 /* ---------- floating cards: the hint drags freely; the inspector and the mini-map live in the dock ---------- */
 UI.pos ||= {}; UI.dock ||= {insp:false, minimap:!!UI.mmMin};
-const dockBtn = k => `<button type="button" class="mm-min" data-dockbtn="${k}" aria-label="${UI.dock[k]?'הרחבה':'כיווץ'}" title="${UI.dock[k]?'הרחבה':'כיווץ'} (או דאבל־קליק על הכותרת)">${UI.dock[k]?'+':'–'}</button>`;
+const dockBtn = k => `<button type="button" class="mm-min" data-dockbtn="${k}" aria-label="${UI.dock[k]?'הרחבה':'כיווץ'}" title="${UI.dock[k]?'הרחבה':'כיווץ'} (או דאבל־קליק על הכותרת)">${UI.dock[k]?'+':'–'}</button>`
+  + `<button type="button" class="mm-min" data-dockclose="${k}" aria-label="${k==='insp'?'סגירה (Esc)':'הסתרת המפה'}" title="${k==='insp'?'סגירה (Esc)':'הסתרת המפה'}">×</button>`;
+// the mini-map's header lives in the shell (index.html); its close button is added here so the shell stays unchanged
+function initDockClose(){ const h=$('#minimap .mm-h'); if(h && !h.querySelector('[data-dockclose]')) h.insertAdjacentHTML('beforeend', `<button type="button" class="mm-min" data-dockclose="minimap" aria-label="הסתרת המפה" title="הסתרת המפה">×</button>`) }
+function mmShowBtn(show){ let b=$('#mmShow'); if(!b){ if(!show) return; b=document.createElement('button'); b.type='button'; b.id='mmShow'; b.className='card mm-show'; b.textContent='מפה'; b.title='הצגת המפה';
+    b.onclick=()=>{ UI.dock.mmHidden=false; saveUI(); render() }; $('#dock')?.appendChild(b) } b.hidden=!show }
+function closeDock(k){ if (k==='minimap'){ UI.dock.mmHidden=true; saveUI(); render(); return }
+  S.sel.clear(); S.wallSel=null; MODSEL=null; render() }
 const CARDS={hint:'#hint'};
 function placeCards(){ const app=$('#app').getBoundingClientRect();
   for (const [k,sel] of Object.entries(CARDS)){ const el=$(sel); if(!el) continue; const p=UI.pos[k];
@@ -1704,7 +1711,8 @@ const toggleDock = k => { UI.dock[k]=!UI.dock[k]; saveUI(); placeCards() };
   document.addEventListener('dblclick',e=>{ if(e.target.closest('button,input,select,textarea')) return;
     const d=e.target.closest('[data-dockh]'); if (d){ toggleDock(d.dataset.dockh); window.getSelection?.()?.removeAllRanges(); return }
     const h=e.target.closest('[data-drag]'); if(!h) return; delete UI.pos[h.dataset.drag]; saveUI(); placeCards() });
-  document.addEventListener('click',e=>{ const b=e.target.closest('[data-dockbtn]'); if (b) toggleDock(b.dataset.dockbtn) });
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-dockbtn]'); if (b) toggleDock(b.dataset.dockbtn); const x=e.target.closest('[data-dockclose]'); if (x) closeDock(x.dataset.dockclose) });
+  initDockClose();
   window.addEventListener('resize',placeCards) })();
 
 window.addEventListener('resize',()=>applyVB());
@@ -1821,7 +1829,7 @@ function modApi(m){ const table=modTable(m.id);
     focus3d:target=>{ if(!target) return; if(target.view && UI.view3d!==target.view){ if(UI.mode==='3d' && V3) switchView3d(target.view); else { UI.view3d=target.view; saveUI() } } if(UI.mode!=='3d') setMode('3d'); let n=0; const go=()=>{ if(V3){ V3.frameSpot(target); return } if(n++<40) setTimeout(go,250) }; whenRendered(go) },
     goto:mode=>setMode(mode),
     plan:{ el:(t,a,p)=>el(t,a,p), scale:()=>scale(), toPlan:(x,y)=>toPlan(x,y), svg },
-    esc, toast, render, newId, nowIso,
+    esc, toast, render, newId, nowIso, dockButtons:()=>dockBtn('insp'),
     setting:(k,v)=>{ const st=UI.mods||(UI.mods={}), o=st[m.id]||(st[m.id]={}); if(v===undefined) return o[k]; o[k]=v; saveUI(); render() },
   }) }
 function modPlanLayers(c, L){ if (c.store) return; for (const m of MODS) if (m.hooks.plan){ const g=L('mod mod-'+m.id); modCall(m,'plan',()=>m.hooks.plan(g,c,{el:(t,a,p)=>el(t,a,p),scale,toPlan})) } }

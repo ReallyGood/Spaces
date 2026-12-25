@@ -232,7 +232,7 @@ export default function switches(api) {
     html(c, id) {
       const s = api.row(id); if (!s || s.spaceId !== c.space?.id) return null;
       const keys = s.keys || [];
-      return `<div class="insp-head"><h3>${esc(s.code)}</h3><span class="chip">קופסת מתגים</span></div>
+      return `<div class="insp-head" data-dockh="insp"><h3>${esc(s.code)}</h3><span class="chip">קופסת מתגים</span>${api.dockButtons?.() || ''}</div>
         <div class="meta">${esc(roomName(c, s))}${s.estimate ? ' · מיקום וגובה משוערים' : ''}</div>
         <div class="eyebrow" style="margin-top:0">לחיצה על המקשים</div>
         <div class="swplate" style="display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)">${keys.map((k, i) => { const p = pressable(k), on = p && keyOn(k);
