@@ -321,7 +321,7 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:30px !importan
 .cmpcell{position:relative;overflow:hidden;background:var(--canvas)}
 .cmpcell>.view3d{position:absolute;inset:0}
 .cmplabel{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 8px 5px 10px;z-index:2;font-size:12.5px;white-space:nowrap;max-width:calc(100% - 24px)}
-.cmplabel select{font:600 13px var(--f-ui);max-width:220px}
+.cmplabel select{font:600 13px var(--f-ui);max-width:220px;height:30px;border:1px solid var(--line);border-radius:8px;background-color:var(--panel-2);padding-inline-start:8px}
 .cmplabel .icon-btn{width:24px;height:24px;font-size:16px;line-height:1}
 .app.cmp .side,.app.cmp .minimap,.app.cmp .hint{display:none!important}
 .cmpbar{top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 10px;z-index:5;font-size:13px;white-space:nowrap}

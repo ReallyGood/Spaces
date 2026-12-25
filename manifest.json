@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.2.1",
+  "engine": "0.2.2",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "מתגים בתוסף: לחיצה על מקש מדליקה ומכבה בתלת־ממד את גופי התאורה שמקושרים אליו. תיקון: מנורות מול וילונות גלילה כבר לא נעלמות בזוויות מסוימות.",
+  "changes": "מתגים בתוסף: לחיצה על מקש מדליקה ומכבה בתלת־ממד את גופי התאורה שמקושרים אליו. תיקונים: מנורות מול וילונות גלילה לא נעלמות יותר, ובחירת ההצעה במצב השוואה קריאה גם ביום.",
   "files": [
     {
       "path": "index.html",
@@ -33,8 +33,8 @@
     },
     {
       "path": "engine/engine.css",
-      "sha256": "9f1e2839341835377cf8d71ecd169e7f09153f3e97ee626275a7904b65171a24",
-      "bytes": 31487
+      "sha256": "32759f6c1a164dcb8383238c68c296ef913029a24aa30aabcb866d09df99a082",
+      "bytes": 31603
     },
     {
       "path": "engine/guides/design-from-photos.md",
