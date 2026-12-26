@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.2.3",
+  "engine": "0.2.4",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "מתגים בתוסף: לחיצה על מקש מדליקה ומכבה בתלת־ממד את גופי התאורה שמקושרים אליו. תיקונים: מנורות מול וילונות גלילה לא נעלמות יותר, בחירת ההצעה במצב השוואה קריאה גם ביום, אפשר לסגור את חלונית הפרטים ולהסתיר את המפה, ולחיצות בממשק לא מסמנות טקסט.",
+  "changes": "מודלים תלת־ממדיים מקובץ ‎.gltf נטענים עכשיו גם הם, ואם מודל לא נטען מופיעה הודעה עם שם הפריט. המדריך לבניית מודלים מחייב השוואה לתמונות וליטוש לפני שמסיימים.",
   "files": [
     {
       "path": "index.html",
@@ -28,8 +28,8 @@
     },
     {
       "path": "engine/app3d.js",
-      "sha256": "cd6765d854824d1f252b638f42176bba78d46a094b15ec8253c312876b502d41",
-      "bytes": 111650
+      "sha256": "6cbfe3db3c79a057d106892fad1134efbbbd647ee17591d787ab179ca059fc0c",
+      "bytes": 114335
     },
     {
       "path": "engine/engine.css",
@@ -53,8 +53,8 @@
     },
     {
       "path": "engine/guides/object-modeler.md",
-      "sha256": "9b7349a8e4ac019221d7eb7e176983df61904bbf37057ce2aacae79b5c0d2866",
-      "bytes": 1987
+      "sha256": "79e2997d548f53ed2771ae6a4aaa0d490e212249660be39d8a4c35491dba463c",
+      "bytes": 2842
     },
     {
       "path": "engine/guides/onboarding.md",
@@ -78,8 +78,8 @@
     },
     {
       "path": "engine/model-spec.md",
-      "sha256": "f6097706e7dc1c12cce25f28d4e26f9c1edbcaebec6d428e4d46184cb683fba6",
-      "bytes": 5998
+      "sha256": "f56aadaad3bd5a83c70bfa8a884f65e45cfb9851585d8bd237d420581272fb21",
+      "bytes": 6279
     },
     {
       "path": "engine/schema.md",

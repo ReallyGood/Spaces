@@ -45,7 +45,7 @@ An object with several states (table closed/open, sofa-bed folded/open) keeps on
 A part with `"clock":"hour"|"minute"|"second"` and `"pivot":[x,z]` points at 12 and turns to the viewer's local time.
 
 ## Mesh tier (optional)
-`product.mesh = {"asset":"<asset id>","fit":"contain","rot":[0,0,0],"source":"…","license":"…"}`. Upload `.gltf` with embedded base64 buffers (not `.glb`), ≤ 50k triangles and ≤ 3 MB, +y up, front toward +z. Keep the JSON model as fallback.
+`product.mesh = {"asset":"<asset id>","fit":"contain","rot":[0,0,0],"source":"…","license":"…"}`. Upload a **`.glb`** (`model/gltf-binary`), ≤ 50k triangles and ≤ 3 MB, +y up, front toward +z. Keep the JSON model as fallback. A `.gltf` with base64 `data:` buffers also loads (the engine turns it into a `.glb` in memory, since 0.2.4: the artifact frame blocks fetching `data:` URIs), but `.glb` is smaller and preferred. If a mesh cannot load, the page shows a message naming the product and draws the JSON model instead.
 
 ## Example: simple armchair (86×82×72)
 ```json

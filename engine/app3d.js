@@ -451,13 +451,35 @@ function create(container, hooks){
      fit inside the footprint × height; "stretch" fills it exactly. Until the file arrives the item shows its model/symbol. */
   const MESH = new Map(); const gltf = new GLTFLoader(); try { gltf.setMeshoptDecoder(MeshoptDecoder) } catch {}
   const meshSrc = m => m?.url || (m?.asset ? '/_blob/' + m.asset : null);
-  function meshFor(m){ const src = meshSrc(m); if (!src) return null; let e = MESH.get(src);
+  /* A .gltf whose buffers and images are data: URIs is turned into a .glb in memory before parsing: GLTFLoader would fetch each
+     data: URI, and the artifact frame's security policy blocks that (patch 2026-12-25). External (non-data) URIs are left alone. */
+  function gltfToGlb(buf){
+    const u8 = new Uint8Array(buf); if (u8[0] === 0x67 && u8[1] === 0x6c && u8[2] === 0x54 && u8[3] === 0x46) return buf; // already "glTF" binary
+    let j; try { j = JSON.parse(new TextDecoder().decode(u8)) } catch { return buf }
+    const isData = uri => typeof uri === 'string' && uri.startsWith('data:');
+    if (!(j.buffers || []).some(b => isData(b.uri)) && !(j.images || []).some(i => isData(i.uri))) return buf;
+    if ((j.buffers || []).some(b => b.uri && !isData(b.uri))) return buf;
+    const dec = uri => { const comma = uri.indexOf(','), meta = uri.slice(5, comma), body = uri.slice(comma + 1);
+      if (/;base64/.test(meta)){ const bin = atob(body), out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return { bytes: out, mime: meta.split(';')[0] } }
+      return { bytes: new TextEncoder().encode(decodeURIComponent(body)), mime: meta.split(';')[0] } };
+    const chunks = []; let len = 0; const add = bytes => { const at = len; chunks.push(bytes); len += bytes.length; const pad = (4 - len % 4) % 4; if (pad){ chunks.push(new Uint8Array(pad)); len += pad } return at };
+    const offs = (j.buffers || []).map(b => b.uri ? add(dec(b.uri).bytes) : 0);
+    for (const v of j.bufferViews || []){ v.byteOffset = (v.byteOffset || 0) + (offs[v.buffer] || 0); v.buffer = 0 }
+    for (const im of j.images || []) if (isData(im.uri)){ const d = dec(im.uri), at = add(d.bytes); (j.bufferViews ||= []).push({ buffer: 0, byteOffset: at, byteLength: d.bytes.length }); im.bufferView = j.bufferViews.length - 1; im.mimeType = im.mimeType || d.mime; delete im.uri }
+    j.buffers = [{ byteLength: len }];
+    let js = new TextEncoder().encode(JSON.stringify(j)); const jp = (4 - js.length % 4) % 4; if (jp){ const t = new Uint8Array(js.length + jp).fill(0x20); t.set(js); js = t }
+    const out = new Uint8Array(12 + 8 + js.length + 8 + len), dv = new DataView(out.buffer);
+    dv.setUint32(0, 0x46546c67, true); dv.setUint32(4, 2, true); dv.setUint32(8, out.length, true);
+    dv.setUint32(12, js.length, true); dv.setUint32(16, 0x4e4f534a, true); out.set(js, 20);
+    let o = 20 + js.length; dv.setUint32(o, len, true); dv.setUint32(o + 4, 0x004e4942, true); o += 8; for (const c of chunks){ out.set(c, o); o += c.length }
+    return out.buffer }
+  function meshFor(m, name){ const src = meshSrc(m); if (!src) return null; let e = MESH.get(src);
     if (!e){ e = { status: 'loading', scene: null }; MESH.set(src, e);
       fetch(src).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer() })
-        .then(buf => new Promise((ok, bad) => gltf.parse(buf, '', ok, bad)))
+        .then(buf => new Promise((ok, bad) => gltf.parse(gltfToGlb(buf), '', ok, bad)))
         .then(res => { e.scene = res.scene; e.status = 'ready'; res.scene.traverse(o => { if (o.isMesh){ o.castShadow = true; o.receiveShadow = true } });
           st.itemsKey = ''; if (st.lastItems) setItems(st.lastItems, st.lastSel) })
-        .catch(err => { e.status = 'error'; console.warn('mesh failed', src, err); hooks.onError?.(new Error('קובץ תלת־ממד לא נטען (' + (err?.message || err) + ')')) }) }
+        .catch(err => { e.status = 'error'; console.warn('mesh failed', src, err); hooks.onError?.(new Error(`קובץ התלת־ממד${name ? ` של "${name}"` : ''} לא נטען, מוצג המודל הפשוט במקומו (${err?.message || err})`)) }) }
     return e.status === 'ready' ? e.scene : null }
   function fitMesh(grp, p, src, W, D, Hh){
     const holder = new THREE.Group(), obj = src.clone(true); holder.add(obj);
@@ -497,7 +519,7 @@ function create(container, hooks){
     const white = mk(new THREE.Color(0xf4f5f3), 0.35), black = mk(new THREE.Color(0x1d2022), 0.5), steel = mk(new THREE.Color(0xa9aeb2), 0.25);
     let Hh = p.height ? M(p.height) : (DEF_H[p.category] ?? 0.45);
     const z0 = -D / 2;
-    const meshObj = p.mesh ? meshFor(p.mesh) : null, decalT = p.decal ? decalTex(p.decal) : null;
+    const meshObj = p.mesh ? meshFor(p.mesh, p.name) : null, decalT = p.decal ? decalTex(p.decal) : null;
     if (decalT) buildDecal(grp, p, decalT, D);
     else if (meshObj) fitMesh(grp, p, meshObj, W, D, Hh);
     else if (p.model?.parts?.length && p.model.size){ if (!p.height) Hh = M(p.model.size[2]); buildModel(grp, p, W, D, Hh) }
