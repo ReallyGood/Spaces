@@ -253,6 +253,8 @@ const all = t => [...S.rows[t].values()];
 const get = (t,id) => S.rows[t].get(id);
 const fmtDate = iso => { try { return new Date(iso).toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'}) } catch { return '' } };
 const isMod = e => e.metaKey || e.ctrlKey;
+// a letter shortcut on any keyboard: a Latin letter counts as typed, any other script (Hebrew, Arabic, Russian…) goes by the key's position
+const isLetter = (e,l) => /^[a-z]$/i.test(e.key) ? e.key.toLowerCase()===l : e.code==='Key'+l.toUpperCase();
 function inPoly([x,y],poly){ let c=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi]=poly[i],[xj,yj]=poly[j]; if(((yi>y)!==(yj>y)) && x<(xj-xi)*(y-yi)/(yj-yi)+xi) c=!c } return c }
 
 function toast(msg, action){
@@ -1656,19 +1658,19 @@ document.addEventListener('keydown',async e=>{
     if(MODSEL){ MODSEL=null; render(); return }
     if(S.sel.size){ S.sel.clear(); render(); return }
     if(UI.roomSel && !current().store){ UI.roomSel=null; saveUI(); render() } return }
-  if (UI.mode==='3d' && (e.key==='g'||e.key==='G'||e.key==='ע') && !isMod(e) && !e.altKey && !e.target.closest('input,textarea,select')){ e.preventDefault(); setGrab(!V3?.grab); return }
+  if (UI.mode==='3d' && isLetter(e,'g') && !isMod(e) && !e.altKey && !e.target.closest('input,textarea,select')){ e.preventDefault(); setGrab(!V3?.grab); return }
   if (isMod(e) && (e.code==='KeyZ'||e.code==='KeyY') && !e.target.closest('input,textarea,select')){
     e.preventDefault(); if (S.drag) return;
     if (e.code==='KeyY' || e.shiftKey) redo(); else undo(); return }
   if (MODSEL && !e.target.closest('input,textarea,select') && await modKey(e)) return;
   if (UI.mode==='plan'||e.target.closest('input,textarea,select')) return;
-  if (isMod(e)&&(e.key==='a'||e.key==='ש')){ e.preventDefault(); S.sel=new Set(current().placements.filter(p=>shown(p)&&!layerLocked(p.layer)).map(p=>p.id)); render(); return }
+  if (isMod(e)&&!e.shiftKey&&isLetter(e,'a')){ e.preventDefault(); S.sel=new Set(current().placements.filter(p=>shown(p)&&!layerLocked(p.layer)).map(p=>p.id)); render(); return }
   const sel=selPlacements(current()); if(!sel.length) return;
   const step=e.shiftKey?10:1, mv={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
   if (mv){ e.preventDefault(); if(!editable(sel)) return; await tx('הזזה',async()=>{ for(const p of topLevel(current(),sel)) await updatePlacement(p.id,{x:p.x+mv[0],y:p.y+mv[1]}) }); return }
-  if (e.key==='r'||e.key==='R'||e.key==='ר'){ e.preventDefault(); rotateSel(e.shiftKey?-90:90); return }
+  if (isLetter(e,'r')&&!isMod(e)){ e.preventDefault(); rotateSel(e.shiftKey?-90:90); return }
   if (e.key==='Delete'||e.key==='Backspace'){ e.preventDefault(); if (current().store) $('#a-del')?.click(); else unplaceSel(); return }
-  if (isMod(e)&&(e.key==='d'||e.key==='ג')){ e.preventDefault(); duplicateSel() }
+  if (isMod(e)&&!e.shiftKey&&isLetter(e,'d')){ e.preventDefault(); duplicateSel() }
 });
 
 /* ---------- top-level wiring ---------- */

@@ -23,8 +23,8 @@
     },
     {
       "path": "engine/app.js",
-      "sha256": "0489aebcf3f4b54e00d86e2c2d58927f6ef9d8605f479bb2fea695ef75458c5f",
-      "bytes": 210602
+      "sha256": "5709aef49d48a4ef37d20363866e8674ba80e5cb36a04909262df6e69d5275c4",
+      "bytes": 210819
     },
     {
       "path": "engine/app3d.js",
