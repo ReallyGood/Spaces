@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.2.4",
+  "engine": "0.2.5",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "מודלים תלת־ממדיים מקובץ ‎.gltf נטענים עכשיו גם הם, ואם מודל לא נטען מופיעה הודעה עם שם הפריט. המדריך לבניית מודלים מחייב השוואה לתמונות וליטוש לפני שמסיימים.",
+  "changes": "קיצורי המקלדת (סיבוב, הזזה, בחירת הכול, שכפול וביטול) עובדים עכשיו בכל פריסת מקלדת.",
   "files": [
     {
       "path": "index.html",
@@ -23,8 +23,8 @@
     },
     {
       "path": "engine/app.js",
-      "sha256": "5709aef49d48a4ef37d20363866e8674ba80e5cb36a04909262df6e69d5275c4",
-      "bytes": 210819
+      "sha256": "560f66fe308b6fc00d2a25daaf0b9c3f565d1c535b9719b014b8215b78825df9",
+      "bytes": 210854
     },
     {
       "path": "engine/app3d.js",
