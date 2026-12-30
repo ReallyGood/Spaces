@@ -1872,6 +1872,32 @@ function connect(repo){
     ()=>{ const ld=$('#loading'); ld.hidden=false; ld.innerHTML='<div><b>החיבור לנתונים נקטע</b>רענן את הדף כדי לנסות שוב.</div>' }));
   render();
 }
+/* ---------- "there is a new version" banner, for the Home's owner only ---------- */
+// The page cannot reach GitHub, so each release is also published as a CSS-only npm package (tools/build-release-package.py).
+const RELEASE_CSS='https://cdn.jsdelivr.net/npm/spaces-home-version@latest/release.css';
+const newer=(a,b)=>a.localeCompare(b,undefined,{numeric:true})>0;
+async function checkRelease(){
+  const user=await window.claude?.use?.('user'); if (!(await user?.isOwner())) return;
+  const installed=(await (await fetch('manifest.json',{cache:'no-store'})).json()).engine;
+  const link=document.createElement('link'); link.rel='stylesheet'; link.href=`${RELEASE_CSS}?d=${new Date().toISOString().slice(0,10)}`;
+  await new Promise((ok,no)=>{ link.onload=ok; link.onerror=no; document.head.append(link) });
+  const raw=getComputedStyle(document.documentElement).getPropertyValue('--spaces-release').trim().replace(/^"|"$/g,'');
+  const fresh=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)))).filter(r=>newer(r.version,installed));
+  let later; try { later=localStorage.getItem('spaces.later') } catch {}
+  if (fresh.length && later!==fresh[0].version) releaseBanner(fresh);
+}
+function releaseBanner(fresh){
+  const el=(tag,cls,text)=>{ const n=document.createElement(tag); if(cls) n.className=cls; if(text) n.textContent=text; return n };
+  const box=el('section','card release'), more=el('details'), acts=el('div','release-acts'), later=el('button','mini','אחר כך');
+  box.setAttribute('aria-label','עדכון זמין');
+  more.append(el('summary','','מה חדש'));
+  for (const r of fresh){ const ul=el('ul'); for (const d of r.details||[]) ul.append(el('li','',d)); more.append(el('b','',r.summary),ul) }
+  later.type='button'; later.onclick=()=>{ try { localStorage.setItem('spaces.later',fresh[0].version) } catch {} box.remove() };
+  acts.append(el('span','','לעדכון, כתבו ל-Claude: "תעדכן את הבית"'), later);
+  box.append(el('b','release-t','יש גרסה חדשה'), el('p','',fresh.slice(0,2).map(r=>r.summary).join(' · ')+(fresh.length>2?` · ועוד ${fresh.length-2}`:'')), more, acts);
+  $('#app').append(box);
+}
+
 (async()=>{
   if (window.__SPACES_SEED){ connect(new MemoryAdapter(window.__SPACES_SEED)); loadMods(); return }
   const db = window.claude?.use ? await window.claude.use('db') : null;
@@ -1879,4 +1905,5 @@ function connect(repo){
   connect(new ArtifactDbAdapter(db));
   loadMods();
   S.downloads = await window.claude.use('downloads');
+  checkRelease().catch(()=>{}); // no package, offline, blocked: just no banner
 })();

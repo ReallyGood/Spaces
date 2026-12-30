@@ -1,6 +1,6 @@
 {
   "product": "Spaces by Really Good",
-  "engine": "0.2.5",
+  "engine": "0.2.6",
   "schema": 1,
   "source": "https://raw.githubusercontent.com/ReallyGood/Spaces/stable/",
   "homeTitle": "הבית שלי",
@@ -9,7 +9,7 @@
     "assets": {},
     "downloads": {}
   },
-  "changes": "קיצורי המקלדת (סיבוב, הזזה, בחירת הכול, שכפול וביטול) עובדים עכשיו בכל פריסת מקלדת.",
+  "changes": "הדף מודיע לבעל הבית כשיש גרסה חדשה, עם פירוט מה השתנה.",
   "files": [
     {
       "path": "index.html",
@@ -23,8 +23,8 @@
     },
     {
       "path": "engine/app.js",
-      "sha256": "560f66fe308b6fc00d2a25daaf0b9c3f565d1c535b9719b014b8215b78825df9",
-      "bytes": 210854
+      "sha256": "e43007c1d70a9cb4b748f7b2ef500fda746dd30a7bf1e6a1b6430fe0a8b4bf01",
+      "bytes": 213132
     },
     {
       "path": "engine/app3d.js",
@@ -33,8 +33,8 @@
     },
     {
       "path": "engine/engine.css",
-      "sha256": "a25ce624ef11f761f70e740e579f3d479e07767945b4af45edbd0cda03e09acb",
-      "bytes": 32120
+      "sha256": "495cec7efd5151b63646e54af219359ee26885509c7cfc318ea272d84825355e",
+      "bytes": 32689
     },
     {
       "path": "engine/guides/design-from-photos.md",

@@ -390,3 +390,12 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:30px !importan
 .dock>.mm-show{align-self:flex-end;pointer-events:auto;padding:6px 12px;font:600 12px var(--f-ui);cursor:pointer;color:var(--ink)}
 .app.cmp .dock>.mm-show{display:none}
 .mm-min+.mm-min{margin-inline-start:4px}
+
+/* new-version banner */
+.app .release{bottom:66px;left:50%;transform:translateX(-50%);width:min(380px,calc(100% - 28px));box-sizing:border-box;padding:12px 14px;z-index:20;font-size:13px;max-height:60%;overflow:auto}
+.release p{margin:4px 0 8px}
+.release-t{font-size:14px}
+.release summary{cursor:pointer;color:var(--accent)}
+.release details b{display:block;margin-top:8px}
+.release ul{margin:2px 0;padding-inline-start:18px;color:var(--muted)}
+.release-acts{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;color:var(--muted)}

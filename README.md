@@ -13,6 +13,8 @@ have features of its own without forking the engine.
 | Path | What |
 |---|---|
 | `manifest.json` | Product name, engine version, and every file to install, with sha256 |
+| `changelog.json` | What changed per version, in the words a household reads |
+| `npm/` | CSS-only package that tells a Home a new version exists; built by `tools/build-release-package.py` |
 | `index.html` | The Home shell. Published as the Home's `index.html` |
 | `engine/` | Engine code, styles and data, installed under `engine/` |
 | `engine/guides/` | Guides the household's Claude follows (router: `engine/AGENT.md`) |

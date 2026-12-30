@@ -1,0 +1,13 @@
+{
+  "name": "spaces-home-version",
+  "version": "0.2.6",
+  "description": "Latest Spaces by Really Good version and changelog",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ReallyGood/Spaces.git"
+  },
+  "files": [
+    "release.css"
+  ]
+}
